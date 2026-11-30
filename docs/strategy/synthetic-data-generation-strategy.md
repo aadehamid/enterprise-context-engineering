@@ -188,12 +188,16 @@ An artifact classified `development` can contain a statement whose epistemic sta
 
 ### 5.5 Reusable contract outputs
 
-ECE publishes the first four reusable JSON Schema contracts under `schemas/` (`ece-contracts-v1.0.0`, pinned by SHA-256 in `schemas/ece-contract-manifest.json`, approved 2026-11-30 per charter open decision 5): `evidence-item.schema.json`, `decision-dossier.schema.json`, `artifact-manifest.schema.json`, and `dataset-manifest.schema.json`. The remaining items below stay staged for later releases:
+ECE publishes its first reusable JSON Schema contract package (`ece-contracts-v1.0.0`, pinned by SHA-256 in `schemas/ece-contract-manifest.json`, approved 2026-11-30 per charter open decision 5):
 
-- evidence-item schema;
-- artifact manifest;
+- `schemas/evidence-item.schema.json` (evidence-item schema);
+- `schemas/decision-dossier.schema.json` (decision-dossier schema, supporting both `hidden_canonical` and `observable_as_of` modes);
+- `schemas/artifact-manifest.schema.json` (artifact manifest);
+- `schemas/dataset-manifest.schema.json` (dataset manifest with hidden-truth isolation attestation).
+
+The remaining reusable contract artifacts stay staged for later releases:
+
 - source-assertion and claim model;
-- decision-dossier schema;
 - provenance model;
 - temporal-context model;
 - evidence/inference/contradiction/unknown vocabulary;
