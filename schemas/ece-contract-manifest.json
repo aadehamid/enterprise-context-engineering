@@ -12,8 +12,8 @@
     {
       "name": "DecisionDossier",
       "path": "schemas/decision-dossier.schema.json",
-      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/decision-dossier.schema.json",
-      "sha256": "54e608ada43c80546fc9e6db418f7b9bb184872be1223ba1cb5056098bfe2565"
+      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/blob/main/schemas/decision-dossier.schema.json",
+      "sha256": "ca24b025fee0cb9a889c2701ed34e83e44a395d0390814ba15a801c7a6cfc1af"
     },
     {
       "name": "ArtifactManifest",

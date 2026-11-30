@@ -124,11 +124,11 @@ Enterprise / organization
 | `Outcome`, `Review`, `Exception` | Represents what happened after the decision |
 | `Claim`, `Answer`, `EvaluationCase` | Represents user-facing explanations and scoring truth |
 
-### 5.2 Canonical decision dossier
+### 5.2 Canonical decision dossier and observable as-of dossier views
 
-Each synthetic decision must be represented by an internal decision dossier. The dossier is the hidden truth layer and is not a source artifact to retrieve during a blind evaluation.
+Each synthetic decision has an internal canonical decision dossier (`dossier_visibility: "hidden_canonical"`, `source_classification: "hidden"`, `hidden_truth_excluded: false`) that holds the hidden truth layer and post-decision outcome and is never retrieved during a blind evaluation. Downstream workspaces and role-scoped exports represent what a role could know at a cutoff time using an observable as-of dossier view (`dossier_visibility: "observable_as_of"`, `hidden_truth_excluded: true`, `outcome_summary: null`), which excludes hidden truth and post-cutoff hindsight.
 
-The JSON example below is the **draft shape** of the decision dossier. `schemas/decision-dossier.schema.json` is a *target path*, not a published contract: that file does not exist yet. The intent is to publish it as a versioned, reusable contract that downstream consumers such as PPC would consume by version rather than redefine (first versioned contract set proposed for Phase 3; see charter open decision 5 and 5.5).
+The JSON example below is the original draft illustration of a hidden canonical dossier. The published reusable contract is [schemas/decision-dossier.schema.json](../../schemas/decision-dossier.schema.json) (`ece-contracts-v1.0.0`, published 2026-11-30 per charter open decision 5), which enforces both `hidden_canonical` and `observable_as_of` modes mechanically.
 
 ```json
 {
@@ -188,7 +188,7 @@ An artifact classified `development` can contain a statement whose epistemic sta
 
 ### 5.5 Reusable contract outputs
 
-ECE intends to publish the following as versioned contracts that downstream consumers can pin. None is published yet; the first versioned set is proposed for Phase 3 (charter open decision 5):
+ECE publishes the first four reusable JSON Schema contracts under `schemas/` (`ece-contracts-v1.0.0`, pinned by SHA-256 in `schemas/ece-contract-manifest.json`, approved 2026-11-30 per charter open decision 5): `evidence-item.schema.json`, `decision-dossier.schema.json`, `artifact-manifest.schema.json`, and `dataset-manifest.schema.json`. The remaining items below stay staged for later releases:
 
 - evidence-item schema;
 - artifact manifest;

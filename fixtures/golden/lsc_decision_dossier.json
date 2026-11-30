@@ -2,6 +2,7 @@
   "schema_version": "1.0.0",
   "dossier_id": "LSC-DOS-2026-0001",
   "decision_id": "LSC-DEC-2026-0001",
+  "dossier_visibility": "observable_as_of",
   "title": "Hold off-spec specialty solvent shipment pending re-blend check",
   "role_scope": "operations_planner",
   "cutoff_at": "2026-09-15T10:00:00Z",
@@ -43,7 +44,7 @@
   "unknowns": [
     "Upstream feedstock supplier assay correction has not arrived by 10:00Z."
   ],
-  "outcome_summary": "Batch held cleanly with zero customer quality incident.",
+  "outcome_summary": null,
   "synthetic_provenance": {
     "scenario_id": "lsc-mvp-001",
     "seed": 42,

@@ -52,11 +52,34 @@ def build_registry(root: Path = ROOT) -> Registry:
 
 def validator_for(schema_rel_path: str, root: Path = ROOT) -> Draft202012Validator:
     schema = json.loads((root / schema_rel_path).read_text(encoding="utf-8"))
+    checker = FormatChecker()
+    if "date-time" not in checker.checkers:
+        raise RuntimeError(
+            "jsonschema date-time format checker is unavailable; install rfc3339-validator."
+        )
     return Draft202012Validator(
         schema,
         registry=build_registry(root),
-        format_checker=FormatChecker(),
+        format_checker=checker,
     )
+
+
+def validate_dataset_isolation(dataset: dict[str, Any]) -> list[str]:
+    """Cross-field check ensuring hidden artifacts live under hidden_location, never observable/."""
+    errs: list[str] = []
+    hidden_loc = str(dataset.get("hidden_truth_isolation", {}).get("hidden_location", "")).rstrip("/") + "/"
+    for art in dataset.get("artifacts", []):
+        uri = str(art.get("uri", ""))
+        is_hidden = art.get("source_classification") == "hidden" or art.get("access_tier") == "restricted_hidden"
+        if is_hidden and not uri.startswith(hidden_loc):
+            errs.append(
+                f"hidden artifact {art.get('artifact_id')} uri {uri!r} must live under {hidden_loc!r}"
+            )
+        if not is_hidden and uri.startswith(hidden_loc):
+            errs.append(
+                f"observable artifact {art.get('artifact_id')} uri {uri!r} must not live under {hidden_loc!r}"
+            )
+    return errs
 
 
 def build_manifest(root: Path = ROOT) -> dict[str, Any]:
@@ -86,28 +109,38 @@ def errors(root: Path = ROOT, manifest_path: Path | None = None) -> list[str]:
     target = manifest_path or (root / "schemas" / "ece-contract-manifest.json")
     if not target.is_file():
         return [f"missing manifest: {target}"]
-    manifest_data = json.loads(target.read_text(encoding="utf-8"))
+    try:
+        manifest_data = json.loads(target.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        return [f"unreadable JSON manifest: {exc}"]
+
     manifest_validator = validator_for("schemas/ece-contract-manifest.schema.json", root=root)
     for err in sorted(manifest_validator.iter_errors(manifest_data), key=lambda e: list(e.path)):
         problems.append(f"manifest schema: {err.message}")
     if problems:
         return problems
 
-    expected_paths = {rel for _, rel in CONTRACT_SCHEMAS}
-    found_paths = {item["path"] for item in manifest_data["schemas"]}
-    for missing in sorted(expected_paths - found_paths):
-        problems.append(f"{missing}: required schema missing from manifest")
-    for extra in sorted(found_paths - expected_paths):
-        problems.append(f"{extra}: unexpected schema listed in manifest")
-
-    for item in manifest_data["schemas"]:
-        schema_file = root / item["path"]
-        if not schema_file.is_file():
-            problems.append(f"{item['path']}: schema file missing")
-            continue
-        actual_sha = _sha256(schema_file)
-        if actual_sha != item["sha256"]:
-            problems.append(f"{item['path']}: SHA-256 {actual_sha} != {item['sha256']}")
+    expected = build_manifest(root)
+    if manifest_data != expected:
+        if manifest_data.get("contract_release") != expected["contract_release"]:
+            problems.append(
+                f"contract_release {manifest_data.get('contract_release')!r} != {expected['contract_release']!r}"
+            )
+        expected_by_path = {item["path"]: item for item in expected["schemas"]}
+        found_paths = [item["path"] for item in manifest_data["schemas"]]
+        for missing in sorted(set(expected_by_path) - set(found_paths)):
+            problems.append(f"{missing}: required schema missing from manifest")
+        for extra in sorted(set(found_paths) - set(expected_by_path)):
+            problems.append(f"{extra}: unexpected schema listed in manifest")
+        for item in manifest_data["schemas"]:
+            exp = expected_by_path.get(item["path"])
+            if exp is not None and item != exp:
+                if item["sha256"] != exp["sha256"]:
+                    problems.append(f"{item['path']}: SHA-256 {exp['sha256']} != {item['sha256']}")
+                else:
+                    problems.append(f"{item['path']}: schema metadata differs from generated manifest")
+        if not problems:
+            problems.append("manifest does not match generated contract manifest")
 
     for fixture_rel, schema_rel in GOLDEN_FIXTURE_MAP:
         fixture_path = root / fixture_rel
@@ -118,6 +151,8 @@ def errors(root: Path = ROOT, manifest_path: Path | None = None) -> list[str]:
         val = validator_for(schema_rel, root=root)
         for err in sorted(val.iter_errors(payload), key=lambda e: list(e.path)):
             problems.append(f"{fixture_rel}: {err.message}")
+        if schema_rel == "schemas/dataset-manifest.schema.json":
+            problems.extend(f"{fixture_rel}: {e}" for e in validate_dataset_isolation(payload))
 
     return problems
 

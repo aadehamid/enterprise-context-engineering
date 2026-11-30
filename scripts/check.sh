@@ -9,9 +9,15 @@ python3 scripts/check_doc_links.py
 
 echo
 echo "== ECE reusable JSON Schema contracts =="
-uv run --no-project --with jsonschema --with referencing \
+uv run --no-project \
+  --with jsonschema==4.23.0 \
+  --with referencing==0.36.2 \
+  --with rfc3339-validator==0.1.4 \
   python3 scripts/validate_contracts.py check
-uv run --no-project --with jsonschema --with referencing \
+uv run --no-project \
+  --with jsonschema==4.23.0 \
+  --with referencing==0.36.2 \
+  --with rfc3339-validator==0.1.4 \
   python3 -m unittest -v tests/contracts/test_ece_schemas.py
 
 echo
