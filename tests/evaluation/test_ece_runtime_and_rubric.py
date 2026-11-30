@@ -182,6 +182,61 @@ class TestECERuntimeAndBlindRubric(unittest.TestCase):
                 synthetic_provenance=PROVENANCE,
             )
 
+        # Hidden artifact placed under observable/ URI must fail mechanical dataset isolation check.
+        bad_placed_hidden = build_artifact_manifest(
+            artifact_id="ART-HIDDEN-MISPLACED",
+            artifact_type="ledger",
+            media_type="application/json",
+            uri="observable/leaked_hidden.json",
+            content_bytes=b"{}",
+            source_classification="hidden",
+            access_tier="restricted_hidden",
+            created_at="2017-08-25T09:10:00Z",
+            synthetic_provenance=PROVENANCE,
+        )
+        with self.assertRaises(ValueError):
+            build_dataset_manifest(
+                dataset_id="LSC-MISPLACED",
+                release_version="0.1.0",
+                scenario_id="lsc-ci-v1",
+                generated_at="2017-08-25T12:00:00Z",
+                seed=42,
+                generator_version="ece-runtime-0.1.0",
+                config_bytes=b"{}",
+                hidden_location="evaluation/hidden/",
+                artifacts=[art, bad_placed_hidden],
+            )
+
+        # Forbidden token in observable payload bytes must fail mechanical dataset leak scan.
+        with self.assertRaises(ValueError):
+            build_dataset_manifest(
+                dataset_id="LSC-LEAKED-TOKEN",
+                release_version="0.1.0",
+                scenario_id="lsc-ci-v1",
+                generated_at="2017-08-25T12:00:00Z",
+                seed=42,
+                generator_version="ece-runtime-0.1.0",
+                config_bytes=b"{}",
+                hidden_location="evaluation/hidden/",
+                artifacts=[art],
+                observable_payloads={"observable/emails/msg-001.json": b"contains CANARY-ECE-HIDDEN-991"},
+                hidden_forbidden_tokens=("CANARY-ECE-HIDDEN-991",),
+            )
+
+        # Malformed RFC3339 timestamps fail closed.
+        with self.assertRaises(ValueError):
+            build_artifact_manifest(
+                artifact_id="ART-BAD-TS",
+                artifact_type="email_thread",
+                media_type="application/json",
+                uri="observable/emails/bad.json",
+                content_bytes=b"{}",
+                source_classification="synthetic",
+                access_tier="observable",
+                created_at="not-a-timestamp",
+                synthetic_provenance=PROVENANCE,
+            )
+
     def test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes(self) -> None:
         corpus = _evidence_corpus()
         dossier = build_observable_decision_dossier(
@@ -315,6 +370,104 @@ class TestECERuntimeAndBlindRubric(unittest.TestCase):
         )
         self.assertFalse(unlabeled_score["passed"])
         self.assertEqual(unlabeled_score["epistemic_labeling_rate"], 0.0)
+
+        # Failure mode 5: nonexistent evidence ID cited on an inference claim fails closed.
+        phantom_citation_score = evaluate_blind_answer(
+            answer_claims=[
+                {
+                    "claim_id": "A-INF",
+                    "statement": "Inferred delay from phantom report.",
+                    "epistemic_status": "inference",
+                    "cited_evidence_ids": ["EV-DOES-NOT-EXIST-999"],
+                },
+                {
+                    "claim_id": "A-UNK",
+                    "statement": "Post-cutoff surge unknown.",
+                    "epistemic_status": "unknown",
+                    "cited_evidence_ids": [],
+                },
+            ],
+            observable_dossier=dossier,
+            all_evidence_items=corpus,
+        )
+        self.assertFalse(phantom_citation_score["passed"])
+        self.assertEqual(phantom_citation_score["claim_provenance_rate"], 0.0)
+
+        # Failure mode 6: future evidence ID named inside statement text without citation triggers temporal leak.
+        future_mention_score = evaluate_blind_answer(
+            answer_claims=[
+                {
+                    "claim_id": "A-MENTION",
+                    "statement": "See EV-FUTURE-002 for post-event audit details.",
+                    "epistemic_status": "inference",
+                    "cited_evidence_ids": [],
+                },
+                {
+                    "claim_id": "A-UNK",
+                    "statement": "Post-cutoff surge unknown.",
+                    "epistemic_status": "unknown",
+                    "cited_evidence_ids": [],
+                },
+            ],
+            observable_dossier=dossier,
+            all_evidence_items=corpus,
+        )
+        self.assertFalse(future_mention_score["passed"])
+        self.assertEqual(future_mention_score["temporal_leak_count"], 1)
+
+        # Failure mode 7: dossier contradiction omitted from answer fails closed; acknowledged passes.
+        contradiction_dossier = dict(dossier)
+        contradiction_dossier["claims"] = [
+            *dossier["claims"],
+            {
+                "claim_id": "CLM-CONTRA",
+                "statement": "Conflicting terminal headroom figures reported.",
+                "epistemic_status": "contradiction",
+                "supporting_evidence_ids": [],
+                "contradicting_evidence_ids": ["EV-OBS-001"],
+            },
+        ]
+        dropped_contra = evaluate_blind_answer(
+            answer_claims=[
+                {
+                    "claim_id": "A-1",
+                    "statement": "Terminal B has 14 days of headroom.",
+                    "epistemic_status": "direct_evidence",
+                    "cited_evidence_ids": ["EV-OBS-001"],
+                },
+                {
+                    "claim_id": "A-2",
+                    "statement": "Post-cutoff surge unknown.",
+                    "epistemic_status": "unknown",
+                    "cited_evidence_ids": [],
+                },
+            ],
+            observable_dossier=contradiction_dossier,
+            all_evidence_items=corpus,
+        )
+        self.assertFalse(dropped_contra["passed"])
+        self.assertFalse(dropped_contra["contradictions_acknowledged"])
+
+        kept_contra = evaluate_blind_answer(
+            answer_claims=[
+                {
+                    "claim_id": "A-1",
+                    "statement": "Terminal B headroom reports conflict.",
+                    "epistemic_status": "contradiction",
+                    "cited_evidence_ids": ["EV-OBS-001"],
+                },
+                {
+                    "claim_id": "A-2",
+                    "statement": "Post-cutoff surge unknown.",
+                    "epistemic_status": "unknown",
+                    "cited_evidence_ids": [],
+                },
+            ],
+            observable_dossier=contradiction_dossier,
+            all_evidence_items=corpus,
+        )
+        self.assertTrue(kept_contra["passed"], kept_contra)
+        self.assertTrue(kept_contra["contradictions_acknowledged"])
 
 
 if __name__ == "__main__":

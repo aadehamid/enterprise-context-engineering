@@ -70,10 +70,15 @@ def validate_against_ece_schema(
     schemas, registry = _load_schema_registry(schemas_dir)
     if schema_name not in schemas:
         raise KeyError(f"Unknown ECE schema: {schema_name!r}")
+    checker = FormatChecker()
+    if "date-time" not in checker.checkers:
+        raise RuntimeError(
+            "jsonschema date-time format checker is unavailable; install rfc3339-validator."
+        )
     validator = Draft202012Validator(
         schemas[schema_name],
         registry=registry,
-        format_checker=FormatChecker(),
+        format_checker=checker,
     )
     errors = sorted(validator.iter_errors(dict(instance)), key=lambda err: list(err.path))
     if errors:
@@ -89,8 +94,8 @@ def filter_observable_evidence_as_of(
 ) -> list[dict[str, Any]]:
     """Return only schema-valid non-hidden EvidenceItems observable at or before `cutoff_at`.
 
-    Excludes any item whose `source_classification == "hidden"`, or whose `recorded_at`,
-    `published_at`, or `effective_from` timestamp lies strictly after `cutoff_at`.
+    Excludes any item whose `source_classification` is not in `OBSERVABLE_CLASSIFICATIONS`,
+    or whose `recorded_at`, `published_at`, or `effective_from` timestamp lies strictly after `cutoff_at`.
     """
     cutoff_dt = parse_rfc3339_utc(cutoff_at)
     admitted: list[dict[str, Any]] = []
@@ -191,6 +196,7 @@ def build_artifact_manifest(
     schemas_dir: Path = SCHEMAS_DIR,
 ) -> dict[str, Any]:
     """Build and schema-validate an immutable ArtifactManifest from raw artifact bytes."""
+    parse_rfc3339_utc(created_at)
     manifest: dict[str, Any] = {
         "schema_version": "1.0.0",
         "artifact_id": artifact_id,
@@ -208,6 +214,44 @@ def build_artifact_manifest(
     return manifest
 
 
+def _scan_dataset_isolation_and_leaks(
+    *,
+    artifacts: Sequence[Mapping[str, Any]],
+    hidden_location: str,
+    observable_payloads: Mapping[str, bytes] | None = None,
+    hidden_forbidden_tokens: Sequence[str] = (),
+) -> list[str]:
+    """Mechanically check artifact URI placement and optional observable payload token leaks."""
+    findings: list[str] = []
+    raw_hidden = hidden_location.strip()
+    if not raw_hidden:
+        return ["hidden_location must be non-empty"]
+    hidden_prefix = raw_hidden.rstrip("/") + "/"
+    for art in artifacts:
+        uri = str(art.get("uri") or "")
+        is_hidden = (
+            art.get("source_classification") == "hidden"
+            or art.get("access_tier") == "restricted_hidden"
+        )
+        if is_hidden and not uri.startswith(hidden_prefix):
+            findings.append(
+                f"hidden artifact {art.get('artifact_id')!r} uri {uri!r} must live under {hidden_prefix!r}"
+            )
+        if not is_hidden and uri.startswith(hidden_prefix):
+            findings.append(
+                f"observable artifact {art.get('artifact_id')!r} uri {uri!r} must not live under {hidden_prefix!r}"
+            )
+
+    if observable_payloads and hidden_forbidden_tokens:
+        needles = [tok.lower() for tok in hidden_forbidden_tokens if tok.strip()]
+        for rel_path, raw in sorted(observable_payloads.items()):
+            text_lower = raw.decode("utf-8", errors="replace").lower()
+            for needle in needles:
+                if needle in text_lower:
+                    findings.append(f"forbidden hidden token {needle!r} leaked in {rel_path!r}")
+    return findings
+
+
 def build_dataset_manifest(
     *,
     dataset_id: str,
@@ -219,10 +263,24 @@ def build_dataset_manifest(
     config_bytes: bytes,
     hidden_location: str,
     artifacts: Sequence[Mapping[str, Any]],
+    observable_payloads: Mapping[str, bytes] | None = None,
+    hidden_forbidden_tokens: Sequence[str] = (),
     contract_package_version: str = "1.0.0",
     schemas_dir: Path = SCHEMAS_DIR,
 ) -> dict[str, Any]:
-    """Build and schema-validate a reproducible DatasetManifest pinning artifacts and isolation."""
+    """Build and schema-validate a reproducible DatasetManifest with mechanical isolation checks."""
+    parse_rfc3339_utc(generated_at)
+    artifact_list = [dict(a) for a in artifacts]
+    isolation_findings = _scan_dataset_isolation_and_leaks(
+        artifacts=artifact_list,
+        hidden_location=hidden_location,
+        observable_payloads=observable_payloads,
+        hidden_forbidden_tokens=hidden_forbidden_tokens,
+    )
+    if isolation_findings:
+        raise ValueError(
+            "Dataset isolation / observable leak check failed: " + "; ".join(isolation_findings)
+        )
     manifest: dict[str, Any] = {
         "schema_version": "1.0.0",
         "dataset_id": dataset_id,
@@ -241,7 +299,7 @@ def build_dataset_manifest(
             "observable_leak_scan_passed": True,
             "scan_findings_count": 0,
         },
-        "artifacts": [dict(a) for a in artifacts],
+        "artifacts": artifact_list,
     }
     validate_against_ece_schema(manifest, "dataset-manifest.schema.json", schemas_dir=schemas_dir)
     return manifest
