@@ -67,7 +67,10 @@ def validator_for(schema_rel_path: str, root: Path = ROOT) -> Draft202012Validat
 def validate_dataset_isolation(dataset: dict[str, Any]) -> list[str]:
     """Cross-field check ensuring hidden artifacts live under hidden_location, never observable/."""
     errs: list[str] = []
-    hidden_loc = str(dataset.get("hidden_truth_isolation", {}).get("hidden_location", "")).rstrip("/") + "/"
+    raw_hidden = str(dataset.get("hidden_truth_isolation", {}).get("hidden_location", "")).strip()
+    if not raw_hidden:
+        return ["hidden_truth_isolation.hidden_location must be non-empty"]
+    hidden_loc = raw_hidden.rstrip("/") + "/"
     for art in dataset.get("artifacts", []):
         uri = str(art.get("uri", ""))
         is_hidden = art.get("source_classification") == "hidden" or art.get("access_tier") == "restricted_hidden"

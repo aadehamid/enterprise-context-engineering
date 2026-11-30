@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/artifact-manifest.schema.json",
+  "$id": "https://github.com/aadehamid/enterprise-context-engineering/blob/main/schemas/artifact-manifest.schema.json",
   "title": "ECE ArtifactManifest",
   "description": "Immutable manifest record for a generated or ingested context artifact with checksum, classification, access tier, and synthetic provenance.",
   "type": "object",

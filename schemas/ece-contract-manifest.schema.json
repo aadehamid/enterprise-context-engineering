@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/ece-contract-manifest.schema.json",
+  "$id": "https://github.com/aadehamid/enterprise-context-engineering/blob/main/schemas/ece-contract-manifest.schema.json",
   "title": "ECE Contract Package Release Manifest",
   "description": "Pins exact SHA-256 digests of the reusable JSON Schema contracts published by enterprise-context-engineering.",
   "type": "object",

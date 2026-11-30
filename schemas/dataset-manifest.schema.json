@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/dataset-manifest.schema.json",
+  "$id": "https://github.com/aadehamid/enterprise-context-engineering/blob/main/schemas/dataset-manifest.schema.json",
   "title": "ECE DatasetManifest",
   "description": "Reproducible release manifest pinning artifacts, generator metadata, and mechanical hidden-truth isolation attestation.",
   "type": "object",

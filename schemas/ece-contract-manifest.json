@@ -6,8 +6,8 @@
     {
       "name": "EvidenceItem",
       "path": "schemas/evidence-item.schema.json",
-      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/evidence-item.schema.json",
-      "sha256": "7526ca836b86b26b210c807a10d44efb56d1c30830249a38b9a9e965f7164798"
+      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/blob/main/schemas/evidence-item.schema.json",
+      "sha256": "bc29c726a8b01803df8eb9840b03a71675947d22c5346781aebfe96ebbcd0d58"
     },
     {
       "name": "DecisionDossier",
@@ -18,14 +18,14 @@
     {
       "name": "ArtifactManifest",
       "path": "schemas/artifact-manifest.schema.json",
-      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/artifact-manifest.schema.json",
-      "sha256": "1f55c00b78e73e223078d7dc6be40adb4d93fa87682f48d946c85b05e4d477b3"
+      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/blob/main/schemas/artifact-manifest.schema.json",
+      "sha256": "34d071b2e798325627e442ecd05fc6ec2cbe2e42178d606f7d0fb5519bcf56f6"
     },
     {
       "name": "DatasetManifest",
       "path": "schemas/dataset-manifest.schema.json",
-      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/dataset-manifest.schema.json",
-      "sha256": "895e690afe4fe75b5b1565664c4ca65cb0f44183572e698b2dd691bdd096bfd7"
+      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/blob/main/schemas/dataset-manifest.schema.json",
+      "sha256": "6dc1aee44db06f35c02739b0f22b37d03eb0596958887a712fb871dcbcbae3d3"
     }
   ]
 }

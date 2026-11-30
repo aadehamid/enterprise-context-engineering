@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/evidence-item.schema.json",
+  "$id": "https://github.com/aadehamid/enterprise-context-engineering/blob/main/schemas/evidence-item.schema.json",
   "title": "ECE EvidenceItem",
   "description": "Domain-neutral evidence item linking a statement to a source artifact locator, temporal axes, source/data classification, and epistemic status.",
   "type": "object",
