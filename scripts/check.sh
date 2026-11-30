@@ -18,7 +18,7 @@ uv run --no-project \
   --with jsonschema==4.23.0 \
   --with referencing==0.36.2 \
   --with rfc3339-validator==0.1.4 \
-  python3 -m unittest -v tests/contracts/test_ece_schemas.py
+  python3 -m unittest -v tests/contracts/test_ece_schemas.py tests/evaluation/test_ece_runtime_and_rubric.py
 
 echo
 echo "All checks passed."
