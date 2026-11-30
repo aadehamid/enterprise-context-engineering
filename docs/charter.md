@@ -130,8 +130,11 @@ mechanically in CI, including on any shared-platform stores in use.*
   manifest, source-assertion/claim model, decision-dossier schema, provenance
   and temporal-context models, evidence/inference/contradiction/unknown
   vocabulary, hidden-truth isolation rules, evaluation rubric); once
-  published, PPC release manifests record the ECE versions they consume. None
-  of these is published yet; timing is open decision 5. On 2026-11-26, PPC
+  published, PPC release manifests record the ECE versions they consume. The
+  first reusable JSON Schema contract package (`ece-contracts-v1.0.0` under
+  `schemas/`, validated by `scripts/validate_contracts.py` and `scripts/check.sh`)
+  is published per the 2026-11-30 owner ruling closing open decision 5 below;
+  the remaining Phase 3 evaluation rubrics and release pipelines stay open. On 2026-11-26, PPC
   reconciled its baseline (`ADR-0040` through `ADR-0056`) as the canonical
   Refinery A enterprise world model across the five-repository ecosystem (EPM,
   ECE, `industrial-context-engineering`, `engineering-drawing-intelligence`,
@@ -175,5 +178,10 @@ mechanically in CI, including on any shared-platform stores in use.*
    That ontology is the same artifact earlier called the "LSC ontology work";
    LSC remains this repo's worked-example scenario and is separate from PPC.
 4. Timeline or "no dates, gates only" — the charter currently runs on gates.
-5. When the first versioned set of ECE contracts is published for downstream
-   use (proposed: Phase 3, with release discipline).
+5. **Decided (2026-11-30, Owner Hamid Adesokan):** Publish the first versioned
+   reusable JSON Schema contract package (`ece-contracts-v1.0.0`:
+   `evidence-item`, `decision-dossier`, `artifact-manifest`, and
+   `dataset-manifest`, pinned by SHA-256 in `schemas/ece-contract-manifest.json`)
+   now rather than waiting for Phase 3, so downstream consumers can pin against
+   validated schemas immediately while Phase 1-3 corpus generators and full
+   release pipelines remain staged.
