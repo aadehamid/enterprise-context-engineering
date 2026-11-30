@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "dossier_id": "LSC-DOS-2026-0001",
+  "decision_id": "LSC-DEC-2026-0001",
+  "title": "Hold off-spec specialty solvent shipment pending re-blend check",
+  "role_scope": "operations_planner",
+  "cutoff_at": "2026-09-15T10:00:00Z",
+  "source_classification": "synthetic",
+  "hidden_truth_excluded": true,
+  "claims": [
+    {
+      "claim_id": "LSC-CLM-001",
+      "statement": "Batch LSC-B-104 failed viscosity spec in LIMS at 09:00Z.",
+      "epistemic_status": "direct_evidence",
+      "supporting_evidence_ids": ["LSC-EV-2026-0001"],
+      "contradicting_evidence_ids": []
+    },
+    {
+      "claim_id": "LSC-CLM-002",
+      "statement": "Root cause of feed viscosity drift is not confirmed at cutoff.",
+      "epistemic_status": "unknown",
+      "supporting_evidence_ids": [],
+      "contradicting_evidence_ids": []
+    }
+  ],
+  "options_considered": [
+    {
+      "option_id": "OPT-HOLD",
+      "summary": "Place batch LSC-B-104 on quality hold and schedule re-blend.",
+      "selected": true,
+      "rejection_reason": null
+    },
+    {
+      "option_id": "OPT-SHIP",
+      "summary": "Release batch under customer waiver.",
+      "selected": false,
+      "rejection_reason": "No signed customer quality waiver present before 10:00Z cutoff."
+    }
+  ],
+  "constraints": [
+    "No shipment release without passing LIMS certificate or signed customer waiver."
+  ],
+  "unknowns": [
+    "Upstream feedstock supplier assay correction has not arrived by 10:00Z."
+  ],
+  "outcome_summary": "Batch held cleanly with zero customer quality incident.",
+  "synthetic_provenance": {
+    "scenario_id": "lsc-mvp-001",
+    "seed": 42,
+    "generator_version": "0.1.0",
+    "release_version": "ece-contracts-v1.0.0"
+  }
+}

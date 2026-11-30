@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "contract_release": "ece-contracts-v1.0.0",
+  "package_version": "1.0.0",
+  "schemas": [
+    {
+      "name": "EvidenceItem",
+      "path": "schemas/evidence-item.schema.json",
+      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/evidence-item.schema.json",
+      "sha256": "7526ca836b86b26b210c807a10d44efb56d1c30830249a38b9a9e965f7164798"
+    },
+    {
+      "name": "DecisionDossier",
+      "path": "schemas/decision-dossier.schema.json",
+      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/decision-dossier.schema.json",
+      "sha256": "54e608ada43c80546fc9e6db418f7b9bb184872be1223ba1cb5056098bfe2565"
+    },
+    {
+      "name": "ArtifactManifest",
+      "path": "schemas/artifact-manifest.schema.json",
+      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/artifact-manifest.schema.json",
+      "sha256": "1f55c00b78e73e223078d7dc6be40adb4d93fa87682f48d946c85b05e4d477b3"
+    },
+    {
+      "name": "DatasetManifest",
+      "path": "schemas/dataset-manifest.schema.json",
+      "schema_id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/dataset-manifest.schema.json",
+      "sha256": "895e690afe4fe75b5b1565664c4ca65cb0f44183572e698b2dd691bdd096bfd7"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aadehamid/enterprise-context-engineering/schemas/ece-contract-manifest.schema.json",
+  "title": "ECE Contract Package Release Manifest",
+  "description": "Pins exact SHA-256 digests of the reusable JSON Schema contracts published by enterprise-context-engineering.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "contract_release", "package_version", "schemas"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "contract_release": {
+      "type": "string",
+      "pattern": "^ece-contracts-v[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "package_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "schemas": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "path", "schema_id", "sha256"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "minLength": 1 },
+          "schema_id": { "type": "string", "minLength": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

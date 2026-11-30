@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "evidence_id": "LSC-EV-2026-0001",
+  "artifact_id": "LSC-ART-2026-0001",
+  "source_classification": "synthetic",
+  "epistemic_status": "direct_evidence",
+  "source_system": "lsc_lims",
+  "locator": {
+    "locator_kind": "row",
+    "reference": "lab_results.csv#row=42",
+    "excerpt_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "claim_text": "Lagos Specialty Chemicals batch LSC-B-104 recorded off-spec viscosity prior to dispatch.",
+  "entity_refs": ["lsc:batch:LSC-B-104", "lsc:unit:UNIT-100"],
+  "timestamps": {
+    "authored_at": "2026-09-15T09:00:00Z",
+    "effective_from": "2026-09-15T09:00:00Z",
+    "effective_to": null,
+    "recorded_at": "2026-09-15T09:15:00Z",
+    "ingested_at": "2026-09-15T09:20:00Z",
+    "published_at": "2026-09-15T09:30:00Z"
+  },
+  "synthetic_provenance": {
+    "scenario_id": "lsc-mvp-001",
+    "seed": 42,
+    "generator_version": "0.1.0",
+    "release_version": "ece-contracts-v1.0.0"
+  }
+}
