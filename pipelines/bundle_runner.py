@@ -72,8 +72,8 @@ def _scan_decoded_json_for_forbidden_tokens(
     observable_payloads: Mapping[str, bytes],
     hidden_forbidden_tokens: Sequence[str],
 ) -> None:
-    """Scan decoded JSON strings so Unicode escapes (e.g. \\u0043) cannot bypass raw byte scans."""
-    tokens = [t for t in hidden_forbidden_tokens if isinstance(t, str) and t.strip()]
+    """Scan decoded JSON strings case-insensitively so Unicode escapes cannot bypass raw byte scans."""
+    tokens = [(t, t.lower()) for t in hidden_forbidden_tokens if isinstance(t, str) and t.strip()]
     if not tokens:
         return
     for disk_key, raw in sorted(observable_payloads.items()):
@@ -81,8 +81,9 @@ def _scan_decoded_json_for_forbidden_tokens(
             continue
         decoded = json.loads(raw.decode("utf-8"))
         for text in _iter_json_strings(decoded):
-            for tok in tokens:
-                if tok in text:
+            lowered = text.lower()
+            for tok, tok_lower in tokens:
+                if tok_lower in lowered:
                     raise ValueError(
                         f"Observable JSON artifact {disk_key!r} contains forbidden hidden token {tok!r} after decoding"
                     )
@@ -210,7 +211,7 @@ def load_and_verify_cutoff_bundle(
     if not root.is_dir():
         raise FileNotFoundError(f"Observable bundle directory does not exist: {bundle_dir}")
 
-    norm_hidden = hidden_location.strip().strip("/")
+    norm_hidden = Path(hidden_location.strip()).as_posix().strip("/") if hidden_location.strip() else ""
     if norm_hidden and f"/{norm_hidden}/" in f"/{root.as_posix().strip('/')}/":
         raise ValueError(
             f"Observable bundle directory {root} must not reside inside hidden_location {hidden_location!r}"
@@ -261,20 +262,20 @@ def load_and_verify_cutoff_bundle(
             raise ValueError(f"Artifact manifest entry for {fname_str!r} must be a mapping")
         if not _is_safe_relative_path(fname_str) or fname_str == "cutoff_manifest.json":
             raise ValueError(f"Unsafe artifact filename in cutoff_manifest.json: {fname_str!r}")
-        norm_fname = fname_str.strip("/")
+        norm_fname = Path(fname_str).as_posix().strip("/")
         if norm_hidden and (norm_fname == norm_hidden or norm_fname.startswith(norm_hidden + "/")):
             raise ValueError(
                 f"Observable artifact filename {fname_str!r} overlaps hidden_location {hidden_location!r}"
             )
         rel_path = str(entry.get("relative_path") or "")
-        if not _is_safe_relative_path(rel_path) or rel_path in seen_declared_rel_paths:
+        norm_rel = Path(rel_path).as_posix().strip("/") if rel_path else ""
+        if not _is_safe_relative_path(rel_path) or not norm_rel or norm_rel in seen_declared_rel_paths:
             raise ValueError(f"Unsafe or duplicate relative_path for {fname_str!r}: {rel_path!r}")
-        norm_rel = rel_path.strip("/")
         if norm_hidden and (norm_rel == norm_hidden or norm_rel.startswith(norm_hidden + "/")):
             raise ValueError(
                 f"Observable artifact URI {rel_path!r} overlaps hidden_location {hidden_location!r}"
             )
-        seen_declared_rel_paths.add(rel_path)
+        seen_declared_rel_paths.add(norm_rel)
 
         if "bytes" not in entry or isinstance(entry["bytes"], bool) or not isinstance(entry["bytes"], int):
             raise ValueError(f"Artifact manifest entry for {fname_str!r} must include integer 'bytes'")

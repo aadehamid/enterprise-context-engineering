@@ -191,14 +191,17 @@ class TestBundleRunner(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "must not reside inside hidden_location"):
                 evaluate_observable_bundle(bdir_hidden, hidden_location="evaluation/hidden")
 
-            # 6. Observable artifact URI equal to hidden_location root (no trailing slash) fails closed.
-            bdir_hidden_uri = _write_synthetic_cutoff_bundle(Path(td) / "hidden_uri")
-            mpath_hu = bdir_hidden_uri / "cutoff_manifest.json"
-            mdata_hu = json.loads(mpath_hu.read_text(encoding="utf-8"))
-            mdata_hu["artifacts"]["epm_kpi_fixture.json"]["relative_path"] = "evaluation/hidden"
-            mpath_hu.write_text(json.dumps(mdata_hu), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "overlaps hidden_location"):
-                evaluate_observable_bundle(bdir_hidden_uri, hidden_location="evaluation/hidden")
+            # 6. Observable artifact URI equal to hidden_location root (and with // collapse) fails closed.
+            for hidden_uri in ("evaluation/hidden", "evaluation//hidden", "evaluation//hidden/secret.json"):
+                bdir_hidden_uri = _write_synthetic_cutoff_bundle(
+                    Path(td) / f"hidden_uri_{abs(hash(hidden_uri))}"
+                )
+                mpath_hu = bdir_hidden_uri / "cutoff_manifest.json"
+                mdata_hu = json.loads(mpath_hu.read_text(encoding="utf-8"))
+                mdata_hu["artifacts"]["epm_kpi_fixture.json"]["relative_path"] = hidden_uri
+                mpath_hu.write_text(json.dumps(mdata_hu), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "overlaps hidden_location"):
+                    evaluate_observable_bundle(bdir_hidden_uri, hidden_location="evaluation/hidden")
 
             # 7. Distinct filenames that flatten identically produce distinct artifact IDs.
             self.assertNotEqual(_artifact_id_for("a_b.json"), _artifact_id_for("a-b.json"))
@@ -223,12 +226,12 @@ class TestBundleRunner(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "forbidden hidden token"):
                 evaluate_observable_bundle(bdir_canary, hidden_forbidden_tokens=["CANARY-HIDDEN-999"])
 
-            # 2b. JSON Unicode-escaped canary (\u0043ANARY-HIDDEN-999) in observable JSON fails closed!
+            # 2b. Mixed-case JSON Unicode-escaped canary (\u0043anary-hidden-999) fails closed case-insensitively!
             bdir_escaped = _write_synthetic_cutoff_bundle(Path(td) / "escaped_canary")
             epm_esc = bdir_escaped / "epm_kpi_fixture.json"
             epm_text = epm_esc.read_text(encoding="utf-8")
-            injected = epm_text.replace('"row_count": 2,', '"analyst_note": "\\u0043ANARY-HIDDEN-999",\n  "row_count": 2,')
-            self.assertNotIn("CANARY-HIDDEN-999", injected)
+            injected = epm_text.replace('"row_count": 2,', '"analyst_note": "\\u0043anary-hidden-999",\n  "row_count": 2,')
+            self.assertNotIn("canary-hidden-999", injected.lower())
             raw_injected = injected.encode("utf-8")
             epm_esc.write_bytes(raw_injected)
             mpath_esc = bdir_escaped / "cutoff_manifest.json"
