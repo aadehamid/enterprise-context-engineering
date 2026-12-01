@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 from typing import Any, Mapping, Sequence
 
 from evaluations.rubrics.blind_evaluator import evaluate_blind_answer
@@ -49,7 +50,42 @@ def _canonical_sha256(obj: Any) -> str:
 
 
 def _artifact_id_for(filename: str) -> str:
-    return "ART-" + filename.upper().replace(".", "-").replace("_", "-").replace("/", "-")
+    slug = re.sub(r"[^A-Z0-9]+", "-", filename.upper()).strip("-") or "ARTIFACT"
+    digest8 = hashlib.sha256(filename.encode("utf-8")).hexdigest()[:8].upper()
+    return f"ART-{slug}-{digest8}"
+
+
+def _iter_json_strings(obj: Any):
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, Mapping):
+        for k, v in obj.items():
+            if isinstance(k, str):
+                yield k
+            yield from _iter_json_strings(v)
+    elif isinstance(obj, list):
+        for item in obj:
+            yield from _iter_json_strings(item)
+
+
+def _scan_decoded_json_for_forbidden_tokens(
+    observable_payloads: Mapping[str, bytes],
+    hidden_forbidden_tokens: Sequence[str],
+) -> None:
+    """Scan decoded JSON strings so Unicode escapes (e.g. \\u0043) cannot bypass raw byte scans."""
+    tokens = [t for t in hidden_forbidden_tokens if isinstance(t, str) and t.strip()]
+    if not tokens:
+        return
+    for disk_key, raw in sorted(observable_payloads.items()):
+        if Path(disk_key).suffix.lower() != ".json":
+            continue
+        decoded = json.loads(raw.decode("utf-8"))
+        for text in _iter_json_strings(decoded):
+            for tok in tokens:
+                if tok in text:
+                    raise ValueError(
+                        f"Observable JSON artifact {disk_key!r} contains forbidden hidden token {tok!r} after decoding"
+                    )
 
 
 def _media_type_for(filename: str) -> str:
@@ -225,9 +261,19 @@ def load_and_verify_cutoff_bundle(
             raise ValueError(f"Artifact manifest entry for {fname_str!r} must be a mapping")
         if not _is_safe_relative_path(fname_str) or fname_str == "cutoff_manifest.json":
             raise ValueError(f"Unsafe artifact filename in cutoff_manifest.json: {fname_str!r}")
+        norm_fname = fname_str.strip("/")
+        if norm_hidden and (norm_fname == norm_hidden or norm_fname.startswith(norm_hidden + "/")):
+            raise ValueError(
+                f"Observable artifact filename {fname_str!r} overlaps hidden_location {hidden_location!r}"
+            )
         rel_path = str(entry.get("relative_path") or "")
         if not _is_safe_relative_path(rel_path) or rel_path in seen_declared_rel_paths:
             raise ValueError(f"Unsafe or duplicate relative_path for {fname_str!r}: {rel_path!r}")
+        norm_rel = rel_path.strip("/")
+        if norm_hidden and (norm_rel == norm_hidden or norm_rel.startswith(norm_hidden + "/")):
+            raise ValueError(
+                f"Observable artifact URI {rel_path!r} overlaps hidden_location {hidden_location!r}"
+            )
         seen_declared_rel_paths.add(rel_path)
 
         if "bytes" not in entry or isinstance(entry["bytes"], bool) or not isinstance(entry["bytes"], int):
@@ -332,14 +378,21 @@ def evaluate_observable_bundle(
         }
     )
 
-    # 1. Build schema-validated ArtifactManifests and DatasetManifest (with recursive leak scan).
+    # 1. Scan decoded JSON strings for escaped canaries, then build ArtifactManifests and DatasetManifest.
+    _scan_decoded_json_for_forbidden_tokens(bundle["observable_payloads"], hidden_forbidden_tokens)
+
     artifact_manifests: list[dict[str, Any]] = []
     artifact_digests: dict[str, str] = {}
+    seen_artifact_ids: set[str] = set()
     for disk_key, meta in sorted(bundle["verified_artifacts"].items()):
+        art_id = _artifact_id_for(disk_key)
+        if art_id in seen_artifact_ids:
+            raise ValueError(f"Duplicate artifact_id generated for {disk_key!r}: {art_id!r}")
+        seen_artifact_ids.add(art_id)
         artifact_digests[disk_key] = meta["sha256"]
         artifact_manifests.append(
             build_artifact_manifest(
-                artifact_id=_artifact_id_for(disk_key),
+                artifact_id=art_id,
                 artifact_type=Path(disk_key).stem,
                 media_type=_media_type_for(disk_key),
                 uri=meta["relative_path"],
@@ -402,6 +455,19 @@ def evaluate_observable_bundle(
     dossier_claims: list[dict[str, Any]] = []
     if ctx.get("claims"):
         dossier_claims = [dict(c) for c in ctx["claims"]]
+        admitted_contradiction_ids = {
+            ev["evidence_id"] for ev in admitted_evidence if ev["epistemic_status"] == "contradiction"
+        }
+        covered_contradiction_ids: set[str] = set()
+        for clm in dossier_claims:
+            if clm.get("epistemic_status") == "contradiction":
+                covered_contradiction_ids.update(clm.get("supporting_evidence_ids") or [])
+                covered_contradiction_ids.update(clm.get("contradicting_evidence_ids") or [])
+        dropped_contradictions = sorted(admitted_contradiction_ids - covered_contradiction_ids)
+        if dropped_contradictions:
+            raise ValueError(
+                f"Pinned decision_context.json drops admitted contradiction evidence: {dropped_contradictions}"
+            )
     else:
         for idx, ev in enumerate(admitted_evidence):
             status = ev["epistemic_status"]
@@ -426,9 +492,10 @@ def evaluate_observable_bundle(
                     }
                 )
 
-    options_considered = list(
-        ctx.get("options_considered")
-        or [
+    options_considered = (
+        list(ctx["options_considered"])
+        if "options_considered" in ctx and ctx["options_considered"] is not None
+        else [
             {
                 "option_id": "OPT-OBSERVABLE-BASELINE",
                 "summary": f"Operate strictly on observable evidence admitted as of {as_of_utc}.",
@@ -437,16 +504,18 @@ def evaluate_observable_bundle(
             }
         ]
     )
-    constraints = list(
-        ctx.get("constraints")
-        or [
+    constraints = (
+        list(ctx["constraints"])
+        if "constraints" in ctx and ctx["constraints"] is not None
+        else [
             f"All claims restricted to observable artifacts at or before {as_of_utc}.",
             "Hidden truth and post-cutoff records excluded from observable reasoning.",
         ]
     )
-    unknowns = list(
-        ctx.get("unknowns")
-        or [f"Post-cutoff outcomes after {as_of_utc} are unavailable as of cutoff."]
+    unknowns = (
+        list(ctx["unknowns"])
+        if "unknowns" in ctx and ctx["unknowns"] is not None
+        else [f"Post-cutoff outcomes after {as_of_utc} are unavailable as of cutoff."]
     )
 
     dossier = build_observable_decision_dossier(
