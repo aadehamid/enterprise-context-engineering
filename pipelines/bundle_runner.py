@@ -1,21 +1,24 @@
 """End-to-end observable bundle ingestion, context assembly, and blind rubric runner.
 
 Consumes cutoff-scoped observable export directories (matching the `cutoff_manifest.json` +
-`epm_kpi_fixture.json` layout produced by WorldExportBundle v2 exporters, plus optional
-`evidence_items.json` and `decision_context.json`), verifies SHA-256 artifact digests and
-path-traversal boundaries, assembles schema-validated `EvidenceItem`, `DecisionDossier`,
-`ArtifactManifest`, and `DatasetManifest` contracts via `pipelines/context_engine.py`, and
-scores answering claims via `evaluations/rubrics/blind_evaluator.py`.
+`epm_kpi_fixture.json` layout produced by cutoff-scoped exporters, plus optional manifest-pinned
+`evidence_items.json` and `decision_context.json`), verifies SHA-256 artifact digests, byte sizes,
+and recursive symlink/path-traversal boundaries, assembles schema-validated `EvidenceItem`,
+`DecisionDossier`, `ArtifactManifest`, and `DatasetManifest` contracts via
+`pipelines/context_engine.py`, and scores answering claims via
+`evaluations/rubrics/blind_evaluator.py`.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from evaluations.rubrics.blind_evaluator import evaluate_blind_answer
 from pipelines.context_engine import (
+    OBSERVABLE_CLASSIFICATIONS,
     SCHEMAS_DIR,
     build_artifact_manifest,
     build_dataset_manifest,
@@ -31,10 +34,22 @@ ROW_TIMESTAMP_KEYS: tuple[str, ...] = (
     "delivered_at_utc",
 )
 
+EVIDENCE_TIMESTAMP_KEYS: tuple[str, ...] = (
+    "authored_at",
+    "effective_from",
+    "recorded_at",
+    "ingested_at",
+    "published_at",
+)
 
-def _canonical_sha256(obj: Mapping[str, Any]) -> str:
+
+def _canonical_sha256(obj: Any) -> str:
     raw = json.dumps(obj, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
+
+
+def _artifact_id_for(filename: str) -> str:
+    return "ART-" + filename.upper().replace(".", "-").replace("_", "-").replace("/", "-")
 
 
 def _media_type_for(filename: str) -> str:
@@ -62,7 +77,9 @@ def _kpi_row_to_evidence_item(
     as_of_utc: str,
     provenance: Mapping[str, Any],
 ) -> tuple[dict[str, Any], list[str]]:
-    """Convert one observable KPI row into a schema-valid EvidenceItem and flag post-cutoff times."""
+    """Convert one observable KPI row into a schema-valid EvidenceItem; flag missing/post-cutoff times."""
+    if not isinstance(row, Mapping):
+        raise ValueError(f"epm_kpi_fixture.json kpis[{index}] must be a JSON object")
     cutoff_dt = parse_rfc3339_utc(as_of_utc)
     violations: list[str] = []
 
@@ -72,25 +89,29 @@ def _kpi_row_to_evidence_item(
     unit = str(row.get("unit") or "unitless")
     entity = str(row.get("entity_id") or row.get("facility_id") or "enterprise")
 
+    parsed_ts: dict[str, str] = {}
     for ts_key in ROW_TIMESTAMP_KEYS:
         raw_ts = row.get(ts_key)
-        if raw_ts is not None:
-            dt = parse_rfc3339_utc(str(raw_ts))
-            if dt > cutoff_dt:
-                violations.append(
-                    f"kpi[{index}] ({kpi_id}) {ts_key}={raw_ts} lies after cutoff {as_of_utc}"
-                )
+        if not isinstance(raw_ts, str) or not raw_ts.strip():
+            violations.append(f"kpi[{index}] ({kpi_id}) missing required timestamp {ts_key}")
+            continue
+        dt = parse_rfc3339_utc(raw_ts)
+        parsed_ts[ts_key] = raw_ts
+        if dt > cutoff_dt:
+            violations.append(
+                f"kpi[{index}] ({kpi_id}) {ts_key}={raw_ts} lies after cutoff {as_of_utc}"
+            )
 
-    recorded_at = str(row.get("recorded_at_utc") or as_of_utc)
-    effective_from = str(row.get("effective_at_utc") or recorded_at)
-    published_at = str(row.get("published_at_utc") or recorded_at)
-    ingested_at = str(row.get("delivered_at_utc") or published_at)
-    row_sha = _canonical_sha256(row)
+    recorded_at = parsed_ts.get("recorded_at_utc") or as_of_utc
+    effective_from = parsed_ts.get("effective_at_utc") or recorded_at
+    published_at = parsed_ts.get("published_at_utc") or recorded_at
+    ingested_at = parsed_ts.get("delivered_at_utc") or published_at
+    row_sha = _canonical_sha256(dict(row))
 
     item: dict[str, Any] = {
         "schema_version": "1.0.0",
         "evidence_id": f"EV-KPI-{index:04d}-{release_id}",
-        "artifact_id": "ART-EPM-KPI-FIXTURE",
+        "artifact_id": _artifact_id_for("epm_kpi_fixture.json"),
         "source_classification": "synthetic",
         "epistemic_status": "direct_evidence",
         "source_system": "epm_kpi_fixture",
@@ -116,17 +137,55 @@ def _kpi_row_to_evidence_item(
     return item, violations
 
 
-def load_and_verify_cutoff_bundle(bundle_dir: Path) -> dict[str, Any]:
+def _check_observable_evidence_item_integrity(
+    item: Mapping[str, Any],
+    *,
+    as_of_utc: str,
+) -> list[str]:
+    """Flag any hidden classification or post-cutoff timestamp on an evidence item in an observable bundle."""
+    cutoff_dt = parse_rfc3339_utc(as_of_utc)
+    ev_id = str(item.get("evidence_id") or "<unnamed>")
+    violations: list[str] = []
+    classification = str(item.get("source_classification") or "")
+    if classification not in OBSERVABLE_CLASSIFICATIONS:
+        violations.append(
+            f"observable evidence item {ev_id!r} carries forbidden source_classification={classification!r}"
+        )
+    ts = item.get("timestamps")
+    if isinstance(ts, Mapping):
+        for key in EVIDENCE_TIMESTAMP_KEYS:
+            val = ts.get(key)
+            if val is not None and parse_rfc3339_utc(str(val)) > cutoff_dt:
+                violations.append(
+                    f"observable evidence item {ev_id!r} {key}={val} lies after cutoff {as_of_utc}"
+                )
+    return violations
+
+
+def load_and_verify_cutoff_bundle(
+    bundle_dir: Path,
+    *,
+    hidden_location: str = "evaluation/hidden",
+) -> dict[str, Any]:
     """Load and SHA-256 verify a cutoff-scoped observable export directory fail-closed."""
+    if bundle_dir.is_symlink():
+        raise ValueError(f"Observable bundle directory cannot be a symlink: {bundle_dir}")
     root = bundle_dir.resolve()
     if not root.is_dir():
         raise FileNotFoundError(f"Observable bundle directory does not exist: {bundle_dir}")
+
+    norm_hidden = hidden_location.strip().strip("/")
+    if norm_hidden and f"/{norm_hidden}/" in f"/{root.as_posix().strip('/')}/":
+        raise ValueError(
+            f"Observable bundle directory {root} must not reside inside hidden_location {hidden_location!r}"
+        )
 
     manifest_path = root / "cutoff_manifest.json"
     if not manifest_path.is_file() or manifest_path.is_symlink():
         raise FileNotFoundError(f"Missing required cutoff_manifest.json in {bundle_dir}")
 
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest_raw = manifest_path.read_bytes()
+    manifest = json.loads(manifest_raw.decode("utf-8"))
     if not isinstance(manifest, dict):
         raise ValueError("cutoff_manifest.json must decode to a JSON object")
 
@@ -137,55 +196,82 @@ def load_and_verify_cutoff_bundle(bundle_dir: Path) -> dict[str, Any]:
     if not isinstance(artifacts_map, Mapping) or not artifacts_map:
         raise ValueError("cutoff_manifest.json must contain a non-empty 'artifacts' mapping")
 
+    # Recursively walk the bundle directory without following symlinks so no nested file or symlink hides.
+    discovered_files: set[str] = set()
+    for dirpath, dirnames, filenames in os.walk(root, followlinks=False):
+        current = Path(dirpath)
+        for dname in dirnames:
+            dpath = current / dname
+            if dpath.is_symlink():
+                raise ValueError(
+                    f"Symlink directory forbidden inside bundle: {dpath.relative_to(root).as_posix()}"
+                )
+        for fname in filenames:
+            fpath = current / fname
+            rel = fpath.relative_to(root).as_posix()
+            if fpath.is_symlink():
+                raise ValueError(f"Symlink file forbidden inside bundle: {rel}")
+            discovered_files.add(rel)
+
     verified_artifacts: dict[str, dict[str, Any]] = {}
     observable_payloads: dict[str, bytes] = {
-        "cutoff_manifest.json": manifest_path.read_bytes(),
+        "cutoff_manifest.json": manifest_raw,
     }
+    seen_declared_rel_paths: set[str] = {"cutoff_manifest.json"}
 
     for fname, entry in sorted(artifacts_map.items()):
+        fname_str = str(fname)
         if not isinstance(entry, Mapping):
-            raise ValueError(f"Artifact manifest entry for {fname!r} must be a mapping")
-        if not _is_safe_relative_path(str(fname)):
-            raise ValueError(f"Unsafe artifact filename in cutoff_manifest.json: {fname!r}")
+            raise ValueError(f"Artifact manifest entry for {fname_str!r} must be a mapping")
+        if not _is_safe_relative_path(fname_str) or fname_str == "cutoff_manifest.json":
+            raise ValueError(f"Unsafe artifact filename in cutoff_manifest.json: {fname_str!r}")
         rel_path = str(entry.get("relative_path") or "")
-        if not _is_safe_relative_path(rel_path):
-            raise ValueError(f"Unsafe relative_path for {fname!r}: {rel_path!r}")
-        fpath = root / fname
+        if not _is_safe_relative_path(rel_path) or rel_path in seen_declared_rel_paths:
+            raise ValueError(f"Unsafe or duplicate relative_path for {fname_str!r}: {rel_path!r}")
+        seen_declared_rel_paths.add(rel_path)
+
+        if "bytes" not in entry or isinstance(entry["bytes"], bool) or not isinstance(entry["bytes"], int):
+            raise ValueError(f"Artifact manifest entry for {fname_str!r} must include integer 'bytes'")
+        expected_bytes = entry["bytes"]
+        expected_sha = str(entry.get("sha256") or "")
+
+        fpath = root / fname_str
         if fpath.is_symlink() or not fpath.is_file():
-            raise FileNotFoundError(f"Manifest artifact missing or symlink: {fname!r}")
+            raise FileNotFoundError(f"Manifest artifact missing or symlink: {fname_str!r}")
         if not fpath.resolve().is_relative_to(root):
-            raise ValueError(f"Artifact path escapes bundle directory: {fname!r}")
+            raise ValueError(f"Artifact path escapes bundle directory: {fname_str!r}")
 
         raw = fpath.read_bytes()
-        expected_bytes = entry.get("bytes")
-        expected_sha = str(entry.get("sha256") or "")
         actual_sha = hashlib.sha256(raw).hexdigest()
-        if expected_bytes is not None and len(raw) != int(expected_bytes):
+        if len(raw) != expected_bytes:
             raise ValueError(
-                f"Byte size mismatch for {fname!r}: actual={len(raw)} != manifest={expected_bytes}"
+                f"Byte size mismatch for {fname_str!r}: actual={len(raw)} != manifest={expected_bytes}"
             )
         if actual_sha != expected_sha:
             raise ValueError(
-                f"SHA-256 mismatch for {fname!r}: actual={actual_sha} != manifest={expected_sha}"
+                f"SHA-256 mismatch for {fname_str!r}: actual={actual_sha} != manifest={expected_sha}"
             )
-        verified_artifacts[fname] = {
+
+        canonical_disk_key = fpath.relative_to(root).as_posix()
+        verified_artifacts[canonical_disk_key] = {
             "relative_path": rel_path,
             "bytes": len(raw),
             "sha256": actual_sha,
             "raw": raw,
         }
-        observable_payloads[rel_path] = raw
+        observable_payloads[canonical_disk_key] = raw
 
-    # Include any additional observable JSON files in the bundle directory in leak scans.
-    for entry_path in sorted(root.iterdir()):
-        if entry_path.is_symlink():
-            raise ValueError(f"Symlink entries are forbidden inside bundle directory: {entry_path.name}")
-        if entry_path.is_file() and entry_path.name not in verified_artifacts and entry_path.name != "cutoff_manifest.json":
-            observable_payloads[entry_path.name] = entry_path.read_bytes()
+    # Reject any unlisted file anywhere inside the bundle directory so unverified files cannot inject data.
+    expected_disk_files = set(verified_artifacts.keys()) | {"cutoff_manifest.json"}
+    unlisted_files = sorted(discovered_files - expected_disk_files)
+    if unlisted_files:
+        raise ValueError(f"Unlisted files present inside observable bundle directory: {unlisted_files}")
 
     epm_kpi_fixture: dict[str, Any] | None = None
     if "epm_kpi_fixture.json" in verified_artifacts:
         epm_kpi_fixture = json.loads(verified_artifacts["epm_kpi_fixture.json"]["raw"].decode("utf-8"))
+        if not isinstance(epm_kpi_fixture, dict):
+            raise ValueError("epm_kpi_fixture.json must decode to a JSON object")
         if str(epm_kpi_fixture.get("as_of_utc") or "") != as_of_utc:
             raise ValueError(
                 f"epm_kpi_fixture.json as_of_utc ({epm_kpi_fixture.get('as_of_utc')!r}) "
@@ -193,17 +279,15 @@ def load_and_verify_cutoff_bundle(bundle_dir: Path) -> dict[str, Any]:
             )
 
     extra_evidence: list[dict[str, Any]] = []
-    evidence_path = root / "evidence_items.json"
-    if evidence_path.is_file():
-        loaded_ev = json.loads(evidence_path.read_text(encoding="utf-8"))
+    if "evidence_items.json" in verified_artifacts:
+        loaded_ev = json.loads(verified_artifacts["evidence_items.json"]["raw"].decode("utf-8"))
         if not isinstance(loaded_ev, list):
             raise ValueError("evidence_items.json must contain a JSON list")
         extra_evidence = [dict(item) for item in loaded_ev]
 
     decision_context: dict[str, Any] = {}
-    ctx_path = root / "decision_context.json"
-    if ctx_path.is_file():
-        loaded_ctx = json.loads(ctx_path.read_text(encoding="utf-8"))
+    if "decision_context.json" in verified_artifacts:
+        loaded_ctx = json.loads(verified_artifacts["decision_context.json"]["raw"].decode("utf-8"))
         if not isinstance(loaded_ctx, dict):
             raise ValueError("decision_context.json must decode to a JSON object")
         decision_context = loaded_ctx
@@ -213,6 +297,7 @@ def load_and_verify_cutoff_bundle(bundle_dir: Path) -> dict[str, Any]:
         "as_of_utc": as_of_utc,
         "cutoff_slug": cutoff_slug,
         "manifest": manifest,
+        "manifest_raw": manifest_raw,
         "verified_artifacts": verified_artifacts,
         "observable_payloads": observable_payloads,
         "epm_kpi_fixture": epm_kpi_fixture,
@@ -226,12 +311,13 @@ def evaluate_observable_bundle(
     *,
     role_scope: str = "PLANNER",
     answer_claims: Sequence[Mapping[str, Any]] | None = None,
+    reference_evidence_items: Sequence[Mapping[str, Any]] = (),
     hidden_location: str = "evaluation/hidden",
     hidden_forbidden_tokens: Sequence[str] = (),
     schemas_dir: Path = SCHEMAS_DIR,
 ) -> dict[str, Any]:
     """Ingest a cutoff-scoped observable bundle, build ECE contracts, and score blind claims."""
-    bundle = load_and_verify_cutoff_bundle(bundle_dir)
+    bundle = load_and_verify_cutoff_bundle(bundle_dir, hidden_location=hidden_location)
     as_of_utc: str = bundle["as_of_utc"]
     cutoff_slug: str = bundle["cutoff_slug"]
     ctx: dict[str, Any] = bundle["decision_context"]
@@ -246,15 +332,16 @@ def evaluate_observable_bundle(
         }
     )
 
-    # 1. Build schema-validated ArtifactManifests and DatasetManifest (with leak scan).
+    # 1. Build schema-validated ArtifactManifests and DatasetManifest (with recursive leak scan).
     artifact_manifests: list[dict[str, Any]] = []
-    for fname, meta in sorted(bundle["verified_artifacts"].items()):
-        art_id = "ART-" + fname.upper().replace(".", "-").replace("_", "-")
+    artifact_digests: dict[str, str] = {}
+    for disk_key, meta in sorted(bundle["verified_artifacts"].items()):
+        artifact_digests[disk_key] = meta["sha256"]
         artifact_manifests.append(
             build_artifact_manifest(
-                artifact_id=art_id,
-                artifact_type=Path(fname).stem,
-                media_type=_media_type_for(fname),
+                artifact_id=_artifact_id_for(disk_key),
+                artifact_type=Path(disk_key).stem,
+                media_type=_media_type_for(disk_key),
                 uri=meta["relative_path"],
                 content_bytes=meta["raw"],
                 source_classification="synthetic",
@@ -272,7 +359,7 @@ def evaluate_observable_bundle(
         generated_at=as_of_utc,
         seed=provenance["seed"],
         generator_version=str(provenance["generator_version"]),
-        config_bytes=bundle["observable_payloads"]["cutoff_manifest.json"],
+        config_bytes=bundle["manifest_raw"],
         hidden_location=hidden_location,
         artifacts=artifact_manifests,
         observable_payloads=bundle["observable_payloads"],
@@ -280,23 +367,31 @@ def evaluate_observable_bundle(
         schemas_dir=schemas_dir,
     )
 
-    # 2. Collect EvidenceItems from epm_kpi_fixture.json and optional evidence_items.json.
-    all_evidence_items: list[dict[str, Any]] = []
+    # 2. Collect EvidenceItems from epm_kpi_fixture.json and manifest-pinned evidence_items.json.
+    observable_evidence_items: list[dict[str, Any]] = []
     cutoff_integrity_violations: list[str] = []
     if bundle["epm_kpi_fixture"] is not None:
-        for idx, row in enumerate(bundle["epm_kpi_fixture"].get("kpis") or []):
+        raw_kpis = bundle["epm_kpi_fixture"].get("kpis")
+        if not isinstance(raw_kpis, list):
+            raise ValueError("epm_kpi_fixture.json 'kpis' must be a JSON list")
+        for idx, row in enumerate(raw_kpis):
             ev_item, row_violations = _kpi_row_to_evidence_item(
                 row,
                 index=idx,
                 as_of_utc=as_of_utc,
                 provenance=provenance,
             )
-            all_evidence_items.append(ev_item)
+            observable_evidence_items.append(ev_item)
             cutoff_integrity_violations.extend(row_violations)
-    all_evidence_items.extend(bundle["extra_evidence"])
+
+    for ev_item in bundle["extra_evidence"]:
+        observable_evidence_items.append(ev_item)
+        cutoff_integrity_violations.extend(
+            _check_observable_evidence_item_integrity(ev_item, as_of_utc=as_of_utc)
+        )
 
     admitted_evidence = filter_observable_evidence_as_of(
-        all_evidence_items,
+        observable_evidence_items,
         cutoff_at=as_of_utc,
         schemas_dir=schemas_dir,
     )
@@ -309,15 +404,27 @@ def evaluate_observable_bundle(
         dossier_claims = [dict(c) for c in ctx["claims"]]
     else:
         for idx, ev in enumerate(admitted_evidence):
-            dossier_claims.append(
-                {
-                    "claim_id": f"CLM-OBS-{idx + 1:04d}",
-                    "statement": ev["claim_text"],
-                    "epistemic_status": ev["epistemic_status"],
-                    "supporting_evidence_ids": [ev["evidence_id"]],
-                    "contradicting_evidence_ids": [],
-                }
-            )
+            status = ev["epistemic_status"]
+            if status == "contradiction":
+                dossier_claims.append(
+                    {
+                        "claim_id": f"CLM-OBS-{idx + 1:04d}",
+                        "statement": ev["claim_text"],
+                        "epistemic_status": "contradiction",
+                        "supporting_evidence_ids": [ev["evidence_id"]],
+                        "contradicting_evidence_ids": [ev["evidence_id"]],
+                    }
+                )
+            else:
+                dossier_claims.append(
+                    {
+                        "claim_id": f"CLM-OBS-{idx + 1:04d}",
+                        "statement": ev["claim_text"],
+                        "epistemic_status": status,
+                        "supporting_evidence_ids": [ev["evidence_id"]],
+                        "contradicting_evidence_ids": [],
+                    }
+                )
 
     options_considered = list(
         ctx.get("options_considered")
@@ -349,7 +456,7 @@ def evaluate_observable_bundle(
         role_scope=role_scope,
         cutoff_at=as_of_utc,
         source_classification="synthetic",
-        evidence_items=all_evidence_items,
+        evidence_items=observable_evidence_items,
         claims=dossier_claims,
         options_considered=options_considered,
         constraints=constraints,
@@ -358,15 +465,20 @@ def evaluate_observable_bundle(
         schemas_dir=schemas_dir,
     )
 
-    # 4. Evaluate answering claims (supplied or baseline grounded observable synthesis).
+    # 4. Evaluate answering claims against observable + optional external blind-reference items.
     if answer_claims is not None:
+        if not all(isinstance(c, Mapping) for c in answer_claims):
+            raise ValueError("Every entry in answer_claims must be a JSON object")
         scored_claims = [dict(c) for c in answer_claims]
         answer_source = "caller_supplied"
     else:
         scored_claims = []
         for idx, clm in enumerate(dossier["claims"]):
-            cited = list(clm.get("supporting_evidence_ids") or []) + list(
-                clm.get("contradicting_evidence_ids") or []
+            cited = list(
+                dict.fromkeys(
+                    list(clm.get("supporting_evidence_ids") or [])
+                    + list(clm.get("contradicting_evidence_ids") or [])
+                )
             )
             scored_claims.append(
                 {
@@ -387,10 +499,11 @@ def evaluate_observable_bundle(
             )
         answer_source = "baseline_observable_synthesis"
 
+    scoring_corpus = list(observable_evidence_items) + [dict(item) for item in reference_evidence_items]
     rubric = evaluate_blind_answer(
         answer_claims=scored_claims,
         observable_dossier=dossier,
-        all_evidence_items=all_evidence_items,
+        all_evidence_items=scoring_corpus,
         hidden_forbidden_tokens=hidden_forbidden_tokens,
     )
 
@@ -402,10 +515,15 @@ def evaluate_observable_bundle(
         "role_scope": role_scope,
         "answer_source": answer_source,
         "verified_artifact_count": len(artifact_manifests),
-        "total_evidence_items": len(all_evidence_items),
+        "artifact_digests": artifact_digests,
+        "total_evidence_items": len(observable_evidence_items),
         "admitted_evidence_count": len(admitted_evidence),
         "dataset_id": dataset_manifest["dataset_id"],
+        "dataset_manifest_sha256": _canonical_sha256(dataset_manifest),
         "dossier_id": dossier["dossier_id"],
+        "dossier_sha256": _canonical_sha256(dossier),
+        "scored_claims_sha256": _canonical_sha256(scored_claims),
+        "forbidden_tokens_count": len([t for t in hidden_forbidden_tokens if t.strip()]),
         "cutoff_integrity_violations": cutoff_integrity_violations,
         "rubric": rubric,
         "passed": passed,

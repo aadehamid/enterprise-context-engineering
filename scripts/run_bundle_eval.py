@@ -15,6 +15,13 @@ if str(REPO_ROOT) not in sys.path:
 from pipelines.bundle_runner import evaluate_observable_bundle  # noqa: E402
 
 
+def _load_json_list(path: Path, flag_name: str) -> list[dict[str, Any]]:
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, list) or not all(isinstance(item, dict) for item in raw):
+        raise ValueError(f"{flag_name} JSON file must contain a list of objects")
+    return raw
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
@@ -29,6 +36,12 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         default=None,
         help="Optional JSON file containing a list of structured answering-agent claims.",
+    )
+    parser.add_argument(
+        "--reference-evidence",
+        type=Path,
+        default=None,
+        help="Optional external JSON list of reference (including hidden/post-cutoff) evidence items for blind scoring.",
     )
     parser.add_argument(
         "--hidden-location",
@@ -49,38 +62,56 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
-    claims: list[dict[str, Any]] | None = None
-    if args.answer_claims is not None:
-        raw_claims = json.loads(args.answer_claims.read_text(encoding="utf-8"))
-        if not isinstance(raw_claims, list):
-            print("ERROR: --answer-claims JSON file must contain a list", file=sys.stderr)
-            return 2
-        claims = raw_claims
-
     try:
+        claims = (
+            _load_json_list(args.answer_claims, "--answer-claims")
+            if args.answer_claims is not None
+            else None
+        )
+        ref_evidence = (
+            _load_json_list(args.reference_evidence, "--reference-evidence")
+            if args.reference_evidence is not None
+            else []
+        )
         report = evaluate_observable_bundle(
             args.bundle_dir,
             role_scope=args.role_scope,
             answer_claims=claims,
+            reference_evidence_items=ref_evidence,
             hidden_location=args.hidden_location,
             hidden_forbidden_tokens=args.forbidden_token,
         )
-    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(
+                json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+            )
+    except (
+        FileNotFoundError,
+        ValueError,
+        RuntimeError,
+        TypeError,
+        KeyError,
+        OSError,
+        json.JSONDecodeError,
+    ) as exc:
         print(f"FAIL: {exc}", file=sys.stderr)
         return 1
 
-    if args.output is not None:
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
     rubric = report["rubric"]
+    details = ""
+    if not report["passed"]:
+        reasons = list(rubric.get("failure_reasons") or []) + list(
+            report.get("cutoff_integrity_violations") or []
+        )
+        details = f" reasons={reasons}"
     print(
         f"ECE bundle eval: passed={report['passed']} cutoff={report['cutoff_slug']} "
         f"admitted={report['admitted_evidence_count']}/{report['total_evidence_items']} "
         f"provenance={rubric['claim_provenance_rate']} "
         f"temporal_leaks={rubric['temporal_leak_count']} "
         f"hidden_leaks={rubric['hidden_truth_leak_count']} "
-        f"sha256={report['report_sha256']}"
+        f"sha256={report['report_sha256']}{details}"
     )
     return 0 if report["passed"] else 1
 

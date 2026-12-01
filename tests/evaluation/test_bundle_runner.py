@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -56,6 +57,16 @@ def _write_synthetic_cutoff_bundle(
             },
         ]
     )
+    artifacts: dict[str, dict] = {}
+
+    def _pin(fname: str, payload_bytes: bytes) -> None:
+        (bundle_dir / fname).write_bytes(payload_bytes)
+        artifacts[fname] = {
+            "relative_path": f"observable/cutoffs/{cutoff_slug}/{fname}",
+            "bytes": len(payload_bytes),
+            "sha256": hashlib.sha256(payload_bytes).hexdigest(),
+        }
+
     epm_fixture = {
         "schema_version": "2.0.0",
         "as_of_utc": as_of_utc,
@@ -64,26 +75,14 @@ def _write_synthetic_cutoff_bundle(
         "row_count": len(rows),
         "kpis": rows,
     }
-    epm_path = bundle_dir / "epm_kpi_fixture.json"
-    epm_bytes = (json.dumps(epm_fixture, indent=2, sort_keys=True) + "\n").encode("utf-8")
-    epm_path.write_bytes(epm_bytes)
+    _pin("epm_kpi_fixture.json", (json.dumps(epm_fixture, indent=2, sort_keys=True) + "\n").encode("utf-8"))
 
-    artifacts: dict[str, dict] = {
-        "epm_kpi_fixture.json": {
-            "relative_path": f"observable/cutoffs/{cutoff_slug}/epm_kpi_fixture.json",
-            "bytes": len(epm_bytes),
-            "sha256": hashlib.sha256(epm_bytes).hexdigest(),
-        }
-    }
     if extra_text_payload is not None:
-        note_path = bundle_dir / "operator_note.csv"
-        note_bytes = extra_text_payload.encode("utf-8")
-        note_path.write_bytes(note_bytes)
-        artifacts["operator_note.csv"] = {
-            "relative_path": f"observable/cutoffs/{cutoff_slug}/operator_note.csv",
-            "bytes": len(note_bytes),
-            "sha256": hashlib.sha256(note_bytes).hexdigest(),
-        }
+        _pin("operator_note.csv", extra_text_payload.encode("utf-8"))
+    if extra_evidence is not None:
+        _pin("evidence_items.json", (json.dumps(extra_evidence, indent=2, sort_keys=True) + "\n").encode("utf-8"))
+    if decision_context is not None:
+        _pin("decision_context.json", (json.dumps(decision_context, indent=2, sort_keys=True) + "\n").encode("utf-8"))
 
     manifest = {
         "schema_version": "2.0.0",
@@ -95,28 +94,37 @@ def _write_synthetic_cutoff_bundle(
     (bundle_dir / "cutoff_manifest.json").write_text(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-
-    if extra_evidence is not None:
-        (bundle_dir / "evidence_items.json").write_text(
-            json.dumps(extra_evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-        )
-    if decision_context is not None:
-        (bundle_dir / "decision_context.json").write_text(
-            json.dumps(decision_context, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-        )
     return bundle_dir
 
 
 class TestBundleRunner(unittest.TestCase):
-    def test_clean_cutoff_bundle_passes_api_and_cli_with_deterministic_digest(self) -> None:
+    def test_clean_cutoff_bundle_passes_api_and_cli_and_digest_tracks_content(self) -> None:
         with tempfile.TemporaryDirectory(prefix="ece-bundle-clean-") as td:
-            bdir = _write_synthetic_cutoff_bundle(Path(td))
+            bdir = _write_synthetic_cutoff_bundle(Path(td) / "b1")
+            bdir_diff = _write_synthetic_cutoff_bundle(
+                Path(td) / "b2",
+                kpi_rows=[
+                    {
+                        "kpi_id": "KPI-MARGIN-01",
+                        "entity_id": "PLANT-LSC-1",
+                        "value": 99.99,
+                        "unit": "USD/bbl",
+                        "release_id": "REL-001",
+                        "effective_at_utc": "2026-08-25T10:00:00Z",
+                        "recorded_at_utc": "2026-08-25T10:05:00Z",
+                        "published_at_utc": "2026-08-25T10:10:00Z",
+                        "delivered_at_utc": "2026-08-25T10:15:00Z",
+                    }
+                ],
+            )
             report = evaluate_observable_bundle(
                 bdir,
                 role_scope="PLANNER",
                 hidden_forbidden_tokens=["CANARY-HIDDEN-999"],
             )
+            report_diff = evaluate_observable_bundle(bdir_diff, role_scope="PLANNER")
             self.assertTrue(report["passed"])
+            self.assertNotEqual(report["report_sha256"], report_diff["report_sha256"])
             self.assertEqual(report["admitted_evidence_count"], 2)
             self.assertEqual(report["cutoff_integrity_violations"], [])
             self.assertEqual(report["rubric"]["claim_provenance_rate"], 1.0)
@@ -145,80 +153,107 @@ class TestBundleRunner(unittest.TestCase):
             cli_report = json.loads(out_json.read_text(encoding="utf-8"))
             self.assertEqual(cli_report["report_sha256"], report["report_sha256"])
 
-    def test_tampered_sha256_and_path_traversal_fail_closed(self) -> None:
+    def test_tampered_sha256_unlisted_files_symlinks_and_path_traversal_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory(prefix="ece-bundle-tamper-") as td:
-            bdir = _write_synthetic_cutoff_bundle(Path(td))
-            # Mutate epm_kpi_fixture.json bytes after manifest digest was written.
+            # 1. Same-length byte flip specifically exercises SHA-256 verification (not just size).
+            bdir = _write_synthetic_cutoff_bundle(Path(td) / "sha")
             epm = bdir / "epm_kpi_fixture.json"
-            epm.write_text(epm.read_text(encoding="utf-8") + " ", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "Byte size mismatch|SHA-256 mismatch"):
+            text = epm.read_text(encoding="utf-8")
+            epm.write_text(text.replace("12.45", "12.46"), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                 evaluate_observable_bundle(bdir)
 
-            # Path traversal in cutoff_manifest.json relative_path fails closed.
-            bdir2 = _write_synthetic_cutoff_bundle(Path(td) / "sub2")
-            mpath = bdir2 / "cutoff_manifest.json"
+            # 2. Unlisted file anywhere (including nested subdir) fails closed.
+            bdir2 = _write_synthetic_cutoff_bundle(Path(td) / "unlisted")
+            (bdir2 / "sub").mkdir()
+            (bdir2 / "sub" / "rogue.txt").write_text("CANARY-HIDDEN-999", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unlisted files"):
+                evaluate_observable_bundle(bdir2, hidden_forbidden_tokens=["CANARY-HIDDEN-999"])
+
+            # 3. Symlink inside nested subdir fails closed.
+            bdir3 = _write_synthetic_cutoff_bundle(Path(td) / "sym")
+            (bdir3 / "sub").mkdir()
+            os.symlink(bdir3 / "cutoff_manifest.json", bdir3 / "sub" / "link.json")
+            with self.assertRaisesRegex(ValueError, "Symlink file forbidden"):
+                evaluate_observable_bundle(bdir3)
+
+            # 4. Path traversal in cutoff_manifest.json relative_path fails closed.
+            bdir4 = _write_synthetic_cutoff_bundle(Path(td) / "trav")
+            mpath = bdir4 / "cutoff_manifest.json"
             mdata = json.loads(mpath.read_text(encoding="utf-8"))
             mdata["artifacts"]["epm_kpi_fixture.json"]["relative_path"] = "../escape/epm.json"
             mpath.write_text(json.dumps(mdata), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "Unsafe relative_path"):
-                evaluate_observable_bundle(bdir2)
+            with self.assertRaisesRegex(ValueError, "Unsafe or duplicate relative_path"):
+                evaluate_observable_bundle(bdir4)
 
-    def test_post_cutoff_kpi_row_and_hidden_canary_leak_fail_closed(self) -> None:
+            # 5. Bundle stored under hidden_location fails closed.
+            bdir_hidden = _write_synthetic_cutoff_bundle(Path(td) / "evaluation" / "hidden")
+            with self.assertRaisesRegex(ValueError, "must not reside inside hidden_location"):
+                evaluate_observable_bundle(bdir_hidden, hidden_location="evaluation/hidden")
+
+    def test_missing_timestamps_post_cutoff_and_isolated_future_citation_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory(prefix="ece-bundle-leaks-") as td:
-            # 1. Post-cutoff KPI row inside observable cutoff bundle triggers integrity violation.
-            bdir_future = _write_synthetic_cutoff_bundle(
-                Path(td) / "future",
-                kpi_rows=[
-                    {
-                        "kpi_id": "KPI-OK",
-                        "entity_id": "PLANT-LSC-1",
-                        "value": 10.0,
-                        "unit": "USD/bbl",
-                        "release_id": "REL-OK",
-                        "effective_at_utc": "2026-08-25T10:00:00Z",
-                        "recorded_at_utc": "2026-08-25T10:05:00Z",
-                        "published_at_utc": "2026-08-25T10:10:00Z",
-                        "delivered_at_utc": "2026-08-25T10:15:00Z",
-                    },
-                    {
-                        "kpi_id": "KPI-FUTURE",
-                        "entity_id": "PLANT-LSC-1",
-                        "value": 99.0,
-                        "unit": "USD/bbl",
-                        "release_id": "REL-FUTURE",
-                        "effective_at_utc": "2026-08-26T10:00:00Z",
-                        "recorded_at_utc": "2026-08-26T10:05:00Z",
-                        "published_at_utc": "2026-08-26T10:10:00Z",
-                        "delivered_at_utc": "2026-08-26T10:15:00Z",
-                    },
-                ],
+            # 1. KPI row missing required timestamps fails closed with integrity violations.
+            bdir_missing_ts = _write_synthetic_cutoff_bundle(
+                Path(td) / "missing_ts",
+                kpi_rows=[{"kpi_id": "KPI-NO-TS", "entity_id": "PLANT-LSC-1", "value": 5.0, "unit": "pct"}],
             )
-            future_report = evaluate_observable_bundle(bdir_future)
-            self.assertFalse(future_report["passed"])
-            self.assertEqual(future_report["admitted_evidence_count"], 1)
-            self.assertEqual(len(future_report["cutoff_integrity_violations"]), 4)
+            missing_report = evaluate_observable_bundle(bdir_missing_ts)
+            self.assertFalse(missing_report["passed"])
+            self.assertEqual(len(missing_report["cutoff_integrity_violations"]), 4)
 
-            # 2. Hidden canary token embedded in an observable bundle file fails closed.
+            # 2. Hidden canary token in manifest-verified observable artifact fails closed.
             bdir_canary = _write_synthetic_cutoff_bundle(
                 Path(td) / "canary",
                 extra_text_payload="note\nCANARY-HIDDEN-999 leaked value\n",
             )
             with self.assertRaisesRegex(ValueError, "forbidden hidden token"):
-                evaluate_observable_bundle(
-                    bdir_canary,
-                    hidden_forbidden_tokens=["CANARY-HIDDEN-999"],
-                )
+                evaluate_observable_bundle(bdir_canary, hidden_forbidden_tokens=["CANARY-HIDDEN-999"])
 
-            # 3. Caller-supplied answering claims citing a future ID fail via CLI exit code 1.
-            claims_file = Path(td) / "bad_claims.json"
-            claims_file.write_text(
+            # 3. Clean bundle (passes on its own) FAILS via CLI when caller answer cites external future ID.
+            bdir_clean = _write_synthetic_cutoff_bundle(Path(td) / "clean_for_blind")
+            self.assertTrue(evaluate_observable_bundle(bdir_clean)["passed"])
+
+            ref_ev_file = Path(td) / "ref_evidence.json"
+            ref_ev_file.write_text(
+                json.dumps(
+                    [
+                        {
+                            "schema_version": "1.0.0",
+                            "evidence_id": "EV-FUTURE-900",
+                            "artifact_id": "ART-FUTURE",
+                            "source_classification": "synthetic",
+                            "epistemic_status": "direct_evidence",
+                            "source_system": "post_event_audit",
+                            "locator": {"locator_kind": "row", "reference": "audit#1"},
+                            "claim_text": "Post-cutoff audit reading.",
+                            "timestamps": {
+                                "authored_at": "2026-08-26T10:00:00Z",
+                                "effective_from": "2026-08-26T10:00:00Z",
+                                "recorded_at": "2026-08-26T10:05:00Z",
+                                "ingested_at": "2026-08-26T10:10:00Z",
+                                "published_at": "2026-08-26T10:15:00Z",
+                            },
+                            "synthetic_provenance": {
+                                "scenario_id": "lsc-cutoff-01",
+                                "seed": 1,
+                                "generator_version": "test-1.0.0",
+                                "release_version": "1.0.0",
+                            },
+                        }
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            bad_claims_file = Path(td) / "bad_claims.json"
+            bad_claims_file.write_text(
                 json.dumps(
                     [
                         {
                             "claim_id": "ANS-BAD",
-                            "statement": "Future release EV-KPI-0001-REL-FUTURE jumped to 99.",
+                            "statement": "Citing future audit EV-FUTURE-900.",
                             "epistemic_status": "direct_evidence",
-                            "cited_evidence_ids": ["EV-KPI-0001-REL-FUTURE"],
+                            "cited_evidence_ids": ["EV-FUTURE-900"],
                         }
                     ]
                 ),
@@ -229,15 +264,52 @@ class TestBundleRunner(unittest.TestCase):
                     sys.executable,
                     str(CLI_PATH),
                     "--bundle-dir",
-                    str(bdir_future),
+                    str(bdir_clean),
+                    "--reference-evidence",
+                    str(ref_ev_file),
                     "--answer-claims",
-                    str(claims_file),
+                    str(bad_claims_file),
                 ],
                 capture_output=True,
                 text=True,
                 check=False,
             )
             self.assertEqual(proc.returncode, 1)
+            self.assertIn("temporal_leaks=2", proc.stdout)
+
+    def test_manifest_pinned_contradiction_evidence_item_passes_cleanly(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="ece-bundle-contra-") as td:
+            bdir = _write_synthetic_cutoff_bundle(
+                Path(td),
+                extra_evidence=[
+                    {
+                        "schema_version": "1.0.0",
+                        "evidence_id": "EV-CONTRA-01",
+                        "artifact_id": "ART-EVIDENCE-ITEMS-JSON",
+                        "source_classification": "synthetic",
+                        "epistemic_status": "contradiction",
+                        "source_system": "ops_log",
+                        "locator": {"locator_kind": "row", "reference": "ops#7"},
+                        "claim_text": "Shift log contradicts scheduled margin target.",
+                        "timestamps": {
+                            "authored_at": "2026-08-25T11:00:00Z",
+                            "effective_from": "2026-08-25T11:00:00Z",
+                            "recorded_at": "2026-08-25T11:05:00Z",
+                            "ingested_at": "2026-08-25T11:10:00Z",
+                            "published_at": "2026-08-25T11:15:00Z",
+                        },
+                        "synthetic_provenance": {
+                            "scenario_id": "lsc-cutoff-01",
+                            "seed": 1,
+                            "generator_version": "test-1.0.0",
+                            "release_version": "1.0.0",
+                        },
+                    }
+                ],
+            )
+            report = evaluate_observable_bundle(bdir)
+            self.assertTrue(report["passed"])
+            self.assertTrue(report["rubric"]["contradictions_acknowledged"])
 
 
 if __name__ == "__main__":
