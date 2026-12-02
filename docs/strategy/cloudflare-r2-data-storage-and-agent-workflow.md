@@ -460,7 +460,7 @@ After successful validation and upload:
 
 ### 8.1 Dataset release manifest (schema-valid example)
 
-Every dataset release includes a machine-readable manifest conforming to `schemas/dataset-manifest.schema.json` (`ece-contracts-v1.0.0`). Every artifact entry lists observable objects only; `hidden_truth_isolation` attests where hidden truth is stored separately (never inside the observable bucket). For live PPC releases, `pearland-petroleum-corporation` publishes validated manifests under `manifests/generation/ppc018/v1.0.0/dataset_manifest.json` in `pearland-petroleum-corp`:
+Every dataset release includes a machine-readable manifest conforming to `schemas/dataset-manifest.schema.json` (`ece-contracts-v1.0.0`). Every artifact entry lists observable objects only; `hidden_truth_isolation` attests isolation using a logical label rather than exposing a hidden R2 bucket name or key prefix inside an observable manifest. For live PPC releases, `pearland-petroleum-corporation` publishes validated manifests under `manifests/generation/ppc018/v1.0.0/dataset_manifest.json` in `pearland-petroleum-corp`:
 
 ```json
 {
@@ -477,7 +477,7 @@ Every dataset release includes a machine-readable manifest conforming to `schema
   },
   "hidden_truth_isolation": {
     "isolated": true,
-    "hidden_location": "r2://<ECE_R2_HIDDEN_BUCKET>/evaluation/hidden/scenario=example-ci-v1/release=1.0.0/",
+    "hidden_location": "isolated-evaluator-only-store",
     "observable_leak_scan_passed": true,
     "scan_findings_count": 0
   },
