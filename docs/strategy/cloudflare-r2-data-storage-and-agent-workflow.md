@@ -46,7 +46,7 @@ R2 is the system of record for durable generated data and release artifacts. Git
 R2 stores durable data produced or used by the Enterprise Context Engineering benchmark and demonstration environment:
 
 - Optional approved public/reference inputs, where license and terms permit retention.
-- Canonical synthetic LSC enterprise reference data and decision truth.
+- Canonical synthetic enterprise reference data and decision truth (owned by the consuming world model, such as PPC in the integrated ecosystem).
 - Structured source-system-style records: planning, value opportunity, production impact, maintenance, laboratory, finance, and operational/OT summaries.
 - Synthetic documents: email threads, meeting notes, Teams transcripts, reports, backcast decks, PowerPoint presentations, decision memoranda, policies, procedures, and outcome reviews.
 - Rendered document bundles and their machine-readable artifact manifests.
@@ -68,29 +68,17 @@ R2 does **not** replace GitHub for:
 
 ## 3. Core storage principles
 
-### 3.1 One bucket per project
+### 3.1 Dedicated project buckets and observable-versus-hidden separation
 
-Use **one Cloudflare R2 bucket for this project only**. Do not use an R2 bucket assigned to another initiative, and do not store an unrelated project inside this bucket.
+Keep each enterprise initiative in its own dedicated R2 storage boundary rather than mixing unrelated projects in one bucket. Where an initiative enforces hard credential-level hidden-truth isolation, split storage into two dedicated buckets (as PPC implements under `ADR-0057`: `pearland-petroleum-corp` for observable artifacts and `pearland-petroleum-hidden` for restricted hidden truth, verified by HTTP 403 boundary proofs).
 
-The bucket name must be confirmed before the first write. A recommended name is:
+The actual bucket names are environment/configuration values. Do not hard-code them into committed application code.
 
-```text
-enterprise-context-engineering
-```
+**Each consuming enterprise keeps its own storage boundary:**
 
-If an organization-wide naming convention requires a prefix or suffix, use a clear project-specific equivalent, for example:
-
-```text
-lsc-enterprise-context-engineering
-```
-
-The actual bucket name is an environment/configuration value. Do not hard-code it into committed application code. Do not create multiple buckets for the same project unless an explicit security, region, retention, or organizational requirement justifies it.
-
-**Sibling projects such as PPC get their own separate bucket.** PPC is a downstream consumer of ECE contracts, not a tenant of this bucket. Sharing technology does not mean sharing storage:
-
-- Shared client/helper code (for example the `scripts/r2_client.py` factory) may be reused across projects.
-- Each project keeps its own bucket name, credentials, release manifests, scenario identifiers, and hidden-truth prefixes. ECE hidden truth is never placed in, or readable from, another project's bucket, and vice versa.
-- Cross-project use of ECE outputs goes through versioned, approved releases under `exports/`, not by reading ECE `cache/` or `evaluation/hidden/` prefixes directly.
+- Shared client/helper code may be reused across projects.
+- Each enterprise world keeps its own bucket names, credentials, release manifests, scenario identifiers, and hidden-truth prefixes. Hidden truth is never readable by operational retrieval or answering agents.
+- ECE does not duplicate PPC's canonical Refinery A corpus into a second competing bucket; ECE validates observable cutoff bundles directly and only needs its own bucket if standalone Phase 3 ECE indexes or non-PPC corpora are hosted later.
 
 ### 3.2 Durable data belongs in R2
 
@@ -207,20 +195,20 @@ If a write probe is necessary, write only a tiny object under `_probe/` or `note
 
 ---
 
-## 5. Bucket layout
+## 5. Reference bucket layout
 
-The project uses a stable prefix tree inside its dedicated R2 bucket.
+A consumer implementing this pattern uses a stable prefix tree (separating `evaluation/hidden/` into a distinct restricted bucket such as `pearland-petroleum-hidden` when enforcing credential-level isolation):
 
 ```text
-enterprise-context-engineering/
+<enterprise-r2-bucket>/
 ├── raw/                                      # Immutable approved inputs and source snapshots
 │   ├── public/                               # Public/open inputs retained under approved terms
 │   ├── approved-reference/                   # Curated reference inputs permitted for use
 │   └── manifests/                            # Source manifests, licenses, checksums
 │
 ├── cache/                                    # Durable generated and processed project data
-│   ├── canonical/                            # Canonical synthetic enterprise truth; controlled access
-│   │   └── scenario=lsc-ci-v1/
+│   ├── canonical/                            # Canonical synthetic enterprise truth; restricted hidden bucket in two-bucket deployments
+│   │   └── scenario=<scenario-id>/
 │   │       └── release=<release>/
 │   ├── structured/                           # Synthetic structured system records
 │   │   ├── planning/                         # LP plans, model readouts, regional economics
@@ -382,11 +370,11 @@ If a release must be regenerated because of a defect:
 ### 7.1 Standard workflow
 
 ```text
-1. Confirm the dedicated Enterprise Context Engineering bucket and target prefix.
+1. Confirm the target observable and hidden R2 buckets and versioned prefix.
 2. Load R2 secrets from approved secret storage or a protected local environment.
-3. Read only the required objects from R2.
+3. Read only the required observable objects from R2 (evaluator processes load hidden keys from the restricted bucket separately).
 4. Download or stream inputs to temporary local scratch storage.
-5. Generate canonical truth, structured source-style records, documents, graph exports, and evaluation assets.
+5. Process observable artifacts, manifests, graph exports, or evaluation assets (world-model owners such as PPC execute canonical truth generation in their own pipeline).
 6. Validate schemas, semantic constraints, temporal rules, provenance, quality, and reconciliation.
 7. Write outputs to a new versioned R2 prefix.
 8. Write manifests, checksums, run notes, and validation evidence.
@@ -766,23 +754,16 @@ Do not remove an artifact required to reproduce a published, reviewed, or benchm
 - Do not silently overwrite released data.
 - Do not run write probes against `cache/canonical/`, `cache/documents/`, or `evaluation/hidden/`.
 - Do not expose canonical hidden decision rationale, gold citations, expected outcomes, or hidden score keys to model tuning or standard retrieval.
-- Do not present synthetic records or artifacts as real LSC history.
+- Do not present synthetic records or artifacts as real enterprise history.
 
 ---
 
-## 14. Immediate implementation checklist
+## 14. Implementation status and remaining Phase 3 checklist
 
-- [ ] Confirm the dedicated R2 bucket name for Enterprise Context Engineering.
-- [ ] Create the bucket if it does not exist, following the one-project-per-bucket rule.
-- [ ] Create the stable prefix tree: `raw/`, `cache/`, `exports/`, `evaluation/`, `notes/`, and `_probe/`.
-- [ ] Add `boto3` and `botocore` to project dependencies.
-- [ ] Add `.env.example` with `CLOUDFLARE_ACCOUNT_ID`, `ECE_R2_BUCKET`, `R2_ACCESS_KEY_ID`, and `R2_SECRET_ACCESS_KEY` variable names only.
-- [ ] Update `.gitignore` to exclude `.env`, large generated data, local indexes, rendered artifacts, local databases, and hidden evaluation outputs.
-- [ ] Implement `scripts/r2_client.py` as a shared R2 client factory.
-- [ ] Implement dataset and artifact manifest creation with SHA-256 checksum validation.
-- [ ] Implement distinct access/configuration paths for development and hidden evaluation data.
-- [x] Validate the storage and hidden-isolation pattern end-to-end against a real multi-format synthetic corpus (`aadehamid/pearland-petroleum-corporation` `PPC-018`: 384 native artifacts across 12 formats in `pearland-petroleum-corp`, hidden ledger in `pearland-petroleum-hidden` with HTTP 403 boundary proof, replayed across 27 cutoffs via `scripts/run_bundle_eval.py`).
-- [ ] Stand up ECE's own Phase 3 retrieval index and pluggable domain-ontology ingestion pipeline over observable R2 bundles.
+- [x] Publish reusable dataset and artifact manifest contracts with SHA-256 verification (`ece-contracts-v1.0.0`, `pipelines/context_engine.py`, `pipelines/bundle_runner.py`, `scripts/run_bundle_eval.py`).
+- [x] Enforce distinct observable and hidden credential paths and validate the two-bucket storage pattern end-to-end against the canonical synthetic corpus (`aadehamid/pearland-petroleum-corporation` `PPC-018`: 384 native artifacts across 12 formats in `pearland-petroleum-corp`, hidden ledger in `pearland-petroleum-hidden` with HTTP 403 boundary proof, replayed across 27 cutoffs via `scripts/run_bundle_eval.py`).
+- [ ] Add reusable R2 reader/index utilities (`boto3` + `.env.example`) when ECE Phase 3 hosts standalone retrieval indexes over observable R2 bundles.
+- [ ] Stand up ECE's Phase 3 retrieval index and pluggable domain-ontology ingestion pipeline over observable R2 bundles.
 
 ---
 
