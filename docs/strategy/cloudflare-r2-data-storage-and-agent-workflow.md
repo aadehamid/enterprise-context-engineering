@@ -135,9 +135,9 @@ Use an S3-compatible Cloudflare R2 connection through `boto3`.
 | Region | `auto` |
 | Signature version | `s3v4` |
 | Client library | `boto3` using the S3 API |
-| Bucket | `ECE_R2_BUCKET` environment variable |
-| Access Key ID | `R2_ACCESS_KEY_ID` from protected secret storage |
-| Secret Access Key | `R2_SECRET_ACCESS_KEY` from protected secret storage |
+| Bucket | `ECE_R2_OBSERVABLE_BUCKET` (observable) and separate `ECE_R2_HIDDEN_BUCKET` (restricted evaluator-only) |
+| Access Key ID | `R2_OBSERVABLE_ACCESS_KEY_ID` (and separate `R2_HIDDEN_ACCESS_KEY_ID` for restricted evaluator runs) |
+| Secret Access Key | `R2_OBSERVABLE_SECRET_ACCESS_KEY` (and separate `R2_HIDDEN_SECRET_ACCESS_KEY` for restricted evaluator runs) |
 
 ### 4.1 Python connection example
 
@@ -148,9 +148,9 @@ import boto3
 from botocore.config import Config
 
 ACCOUNT_ID = os.environ["CLOUDFLARE_ACCOUNT_ID"]
-BUCKET = os.environ["ECE_R2_BUCKET"]
-ACCESS_KEY_ID = os.environ["R2_ACCESS_KEY_ID"]
-SECRET_ACCESS_KEY = os.environ["R2_SECRET_ACCESS_KEY"]
+BUCKET = os.environ["ECE_R2_OBSERVABLE_BUCKET"]
+ACCESS_KEY_ID = os.environ["R2_OBSERVABLE_ACCESS_KEY_ID"]
+SECRET_ACCESS_KEY = os.environ["R2_OBSERVABLE_SECRET_ACCESS_KEY"]
 
 client = boto3.client(
     "s3",
@@ -162,13 +162,18 @@ client = boto3.client(
 )
 ```
 
-Use a project-local `.env.example` for variable names only:
+Use a project-local `.env.example` for variable names only (keeping observable and restricted hidden credentials in separate files, such as PPC's `r2-standard.env` for `pearland-petroleum-corp` and `r2-hidden.env` for `pearland-petroleum-hidden`; a single standalone bucket applies only to an isolated non-PPC experiment):
 
 ```bash
 CLOUDFLARE_ACCOUNT_ID=
-ECE_R2_BUCKET=enterprise-context-engineering
-R2_ACCESS_KEY_ID=
-R2_SECRET_ACCESS_KEY=
+ECE_R2_OBSERVABLE_BUCKET=
+R2_OBSERVABLE_ACCESS_KEY_ID=
+R2_OBSERVABLE_SECRET_ACCESS_KEY=
+
+# Restricted evaluator-only credentials (separate file/secret store; never passed to operational retrieval agents)
+# ECE_R2_HIDDEN_BUCKET=
+# R2_HIDDEN_ACCESS_KEY_ID=
+# R2_HIDDEN_SECRET_ACCESS_KEY=
 
 # Optional local services and model settings
 NEO4J_URI=
@@ -453,21 +458,21 @@ After successful validation and upload:
 
 ## 8. Manifests, provenance, and integrity controls
 
-### 8.1 Required dataset release manifest
+### 8.1 Dataset release manifest (illustrative example)
 
-Every dataset release should include a machine-readable manifest similar to the following:
+Every dataset release includes a machine-readable manifest conforming to `schemas/dataset-manifest.schema.json` (`ece-contracts-v1.0.0`). The snippet below is an illustrative historical draft layout (for live PPC releases, `pearland-petroleum-corporation` publishes validated manifests under `manifests/generation/ppc018/v1.0.0/dataset_manifest.json` in `pearland-petroleum-corp`):
 
 ```json
 {
   "project": "enterprise-context-engineering",
-  "fictitious_enterprise": "Lagos Specialty Chemicals",
+  "fictitious_enterprise": "Illustrative Synthetic Enterprise (historical LSC draft)",
   "release": "0.1.0",
   "run_id": "ece-gen-20260920-001",
   "generated_at": "2026-09-20T00:00:00Z",
   "synthetic": true,
   "classification": "synthetic",
   "scenario": {
-    "name": "lsc-ci-v1",
+    "name": "example-ci-v1",
     "version": "1.0.0",
     "seed": 20260920,
     "scale_profile": "pilot"
@@ -478,7 +483,7 @@ Every dataset release should include a machine-readable manifest similar to the 
     "generator_version": "0.1.0"
   },
   "storage": {
-    "bucket": "<ECE_R2_BUCKET>",
+    "bucket": "<ECE_R2_OBSERVABLE_BUCKET>",
     "canonical_prefix": "cache/canonical/scenario=lsc-ci-v1/release=0.1.0/",
     "structured_prefix": "cache/structured/",
     "documents_prefix": "cache/documents/",
@@ -693,7 +698,7 @@ R2 should contain:
 
 When a CI pipeline or agent requires R2 access:
 
-- Inject `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, and `ECE_R2_BUCKET` via secure repository/environment secrets.
+- Inject observable-bucket credentials (`CLOUDFLARE_ACCOUNT_ID`, `R2_OBSERVABLE_ACCESS_KEY_ID`, `R2_OBSERVABLE_SECRET_ACCESS_KEY`, and `ECE_R2_OBSERVABLE_BUCKET`) via secure repository/environment secrets. Keep restricted hidden-bucket credentials (`ECE_R2_HIDDEN_BUCKET`, `R2_HIDDEN_ACCESS_KEY_ID`, `R2_HIDDEN_SECRET_ACCESS_KEY`) strictly in separate evaluator-only secret stores (matching PPC's two-bucket split under `ADR-0057`).
 - Apply least-privilege R2 tokens where available.
 - Do not echo secrets in logs.
 - Use read-only credentials for validation-only jobs where possible.
