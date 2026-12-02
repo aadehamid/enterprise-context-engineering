@@ -1,12 +1,14 @@
 # Cloudflare R2 Data Storage and Agent Workflow
 
-## Enterprise Context Engineering — Lagos Specialty Chemicals Synthetic Case Study
+## Enterprise Context Engineering - Reusable Object-Storage Pattern
 
 **Repository:** `aadehamid/enterprise-context-engineering`  
-**Fictitious enterprise:** Lagos Specialty Chemicals (LSC)  
-**Document status:** Draft for implementation  
-**Version:** 0.1.0  
-**Date:** 2026-09-20  
+**Canonical enterprise testbed:** Pearland Petroleum Corporation (`aadehamid/pearland-petroleum-corporation`; legacy LSC examples below are retained as historical layout illustrations only)  
+**Document status:** Reusable pattern (realized at enterprise scale in PPC across `pearland-petroleum-corp` and `pearland-petroleum-hidden`)  
+**Version:** 0.2.0  
+**Date:** 2026-12-02 (baseline 2026-09-20)  
+
+> **Ecosystem alignment (2026-12-02):** Lagos Specialty Chemicals (LSC) is retired as a competing synthetic enterprise world. This document defines the reusable two-bucket S3/R2 observable-versus-hidden storage pattern; in the five-repository ecosystem, `aadehamid/pearland-petroleum-corporation` executes it for the canonical Refinery A world model and 384-document `PPC-018` corpus across `pearland-petroleum-corp` (observable) and `pearland-petroleum-hidden` (hidden truth). Historical LSC bucket/prefix names in lower sections remain layout illustrations only. See [docs/architecture/epm-ece-ppc-operating-model.md](../architecture/epm-ece-ppc-operating-model.md#9-five-repository-ecosystem-boundary-updated-2026-12-02).
 
 **Related documents:**
 
@@ -25,7 +27,7 @@
 
 This document defines how the Enterprise Context Engineering project uses **Cloudflare R2** as the durable object store for large synthetic datasets, generated enterprise artifacts, knowledge-graph exports, retrieval indexes, evaluation assets, and data-generation manifests.
 
-The project builds a fictional but internally consistent Lagos Specialty Chemicals (LSC) knowledge environment. Its purpose is to test whether people and AI agents can investigate past-looking commercial, planning, operations, reliability, and CI decisions from fragmented evidence while identifying direct evidence, inference, conflict, and uncertainty.
+This storage pattern supports fictional, internally consistent synthetic enterprise knowledge environments (realized in the five-repository ecosystem by Pearland Petroleum Corporation's Refinery A world and `PPC-018` corpus). Its purpose is to test whether people and AI agents can investigate past-looking commercial, planning, operations, reliability, and CI decisions from fragmented evidence while identifying direct evidence, inference, conflict, and uncertainty.
 
 The project must follow this storage rule:
 
@@ -397,7 +399,7 @@ If a release must be regenerated because of a defect:
 For every scenario generation run:
 
 1. Retrieve scenario configuration, ontology/taxonomy version, reference data, templates, and constraints from GitHub/R2.
-2. Generate canonical LSC reference entities, events, decisions, options, constraints, outcomes, and expected evidence relationships from a declared seed.
+2. Generate canonical enterprise reference entities, events, decisions, options, constraints, outcomes, and expected evidence relationships from a declared seed (in the integrated ecosystem, executed by PPC's canonical Refinery A simulation rather than a duplicate LSC simulator inside ECE).
 3. Validate identity, relationship, temporal, and scenario constraints.
 4. Write controlled canonical outputs to `cache/canonical/`.
 5. Generate a manifest with scenario version, seed, generator version, schema versions, object keys, and checksums.
@@ -779,16 +781,14 @@ Do not remove an artifact required to reproduce a published, reviewed, or benchm
 - [ ] Implement `scripts/r2_client.py` as a shared R2 client factory.
 - [ ] Implement dataset and artifact manifest creation with SHA-256 checksum validation.
 - [ ] Implement distinct access/configuration paths for development and hidden evaluation data.
-- [ ] Generate a small pilot LSC CI scenario with a canonical decision ledger, structured records, distributed artifacts, and manifests.
-- [ ] Upload the pilot to a versioned release prefix.
-- [ ] Verify that graph/provenance exports trace claims to artifacts and artifacts to generation/run metadata.
-- [ ] Verify that an evaluation agent cannot retrieve hidden truth during a blind test.
+- [x] Validate the storage and hidden-isolation pattern end-to-end against a real multi-format synthetic corpus (`aadehamid/pearland-petroleum-corporation` `PPC-018`: 384 native artifacts across 12 formats in `pearland-petroleum-corp`, hidden ledger in `pearland-petroleum-hidden` with HTTP 403 boundary proof, replayed across 27 cutoffs via `scripts/run_bundle_eval.py`).
+- [ ] Stand up ECE's own Phase 3 retrieval index and pluggable domain-ontology ingestion pipeline over observable R2 bundles.
 
 ---
 
 ## 15. Summary
 
-Cloudflare R2 is the durable object-store layer for the Enterprise Context Engineering project’s synthetic LSC decision-provenance corpus. It stores the large, generated, versioned evidence environment that GitHub should not: structured records, native documents, graph exports, indexes, validation outputs, manifests, and restricted hidden evaluation truth.
+Cloudflare R2 is the durable object-store layer for synthetic enterprise decision-provenance corpora validated with ECE (realized in the ecosystem by PPC's `pearland-petroleum-corp` and `pearland-petroleum-hidden` buckets). It stores the large, generated, versioned evidence environment that GitHub should not: structured records, native documents, graph exports, indexes, validation outputs, manifests, and restricted hidden evaluation truth.
 
 The operating model is:
 

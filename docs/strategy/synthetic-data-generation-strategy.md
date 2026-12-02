@@ -7,7 +7,7 @@
 **Date:** 2026-12-02 (baseline 2026-09-20)  
 **Applies to:** `aadehamid/enterprise-context-engineering`
 
-> **Ecosystem alignment (2026-12-02):** This document remains the reusable synthetic decision-provenance methodology for ECE. Across the five-repository ecosystem, Pearland Petroleum Corporation (`aadehamid/pearland-petroleum-corporation`, `PPC-018`) now owns and executes the canonical 12-month synthetic enterprise simulation and 384-document 12-native-format unstructured evidence corpus (with hidden ledgers isolated in `pearland-petroleum-hidden`), while ECE keeps only minimal standalone fixtures in `fixtures/golden/` for fast schema and rubric unit tests and consumes PPC observable bundles and specialized ontologies at runtime. See [docs/architecture/epm-ece-ppc-operating-model.md](../architecture/epm-ece-ppc-operating-model.md).
+> **Ecosystem alignment (2026-12-02):** This document remains the reusable synthetic decision-provenance methodology for ECE. Across the five-repository ecosystem, Pearland Petroleum Corporation (`aadehamid/pearland-petroleum-corporation`, `PPC-018`) now owns and executes the canonical 12-month synthetic enterprise simulation and 384-document 12-native-format unstructured evidence corpus (with hidden ledgers isolated in `pearland-petroleum-hidden`), while ECE keeps only minimal standalone fixtures in `fixtures/golden/` for fast schema and rubric unit tests, validates PPC observable bundles via `scripts/run_bundle_eval.py`, and will load consumer-specialized ontologies at runtime in Phase 3. See [docs/architecture/epm-ece-ppc-operating-model.md](../architecture/epm-ece-ppc-operating-model.md).
 
 ---
 
@@ -342,7 +342,7 @@ Use for model-ready synthetic training and evaluation datasets:
 - scenario variations, paraphrases, adversarial questions, and ambiguity cases;
 - context-plus-answer records for fine-tuning or agent evaluation.
 
-It is not the canonical enterprise simulator. The repository’s schema, scenario model, and decision ledger remain authoritative for synthetic truth.
+It is not the canonical enterprise simulator. The consuming enterprise's world model and hidden decision ledger (for Pearland Petroleum, `aadehamid/pearland-petroleum-corporation` and `pearland-petroleum-hidden`) remain authoritative for synthetic truth, validated against ECE's published schemas.
 
 ### 8.2 Tonic, MOSTLY AI, Gretel, and SDV
 

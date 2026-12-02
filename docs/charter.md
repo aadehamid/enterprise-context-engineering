@@ -51,7 +51,7 @@ Explicitly out of scope — enforced at every phase gate:
 | Role | Responsibility | Held by |
 |---|---|---|
 | Maintainer | Approves releases, phase-gate sign-off, breaking changes to the semantic model or schemas, evaluation rubric changes | Hamid |
-| Semantic layer owner | Ontology, taxonomy, SHACL shapes, mappings, competency questions | TBD — proposed: the Downstream Oil and Gas Ontology (from EPM) is the authoritative domain ontology; this project would import it and follow its governance (labels are presentation, slugs/IRIs are identity, SemVer per module). Pending open decision 3. |
+| Semantic layer owner | Ontology, taxonomy, SHACL shapes, mappings, competency questions | TBD — aligned (2026-12-02, item 3): EPM owns the company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`), PPC specializes it for Pearland Petroleum Corporation, and ECE's planned Phase 3 semantic layer will load the consumer's specialized ontology via a pluggable interface while owning generic ECE context semantics (labels are presentation, slugs/IRIs are identity, SemVer per module). |
 | Corpus / generator owner | Scenario configs, decision ledger, generators, validation | TBD |
 | Retrieval / evaluation owner | Index, graph build, question sets, rubrics, hidden-truth harness | TBD |
 
