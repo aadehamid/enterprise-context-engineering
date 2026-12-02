@@ -14,7 +14,7 @@ The problem is not merely document search. It is **context engineering**:
 - retaining claim-level provenance to the source artifact, record, slide, page, query, or calculation that supports an answer; and
 - giving human users and AI agents a governed way to retrieve, reason over, and explain enterprise context.
 
-This repository develops that architecture using a realistic commercial/industrial example, including business intelligence, operations, planning, reliability, finance, and OT-adjacent information. It also provides a synthetic enterprise corpus so the approach can be built and evaluated without relying on confidential production data.
+This repository develops that architecture using company-agnostic contracts, temporal-cutoff validation, and blind evaluation across business intelligence, operations, planning, reliability, finance, and OT-adjacent information. It defines the synthetic decision-provenance contracts and evaluation rubric so realistic enterprise corpora (supplied by `pearland-petroleum-corporation` across the five-repository ecosystem, alongside minimal standalone fixtures in `fixtures/golden/`) can be evaluated without relying on confidential production data.
 
 ## Core questions
 
@@ -46,25 +46,23 @@ The guiding principle is:
 
 ## Position relative to EPM and PPC
 
-This repository remains a **context-layer and evaluation framework**. It is not a downstream enterprise simulation, a performance-management application, or an autonomous-agent platform. Its relationship to EPM and PPC is deliberate:
+This repository remains a **context-layer and evaluation framework**. It is not a downstream enterprise simulation, a performance-management application, or an autonomous-agent platform. Its relationship to EPM and PPC follows a clean pluggable separation:
 
-- **EPM (Enterprise Performance Model)** defines what the downstream enterprise means and how performance is represented, including the Downstream Oil and Gas Ontology (the same artifact earlier referred to as the "LSC ontology"). **Proposed:** ECE imports that ontology rather than forking it; this is still an open decision in the [project charter](docs/charter.md) (section 7, item 3).
-- **ECE (this repository)** defines how trustworthy enterprise context is assembled, grounded, temporally bounded, traced to evidence, and evaluated.
-- **PPC (Pearland Petroleum Corporation)** is a downstream proving ground that integrates both and owns the canonical enterprise world model (Refinery A v1, reconciled in `aadehamid/pearland-petroleum-corporation` at commit `ebc226f`, `ADR-0040` through `ADR-0056`). Across the five-repository downstream ecosystem (EPM, ECE, `industrial-context-engineering`, `engineering-drawing-intelligence`, and PPC), PPC holds Refinery A hidden truth exclusively under `evaluation/hidden/`, consumes ECE contracts through a commit-pinned provisional adapter (`ADR-0042`), and plans to publish role-scoped `observable/` evidence and decision-dossier fixtures via `WorldExportBundle` in `WP-8B` (`ADR-0053`). PPC is not an ECE runtime dependency, and ECE does not need PPC to build or validate its own artifacts.
+- **EPM (Enterprise Performance Model)** defines the company-agnostic downstream business, process, and KPI ontology (`ds-business-process/1.0`, pending upstream release; earlier referred to as the "LSC ontology").
+- **PPC (Pearland Petroleum Corporation)** (`aadehamid/pearland-petroleum-corporation`) is the single canonical synthetic downstream enterprise world model and proving ground across the five-repository ecosystem (EPM, ECE, `industrial-context-engineering`, `engineering-drawing-intelligence`, and PPC). PPC runs the physical and enterprise simulation (Refinery A), isolates hidden canonical truth in `evaluation/hidden/` (`pearland-petroleum-hidden`), publishes observable cutoff bundles (`WorldExportBundle` v1 and v2) plus the 384-document 12-native-format `PPC-018` corpus, and will specialize EPM's company-agnostic ontology for Pearland Petroleum Corporation once `ds-business-process/1.0` is released.
+- **ECE (this repository)** defines company-agnostic context, provenance, temporal-validity, hidden-truth isolation, and evaluation contracts (`ece-contracts-v1.0.0`, `pipelines/context_engine.py`, `pipelines/bundle_runner.py`, and `scripts/run_bundle_eval.py`). Rather than hardcoding PPC or forking EPM domain semantics, ECE's target semantic layer is ontology-pluggable and will load a consumer's specialized domain ontology (for Pearland Petroleum, PPC's future specialization of EPM) alongside ECE's generic context concepts at runtime (current `pipelines/` and `scripts/run_bundle_eval.py` implement JSON contract verification, cutoff filtering, and blind evaluation; the ontology loader and retrieval index are planned for charter Phase 2).
 
-**Lagos Specialty Chemicals (LSC)** remains ECE's standalone worked-example scenario for developing and testing ECE's reusable synthetic corpus, provenance, temporal-validity, and evaluation contracts independently of PPC. ECE does not duplicate or redefine PPC's Refinery A canonical world truth.
+PPC consumes ECE's approved `ece-contracts-v1.0.0` release and exercises `scripts/run_bundle_eval.py` live against PPC observable bundles and all 384 published `PPC-018` native artifacts. Lagos Specialty Chemicals (LSC) is retired as a parallel synthetic enterprise world: the four small LSC JSON files under `fixtures/golden/` remain strictly as minimal isolated schema unit-test fixtures so ECE's standalone tests run without external dependencies, while PPC supplies the canonical realistic enterprise world and corpus.
 
-The relationships above are proposed, matching the `Status: Proposed` of the two architecture documents linked below.
+> EPM defines company-agnostic enterprise meaning. PPC generates the canonical synthetic enterprise world and will specialize EPM once released. ECE defines trustworthy, ontology-pluggable context and evaluation.
 
-> EPM defines enterprise meaning. ECE defines trustworthy context. PPC proves that both can operate together.
-
-Technology is reused across these efforts, but project truth is not: **share platform patterns and reusable code; keep project truth, semantics, releases, and access boundaries separate.** See the [Shared Technical Foundation](docs/architecture/shared-technical-foundation.md) and the [EPM–ECE–PPC Operating Model](docs/architecture/epm-ece-ppc-operating-model.md).
+Technology is reused across these efforts, but project truth is not: **share platform patterns and reusable code; keep project truth, releases, and access boundaries separate.** See the [Shared Technical Foundation](docs/architecture/shared-technical-foundation.md) and the [EPM-ECE-PPC Operating Model](docs/architecture/epm-ece-ppc-operating-model.md).
 
 ## Synthetic decision provenance
 
-A central capability of this repository is a **synthetic decision-provenance corpus**. Traditional synthetic data often covers transactions, master data, telemetry, alarms, work orders, or reports. It usually lacks the reasoning context that explains why people selected one option over another.
+A central focus of this repository is evaluating **synthetic decision-provenance corpora**. Traditional synthetic data often covers transactions, master data, telemetry, alarms, work orders, or reports. It usually lacks the reasoning context that explains why people selected one option over another.
 
-This project fills that gap by creating a fictional but internally consistent enterprise history in which decisions are distributed across realistic artifacts:
+ECE defines the contracts, temporal-cutoff rules, hidden-truth isolation model, and blind provenance rubric for a fictional, internally consistent enterprise history (generated by the consuming enterprise world — in this ecosystem, `pearland-petroleum-corporation`'s `PPC-018` corpus) in which decisions are distributed across realistic artifacts:
 
 - email threads and approval exchanges;
 - meeting minutes and action logs;
@@ -74,9 +72,9 @@ This project fills that gap by creating a fictional but internally consistent en
 - CMMS/work-order, ERP, laboratory, historian, and alarm summaries; and
 - later outcome reports, exceptions, and retrospective reviews.
 
-The corpus is explicitly **synthetic**. It is not a reconstruction of real historical decisions and must never be represented as factual organizational history. Its purpose is to train, demonstrate, and evaluate the system’s ability to recover a decision rationale from fragmented evidence without inventing unsupported facts.
+Any evaluated corpus is explicitly **synthetic**. It is not a reconstruction of real historical decisions and must never be represented as factual organizational history. Its purpose is to demonstrate and evaluate the system's ability to recover a decision rationale from fragmented evidence without inventing unsupported facts.
 
-The canonical synthetic decision ledger is the hidden truth layer. Generated artifacts intentionally reveal only portions of that truth. The agent is evaluated on whether it can assemble a grounded explanation from the evidence available to it.
+In the consuming enterprise world (for Pearland Petroleum, `pearland-petroleum-hidden`), the canonical synthetic decision ledger is the hidden truth layer. Observable artifacts intentionally reveal only portions of that truth. ECE evaluates whether an answering system can assemble a grounded explanation from the observable evidence available before a given cutoff.
 
 See [the synthetic data generation strategy](docs/strategy/synthetic-data-generation-strategy.md).
 
@@ -122,53 +120,38 @@ enterprise-context-engineering/
 │   └── examples/
 │       └── source-name-example.md
 ├── semantic/
-│   ├── ontology/
+│   ├── ontology/               # Planned Phase 2: generic ECE context ontology + pluggable domain-ontology loader
 │   ├── taxonomy/
 │   ├── shapes/
 │   ├── mappings/
 │   └── competency-questions/
-├── scenarios/
-│   ├── reference-data/
-│   ├── decision-ledger/
-│   ├── event-models/
-│   ├── constraint-library/
-│   └── scenario-configs/
 ├── schemas/
 │   ├── decision-dossier.schema.json
 │   ├── evidence-item.schema.json
 │   ├── artifact-manifest.schema.json
-│   └── dataset-manifest.schema.json
-├── generators/
-│   ├── master-data/
-│   ├── structured-data/
-│   ├── documents/
-│   ├── ot-events/
-│   ├── graph/
-│   └── shared/
+│   ├── dataset-manifest.schema.json
+│   └── ece-contract-manifest.json
 ├── pipelines/
-│   ├── generate_canonical_truth.py
-│   ├── generate_artifacts.py
-│   ├── validate_release.py
-│   ├── build_graph.py
-│   └── publish_release.py
+│   ├── context_engine.py       # Implemented: cutoff filtering and observable dossier assembly
+│   ├── bundle_runner.py        # Implemented: SHA-256 manifest, five-timestamp integrity, and blind rubric runner
+│   ├── ontology_loader.py      # Planned Phase 2: pluggable consumer-specialized ontology loader
+│   ├── build_graph.py          # Planned Phase 2: cutoff-bounded retrieval graph and index builder
+│   ├── validate_release.py     # Planned Phase 3: release-gate automation
+│   └── publish_release.py      # Planned Phase 3: versioned contract and bundle publication
 ├── evaluations/
-│   ├── development/
-│   ├── hidden/                 # Never commit hidden truth or expose it to tuning
 │   ├── question-sets/
 │   ├── rubrics/
 │   └── results/
 ├── fixtures/
-│   ├── small/
-│   └── golden/
+│   └── golden/                 # Minimal standalone LSC JSON fixtures for isolated schema/rubric tests
 ├── scripts/
-│   ├── r2_client.py
-│   ├── manifest.py
-│   ├── checksums.py
-│   └── check_doc_links.py
+│   ├── validate_contracts.py
+│   ├── run_bundle_eval.py
+│   ├── check_doc_links.py
+│   ├── check.sh
+│   └── r2_client.py            # Planned Phase 2: observable R2 bundle reader
 ├── tests/
-│   ├── semantic/
 │   ├── contracts/
-│   ├── generation/
 │   └── evaluation/
 ├── infra/
 │   ├── docker/
@@ -177,19 +160,18 @@ enterprise-context-engineering/
 └── .env.example
 ```
 
-The `docs/architecture/` block above includes the current proposed [solution architecture](docs/architecture/solution-architecture.md), `shared-technical-foundation.md` and `epm-ece-ppc-operating-model.md`. Its other paths remain targets except `schemas/`, which now publishes the first reusable JSON Schema contract package (`ece-contracts-v1.0.0`: `schemas/evidence-item.schema.json`, `schemas/decision-dossier.schema.json`, `schemas/artifact-manifest.schema.json`, `schemas/dataset-manifest.schema.json`, pinned by SHA-256 in `schemas/ece-contract-manifest.json` per owner decision on 2026-11-30 closing charter open decision 5). `pipelines/` is still empty and holds generator and release scripts, not contracts; `semantic/` holds `semantic/competency-questions/README.md`.
+The tree above mixes currently tracked files and planned targets. Currently tracked areas include `README.md`, `.env.example`, `docs/` (`docs/charter.md`, `docs/architecture/` including [solution-architecture.md](docs/architecture/solution-architecture.md), `shared-technical-foundation.md`, and `epm-ece-ppc-operating-model.md`, `docs/strategy/`, and `docs/discovery/`), `schemas/` (publishing `ece-contracts-v1.0.0`, pinned by SHA-256 in `schemas/ece-contract-manifest.json`), `pipelines/` (`pipelines/context_engine.py` and `pipelines/bundle_runner.py`), `evaluations/rubrics/blind_evaluator.py`, `scripts/` (`scripts/validate_contracts.py`, `scripts/run_bundle_eval.py`, `scripts/check_doc_links.py`, and `scripts/check.sh`), `fixtures/golden/` (minimal standalone contract fixtures), `semantic/competency-questions/README.md`, and `tests/`. Unpopulated subdirectories and planned files/scripts in the tree (`docs/architecture/{context-layer-architecture,decision-provenance-model}.md`, `docs/discovery/{requirements,use-cases,source-inventory}.md`, `docs/governance/`, `docs/examples/`, `semantic/{ontology,taxonomy,shapes,mappings}/`, `pipelines/{ontology_loader.py,build_graph.py,validate_release.py,publish_release.py}`, `evaluations/{question-sets,results}/`, `scripts/r2_client.py`, and `infra/`) remain staged across charter Phases 0–3 as noted in [docs/charter.md](docs/charter.md).
 
 Large generated data, document bundles, rendered artifacts, Parquet data, graph exports, and hidden evaluation truth should not be committed to Git. Store them in controlled object storage with versioned manifests. See the Cloudflare R2 workflow in [docs/strategy/cloudflare-r2-data-storage-and-agent-workflow.md](docs/strategy/cloudflare-r2-data-storage-and-agent-workflow.md).
 
 ## Build flow
 
-1. **Define the semantic and scenario model** — enterprise domains, business capabilities, processes, assets, products, organizations, roles, decisions, evidence, constraints, outcomes, and temporal rules.
-2. **Create canonical synthetic truth** — deterministic reference data, events, decision ledger, and expected outcomes.
-3. **Generate evidence artifacts** — structured records, emails, reports, slides, memos, work orders, telemetry/event summaries, and outcome documents.
-4. **Validate coherence** — schema conformance, referential integrity, temporal validity, engineering/business constraints, provenance, and controlled ambiguity.
-5. **Build retrieval products** — document index, semantic graph, metadata/catalog entries, vector representations, and source-to-answer evidence links.
-6. **Generate and run evaluations** — questions, expected evidence sets, gold answers, preference pairs, and hidden truth scoring.
-7. **Publish a release** — manifest, checksums, release notes, validation results, and controlled exports.
+1. **Define the semantic and contract model** — generic ECE context semantics (`EvidenceItem`, `Artifact`, `Claim`, `Decision`, epistemic status, and temporal provenance) plus a pluggable interface for a consumer's specialized domain ontology (for Pearland Petroleum, PPC's future specialization of EPM's `ds-business-process/1.0`).
+2. **Consume observable enterprise bundles** — ingest cutoff-scoped observable manifests and distributed evidence artifacts generated by the enterprise world (in this ecosystem, `pearland-petroleum-corporation`'s `WorldExportBundle` and 384-document `PPC-018` corpus), keeping canonical hidden truth isolated in the enterprise's restricted store (`pearland-petroleum-hidden`).
+3. **Validate bundle integrity and isolation** — enforce SHA-256 manifest digests, timestamp cutoff integrity, provenance metadata, and zero hidden-truth leakage (`pipelines/bundle_runner.py`, `scripts/run_bundle_eval.py`).
+4. **Build retrieval products (planned charter Phase 2)** — load the consumer's specialized domain ontology alongside ECE context semantics to build document indexes, semantic graphs, metadata/catalog entries, vector representations, and source-to-answer evidence links.
+5. **Run blind evaluations** — score answering-agent claims against observable dossiers, claim-level citations, epistemic labels, and hidden-truth anti-leak checks (`evaluations/rubrics/blind_evaluator.py`).
+6. **Publish versioned ECE releases (charter Phase 3)** — contract packages (`ece-contracts-v1.0.0` shipped early), manifests, checksums, release notes, and mechanical CI isolation gates.
 
 ## Current materials
 
@@ -205,12 +187,11 @@ The proposed structure above provides the target organization for these material
 
 ## Getting started
 
-1. Read the architecture and discovery materials already in the repository.
-2. Read the [synthetic data generation strategy](docs/strategy/synthetic-data-generation-strategy.md).
-3. Review the architecture and discovery materials; the ontology/domain model and competency questions are established in Phase 0 (see the [project charter](docs/charter.md)).
-4. Start with a small scenario: one business unit, a limited asset/process scope, 10–20 decisions, and 4–6 artifact types per decision.
-5. Build the hidden canonical ledger first, then generate distributed evidence artifacts from it.
-6. Validate a question-answering agent against the hidden truth before scaling volume or scenario breadth.
+1. Run `./scripts/check.sh` to verify relative documentation links, the `ece-contracts-v1.0.0` SHA-256 manifest, and all 14 contract, temporal-cutoff, and blind-rubric unit tests.
+2. Read the [EPM–ECE–PPC Operating Model](docs/architecture/epm-ece-ppc-operating-model.md) and the [project charter](docs/charter.md) for ecosystem boundaries, open owner decisions, and phase gates.
+3. Inspect the implemented JSON contracts (`schemas/`), cutoff engine (`pipelines/context_engine.py`), bundle runner (`pipelines/bundle_runner.py`), and blind rubric (`evaluations/rubrics/blind_evaluator.py`).
+4. To evaluate an observable cutoff bundle produced by a downstream enterprise world (such as `pearland-petroleum-corporation`'s `WorldExportBundle` or `PPC-018` corpus), run `python3 scripts/run_bundle_eval.py --bundle-dir <observable-cutoff-dir>` (with optional `--role-scope` and `--answer-claims <claims.json>`) to verify artifacts, assemble a `DecisionDossier`, and score claims, rather than generating a competing synthetic enterprise world inside ECE.
+5. Read the [synthetic data generation strategy](docs/strategy/synthetic-data-generation-strategy.md) and [Cloudflare R2 Data Storage and Agent Workflow](docs/strategy/cloudflare-r2-data-storage-and-agent-workflow.md) for the reusable provenance methodology and two-bucket hidden-truth isolation model.
 
 ## Status and scope
 

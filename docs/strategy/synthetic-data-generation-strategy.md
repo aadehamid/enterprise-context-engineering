@@ -2,10 +2,12 @@
 
 ## Enterprise Context Engineering
 
-**Status:** Draft for implementation  
-**Version:** 0.1.0  
-**Date:** 2026-09-20  
+**Status:** Reusable methodology (realized at enterprise scale in `aadehamid/pearland-petroleum-corporation` `PPC-018`)  
+**Version:** 0.2.0  
+**Date:** 2026-12-02 (baseline 2026-09-20)  
 **Applies to:** `aadehamid/enterprise-context-engineering`
+
+> **Ecosystem alignment (2026-12-02):** This document remains the reusable synthetic decision-provenance methodology for ECE. Across the five-repository ecosystem, Pearland Petroleum Corporation (`aadehamid/pearland-petroleum-corporation`, `PPC-018`) now owns and executes the canonical 12-month synthetic enterprise simulation and 384-document 12-native-format unstructured evidence corpus (with hidden ledgers isolated in `pearland-petroleum-hidden`), while ECE keeps only minimal standalone fixtures in `fixtures/golden/` for fast schema and rubric unit tests, validates PPC observable bundles via `scripts/run_bundle_eval.py`, and will load consumer-specialized ontologies at runtime in charter Phase 2. See [docs/architecture/epm-ece-ppc-operating-model.md](../architecture/epm-ece-ppc-operating-model.md).
 
 ---
 
@@ -87,7 +89,7 @@ The corpus may include synthetic content for:
 9. **Reproducibility is mandatory.** Record scenario version, generator version, seed, prompt/template version, model/provider, run ID, validation results, checksums, and release version.
 10. **Evaluation truth is isolated.** The canonical ledger and hidden answer key must not be available to a system being evaluated.
 11. **Two metadata axes.** Record source/data classification and epistemic status separately (see 5.4).
-12. **Import domain semantics; do not fork them (proposed).** Domain meaning is proposed to come from the Downstream Oil and Gas Ontology (from EPM); this is pending charter open decision 3. This strategy adds only generic context semantics.
+12. **Pluggable specialized domain semantics; do not fork them.** Under the 2026-12-02 alignment in charter item 3, EPM owns the company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`, pending upstream release), PPC will specialize it for Pearland Petroleum Corporation once released, and ECE's planned charter Phase 2 semantic layer will load the consumer's specialized ontology at runtime while adding only generic context semantics.
 
 ---
 
@@ -340,7 +342,7 @@ Use for model-ready synthetic training and evaluation datasets:
 - scenario variations, paraphrases, adversarial questions, and ambiguity cases;
 - context-plus-answer records for fine-tuning or agent evaluation.
 
-It is not the canonical enterprise simulator. The repository’s schema, scenario model, and decision ledger remain authoritative for synthetic truth.
+It is not the canonical enterprise simulator. The consuming enterprise's world model and hidden decision ledger (for Pearland Petroleum, `aadehamid/pearland-petroleum-corporation` and `pearland-petroleum-hidden`) remain authoritative for synthetic truth, validated against ECE's published schemas.
 
 ### 8.2 Tonic, MOSTLY AI, Gretel, and SDV
 
@@ -357,12 +359,12 @@ These products can accelerate record generation but must be constrained by scena
 The generation and validation pipeline may reuse platform components shared with sibling projects, as described in the [Shared Technical Foundation](../architecture/shared-technical-foundation.md) (see its 2026-11-26 note on PPC's reconciled Delta Lake, NATS JetStream, and Git Turtle plus `pyshacl` to Neo4j baseline). These are implementation choices, not requirements of this strategy:
 
 - **DuckDB** for processing and validating generated Parquet/JSON/CSV; **DuckLake** for structured release and evaluation history when volume justifies it. R2 remains the durable store for native documents, large datasets, and hidden truth.
-- **Apache Jena/Fuseki** for the Downstream Oil and Gas Ontology (if imported; charter open decision 3), ECE context semantics, RDF provenance, and SHACL validation.
+- **Apache Jena/Fuseki** for the pluggable consumer-specialized domain ontology (for Pearland Petroleum, PPC's future specialization of EPM), ECE context semantics, RDF provenance, and SHACL validation.
 - **Neo4j** for the decision/evidence/context graph.
 
 Whichever components are used, hidden truth must stay isolated from every shared store available to the evaluated agent.
 
-**2026-11-26 PPC world-model boundary:** This strategy governs ECE's standalone LSC evaluation corpus and reusable generation patterns. In the integrated five-repository downstream ecosystem, `aadehamid/pearland-petroleum-corporation` owns the canonical Refinery A v1 world model (`evaluation/hidden/` truth and planned `observable/` `WorldExportBundle` role-scoped evidence/dossier fixtures in `WP-8B` under `ADR-0053`). ECE does not generate a competing Refinery A world truth; see [EPM–ECE–PPC Operating Model](../architecture/epm-ece-ppc-operating-model.md#9-2026-11-26-ppc-canonical-world-model-and-five-repository-boundary).
+**2026-12-02 PPC world-model boundary:** This strategy defines reusable decision-provenance generation patterns. In the five-repository ecosystem, `aadehamid/pearland-petroleum-corporation` owns and executes the canonical Refinery A world model, `WorldExportBundle` v1/v2, and the 384-document 12-native-format `PPC-018` corpus (with hidden ledgers isolated in `pearland-petroleum-hidden`), while ECE retires LSC as a competing synthetic enterprise world and keeps only minimal standalone fixtures in `fixtures/golden/` for contract tests. See [EPM-ECE-PPC Operating Model](../architecture/epm-ece-ppc-operating-model.md#9-five-repository-ecosystem-boundary-updated-2026-12-02).
 
 ### 8.4 LLM orchestration
 

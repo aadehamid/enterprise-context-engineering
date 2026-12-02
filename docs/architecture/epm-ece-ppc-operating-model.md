@@ -1,48 +1,50 @@
-# ECE–EPM–PPC Repository Dependency and Operating Model
+# ECE-EPM-PPC Repository Dependency and Operating Model
 
-**Status:** Proposed  
+**Status:** Active (aligned 2026-12-02 around the PPC canonical world model and pluggable ontology boundary)  
 **Purpose:** Define Enterprise Context Engineering's relationship to Enterprise Performance Model (EPM) and Pearland Petroleum Corporation (PPC).  
 **Related:** [Shared Technical Foundation](shared-technical-foundation.md) defines which technologies ECE reuses.
 
 ## 1. Three responsibilities
 
-**EPM:** defines what the downstream enterprise means and how performance is represented.
+**EPM:** defines the company-agnostic downstream enterprise ontology and performance vocabulary (`ds-business-process/1.0`, pending upstream release).
 
-**ECE:** defines how trustworthy enterprise context is assembled, grounded, temporally bounded, traced to evidence and evaluated.
+**PPC:** runs the single canonical synthetic enterprise simulation (Refinery A), isolates hidden canonical truth, publishes realistic observable bundles and unstructured corpora, and will specialize EPM's company-agnostic ontology for Pearland Petroleum Corporation once `ds-business-process/1.0` is released.
 
-**PPC:** integrates both in a realistic fictional downstream enterprise.
+**ECE:** defines company-agnostic, ontology-pluggable context assembly, provenance, temporal cutoffs, hidden-truth isolation, and blind evaluation.
 
 ```text
-EPM ── semantic/performance contracts ──► PPC
-ECE ── context/provenance/evaluation contracts ──► PPC
+EPM (company-agnostic domain ontology, pending release)
+  └──► PPC (canonical Refinery A world + observable/hidden corpora + future EPM specialization)
+         ▲
+         │ observable bundles (implemented) + runtime specialized ontology (planned Phase 2)
+         ▼
+ECE (company-agnostic context, provenance, temporal-cutoff, and blind evaluation engine)
 ```
 
-EPM and ECE do not require PPC to build or validate their core artifacts.
+ECE does not hardcode PPC in its core code and stays testable in isolation with minimal generic fixtures, while PPC is the single canonical realistic downstream enterprise testbed across the ecosystem.
 
 ## 2. ECE remains executable
 
-ECE executes its framework:
+ECE executes its reusable context and evaluation framework:
 
-- canonical truth generation;
-- distributed evidence generation;
-- artifact manifests;
-- provenance validation;
-- temporal validation;
-- context graph construction;
-- retrieval products;
-- grounding evaluation;
-- hidden-truth isolation;
-- release publication.
+- artifact manifest and SHA-256 integrity verification (implemented in `pipelines/bundle_runner.py`);
+- provenance and schema validation (`ece-contracts-v1.0.0`, implemented in `pipelines/context_engine.py`);
+- temporal cutoff filtering and validation (`pipelines/context_engine.py`'s `filter_observable_evidence_as_of` enforces `recorded_at`, `published_at`, and `effective_from` against the cutoff, while `pipelines/bundle_runner.py` enforces all five `EVIDENCE_TIMESTAMP_KEYS` — `authored_at`, `effective_from`, `recorded_at`, `ingested_at`, and `published_at` — during bundle integrity validation);
+- blind grounding, epistemic-labeling, and anti-leak evaluation (implemented in `evaluations/rubrics/blind_evaluator.py` and `scripts/run_bundle_eval.py`);
+- hidden-truth isolation checks (implemented in `pipelines/context_engine.py` and `pipelines/bundle_runner.py`);
+- pluggable domain-ontology loading combined with ECE context graph construction (planned charter Phase 2);
+- cutoff-bounded retrieval products (planned charter Phase 2);
+- versioned contract releases (`ece-contracts-v1.0.0` published).
 
-PPC executes the enterprise simulation.
+PPC executes the realistic enterprise simulation and synthetic corpus generation (`WorldExportBundle` v1/v2 and the 384-document 12-native-format `PPC-018` corpus).
 
-## 3. Semantic dependency
+## 3. Semantic dependency and pluggable ontology boundary
 
-ECE should not fork domain semantics when an authoritative domain ontology exists.
+ECE does not fork domain semantics when an authoritative domain ontology exists, and ECE does not hardcode one company's specialized ontology inside ECE's core codebase.
 
-For downstream PPC use cases, EPM supplies downstream business/performance semantics, including the Downstream Oil and Gas Ontology, which ECE imports rather than forks. ECE supplies generic context semantics such as EvidenceItem, Artifact, SourceAssertion, Claim, Decision, DecisionOption, Constraint, Outcome and provenance.
-
-PPC specializes/instantiates both.
+1. **EPM** owns the company-agnostic downstream refining ontology (`ds-business-process/1.0`, KPIs, processes, value streams, assets; pending upstream release).
+2. **PPC** will specialize EPM into Pearland Petroleum Corporation's concrete enterprise ontology (Refinery A units, tanks, tags, products, customers, and decision roles) once `ds-business-process/1.0` is released.
+3. **ECE** owns generic context semantics (`EvidenceItem`, `Artifact`, `SourceAssertion`, `Claim`, `Decision`, `DecisionOption`, `Constraint`, `Outcome`, epistemic status, claim locators, and temporal provenance). Its planned charter Phase 2 semantic layer will expose a pluggable ontology interface so that when ECE runs on PPC it loads PPC's EPM-specialized ontology at runtime, and when ECE runs on another enterprise it loads that enterprise's specialized ontology without code changes. Current `pipelines/context_engine.py` and `scripts/run_bundle_eval.py` operate on JSON Schema contracts and cutoff bundles without an ontology loader yet.
 
 ## 4. Versioned ECE contracts
 
@@ -99,16 +101,16 @@ ECE and PPC should have:
 
 ## 8. Governing statement
 
-> **EPM defines enterprise meaning. ECE defines trustworthy context. PPC proves that both can operate together.**
+> **EPM defines company-agnostic enterprise meaning. PPC generates the canonical synthetic enterprise world and will specialize EPM once released. ECE defines trustworthy, ontology-pluggable context and evaluation.**
 
-## 9. 2026-11-26 PPC canonical world-model and five-repository boundary
+## 9. Five-repository ecosystem boundary (updated 2026-12-02)
 
-On 2026-11-26, PPC reconciled its baseline in `aadehamid/pearland-petroleum-corporation` (`ADR-0040` through `ADR-0056`, repo-rename alignment merged at commit `ebc226f`). Within the five-repository downstream ecosystem, ownership splits as follows:
+Within the five-repository downstream ecosystem, ownership splits as follows:
 
-- **PPC (`aadehamid/pearland-petroleum-corporation`)** owns the single canonical enterprise world model (Refinery A v1), runs the mechanistic refinery and enterprise simulation, isolates hidden world truth exclusively under `evaluation/hidden/`, and plans to publish `WorldExportBundle` in `WP-8B` (`ADR-0053`). `WorldExportBundle` is partitioned into `observable/` (consumed by operational pipelines and sister repositories) and `hidden_truth/` (restricted to replay grading and backcasting attribution).
-- **EPM (`aadehamid/enterprise-performance-model`)** owns downstream business, process, and KPI semantics.
-- **ECE (`aadehamid/enterprise-context-engineering`)** owns domain-neutral context, provenance, temporal-validity, hidden-truth isolation, and evaluation contracts. ECE keeps Lagos Specialty Chemicals (LSC) as its independent standalone worked example and does not duplicate PPC's Refinery A canonical world truth.
-- **ICE (`aadehamid/industrial-context-engineering`, formerly `scada_harmonization`)** owns OT harmonization and Sparkplug B UNS patterns.
-- **EDI (`aadehamid/engineering-drawing-intelligence`, formerly `Engineering_Drawing_to_Graph`)** owns engineering drawing and DEXPI topology graph patterns.
+- **PPC (`aadehamid/pearland-petroleum-corporation`)** owns the single canonical enterprise world model (Refinery A: `WM-1` through `WM-3`, Scenarios A, B, and C, and Unit `5A`), will specialize EPM's domain ontology for Pearland Petroleum Corporation once released, isolates hidden world truth and hidden evaluation ledgers exclusively under `evaluation/hidden/` (`pearland-petroleum-hidden`), and publishes `WorldExportBundle` v1/v2 plus the 384-document 12-native-format `PPC-018` corpus to `pearland-petroleum-corp`.
+- **EPM (`aadehamid/enterprise-performance-model`)** owns the company-agnostic downstream business, process, and KPI ontology (`ds-business-process/1.0`, pending upstream release).
+- **ECE (`aadehamid/enterprise-context-engineering`)** owns company-agnostic context, provenance, temporal-validity, hidden-truth isolation, and evaluation contracts (`ece-contracts-v1.0.0`, `pipelines/context_engine.py`, `pipelines/bundle_runner.py`, `scripts/run_bundle_eval.py`). Its planned charter Phase 2 semantic layer will accept a consumer's specialized ontology (such as PPC's future specialization of EPM) at runtime. Lagos Specialty Chemicals (LSC) is retired as a competing synthetic enterprise world; the four small LSC files in `fixtures/golden/` serve strictly as minimal isolated schema unit-test fixtures.
+- **ICE (`aadehamid/industrial-context-engineering`, formerly `scada_harmonization`)** owns OT harmonization and Sparkplug B UNS patterns (`ice-contracts-v1.2.0`), validated live against all 22 frozen PPC Refinery A OT tags.
+- **EDI (`aadehamid/engineering-drawing-intelligence`, formerly `Engineering_Drawing_to_Graph`)** owns engineering drawing, DEXPI topology, and M2 controlled publication patterns (`structured-dexpi-v1.0.0`), validated live against PPC `CFG-0`.
 
-PPC consumes EPM, ECE, ICE, and EDI through commit-pinned provisional adapters (`ADR-0042`) so PPC implementation does not block on pending upstream releases. ECE remains independent of PPC and keeps its own contracts, R2 bucket, release manifests, and hidden-evaluation boundaries separate.
+PPC has promoted `ECE` (`ece-contracts-v1.0.0`), `ICE` (`ice-contracts-v1.2.0`), and `EDI` (`structured-dexpi-v1.0.0`) to approved upstream releases and verified all three runtimes live, including full 384-document `PPC-018` replay through ECE `scripts/run_bundle_eval.py`. Only EPM `ds-business-process/1.0` remains pending for PPC's full `R6` qualification.

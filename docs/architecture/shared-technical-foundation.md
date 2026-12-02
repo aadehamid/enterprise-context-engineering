@@ -12,7 +12,7 @@ ECE remains a **context-layer and evaluation framework**.
 
 It is not a CRM/ERP simulation, real-time OT platform, trading system, performance-management application, autonomous-agent platform, or downstream optimization engine.
 
-Reuse technology only when it supports ECE's own responsibilities: synthetic truth, evidence generation, provenance, temporal context, retrieval, graph context, validation, evaluation and reproducible releases.
+Reuse technology only when it supports ECE's own responsibilities: observable bundle and document ingestion, provenance, temporal context, retrieval, graph context, validation, blind evaluation, and reproducible releases (with canonical enterprise world simulation owned by consumers such as PPC).
 
 ## 2. Recommended shared foundation
 
@@ -22,7 +22,7 @@ Reuse technology only when it supports ECE's own responsibilities: synthetic tru
 | PostgreSQL + pgvector | artifact/source-assertion metadata and vector retrieval | simple relational + vector foundation |
 | DuckDB | Parquet/JSON/CSV processing, validation, corpus analysis | lightweight local analytical compute |
 | DuckLake | structured release/evaluation history when needed | durable analytical tables without separate warehouse |
-| Apache Jena/Fuseki | imported Downstream Oil and Gas Ontology (from EPM), ECE context ontology, RDF provenance, SHACL/SPARQL | formal semantic/constraint layer |
+| Apache Jena/Fuseki | pluggable consumer-specialized domain ontology (for Pearland Petroleum, PPC's future specialization of EPM), ECE context ontology, RDF provenance, SHACL/SPARQL | formal semantic/constraint layer |
 | Neo4j Community | decision/evidence/context graph | efficient operational traversal |
 | OpenMetadata | dataset/artifact catalog, ownership, lineage context | catalog control plane |
 | Great Expectations | structured synthetic-data and release validation | explicit quality execution |
