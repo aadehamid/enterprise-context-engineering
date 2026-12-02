@@ -29,7 +29,7 @@ ECE executes its reusable context and evaluation framework:
 
 - artifact manifest and SHA-256 integrity verification (implemented in `pipelines/bundle_runner.py`);
 - provenance and schema validation (`ece-contracts-v1.0.0`, implemented in `pipelines/context_engine.py`);
-- five-timestamp cutoff filtering and temporal validation (implemented in `pipelines/context_engine.py` and `pipelines/bundle_runner.py`);
+- temporal cutoff filtering and validation (`pipelines/context_engine.py`'s `filter_observable_evidence_as_of` enforces `recorded_at`, `published_at`, and `effective_from` against the cutoff, while `pipelines/bundle_runner.py` enforces all five `EVIDENCE_TIMESTAMP_KEYS` — `authored_at`, `effective_from`, `recorded_at`, `ingested_at`, and `published_at` — during bundle integrity validation);
 - blind grounding, epistemic-labeling, and anti-leak evaluation (implemented in `evaluations/rubrics/blind_evaluator.py` and `scripts/run_bundle_eval.py`);
 - hidden-truth isolation checks (implemented in `pipelines/context_engine.py` and `pipelines/bundle_runner.py`);
 - pluggable domain-ontology loading combined with ECE context graph construction (planned charter Phase 2);

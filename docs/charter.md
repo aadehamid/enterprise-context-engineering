@@ -80,13 +80,18 @@ Exit conditions: charter approved; competency questions locked;
 ontology/taxonomy skeleton in place; synthetic-data strategy finalized.
 *Gate: maintainer approves the charter and the question set.*
 
-**Phase 1 — MVP corpus**
-One business unit, limited asset/process scope, 10–20 decisions, 4–6 artifact
-types per decision. Canonical hidden ledger built first; distributed evidence
-artifacts generated from it; golden question set with expected evidence sets
-and gold answers; hidden-truth evaluation harness runs green on the golden
-set, including controlled ambiguity and contradiction cases.
-*Gate: success criteria evaluated on the golden set; maintainer sign-off.*
+**Phase 1 — MVP corpus and observable bundle validation**
+Under the 2026-12-02 ecosystem alignment (item 3 below and
+`docs/architecture/epm-ece-ppc-operating-model.md`), the consuming enterprise
+world (`pearland-petroleum-corporation`, `PPC-018`) generates the canonical
+hidden ledger and distributed evidence artifacts rather than ECE maintaining a
+competing enterprise world. ECE ships the reusable contracts
+(`ece-contracts-v1.0.0`), minimal standalone unit-test fixtures
+(`fixtures/golden/`), cutoff bundle verification (`scripts/run_bundle_eval.py`),
+and hidden-truth blind evaluation rubric, verified green on observable cutoff
+bundles including controlled ambiguity and contradiction cases.
+*Gate: success criteria evaluated on the observable cutoff bundles and golden
+fixtures; maintainer sign-off.*
 
 **Phase 2 — Retrieval products**
 Document index, pluggable specialized domain-ontology loader, semantic graph,
@@ -191,5 +196,7 @@ mechanically in CI, including on any shared-platform stores in use.*
    `evidence-item`, `decision-dossier`, `artifact-manifest`, and
    `dataset-manifest`, pinned by SHA-256 in `schemas/ece-contract-manifest.json`)
    now rather than waiting for Phase 3, so downstream consumers can pin against
-   validated schemas immediately while Phase 1-3 corpus generators and full
-   release pipelines remain staged.
+   validated schemas immediately while Phase 2 retrieval/ontology loading and
+   Phase 3 release pipelines remain staged (per the 2026-12-02 alignment in
+   item 3, canonical enterprise corpus generation is owned by PPC rather than
+   ECE).
