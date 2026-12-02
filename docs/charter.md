@@ -115,13 +115,15 @@ mechanically in CI, including on any shared-platform stores in use.*
   truth is never committed.
 - **Pluggable specialized domain ontology (EPM -> PPC -> ECE).** EPM owns the
   company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`),
-  and PPC specializes it for Pearland Petroleum Corporation. ECE loads a
-  consumer's specialized domain ontology at runtime rather than forking domain
-  semantics inside ECE or hardcoding PPC. ECE adds only generic context
-  semantics (EvidenceItem, Artifact, SourceAssertion, Claim, Decision,
-  Constraint, Outcome, epistemic status, claim locators, and temporal
-  provenance). Lagos Specialty Chemicals (LSC) is retired as a parallel
-  synthetic enterprise world; the four small LSC JSON files in
+  and PPC specializes it for Pearland Petroleum Corporation. ECE's planned
+  semantic layer will load a consumer's specialized domain ontology at runtime
+  rather than forking domain semantics inside ECE or hardcoding PPC (current
+  `pipelines/` and `scripts/run_bundle_eval.py` handle JSON contract validation,
+  cutoff filtering, and blind evaluation without an ontology loader yet). ECE
+  adds only generic context semantics (EvidenceItem, Artifact, SourceAssertion,
+  Claim, Decision, Constraint, Outcome, epistemic status, claim locators, and
+  temporal provenance). Lagos Specialty Chemicals (LSC) is retired as a
+  parallel synthetic enterprise world; the four small LSC JSON files in
   `fixtures/golden/` remain strictly as minimal isolated schema unit-test
   fixtures.
 - **Shared technical foundation.** Reusing the platform components described
@@ -174,12 +176,12 @@ mechanically in CI, including on any shared-platform stores in use.*
    (Section 3) — or hold all three with the maintainer for now.
 3. **Direction aligned (2026-12-02, Owner Hamid Adesokan):** EPM owns the
    company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`),
-   PPC specializes it for Pearland Petroleum Corporation, and ECE loads the
-   consumer's specialized ontology at runtime through a pluggable interface
-   rather than forking domain semantics or maintaining LSC as a competing
-   synthetic enterprise world. Row-by-row approval of ECE's public ontology
-   import candidates in `docs/architecture/ontology-reuse-baseline.md` remains
-   open.
+   PPC specializes it for Pearland Petroleum Corporation, and ECE's planned
+   Phase 3 semantic layer will load the consumer's specialized ontology at
+   runtime through a pluggable interface rather than forking domain semantics
+   or maintaining LSC as a competing synthetic enterprise world. Row-by-row
+   approval of ECE's public ontology import candidates in
+   `docs/architecture/ontology-reuse-baseline.md` remains open.
 4. Timeline or "no dates, gates only" — the charter currently runs on gates.
 5. **Decided (2026-11-30, Owner Hamid Adesokan):** Publish the first versioned
    reusable JSON Schema contract package (`ece-contracts-v1.0.0`:

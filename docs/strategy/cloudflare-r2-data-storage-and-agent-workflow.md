@@ -301,7 +301,7 @@ Sibling projects (for example PPC) may adopt the same prefix *vocabulary* so too
 
 Project-specific hidden-truth prefixes and the credentials that can read them stay separate per project, even when the prefix names match.
 
-**2026-11-26 PPC world-model boundary:** This R2 layout governs ECE's standalone Lagos Specialty Chemicals (LSC) benchmark corpus in ECE's own bucket. For the integrated downstream refinery world, `aadehamid/pearland-petroleum-corporation` owns the canonical Refinery A v1 world model in PPC's separate R2 bucket (`evaluation/hidden/` for hidden truth; planned `observable/` `WorldExportBundle` export in `WP-8B` under `ADR-0053`) and classifies pre-world-model R2 objects as `LEGACY_PRE_WORLD_MODEL` without altering ECE's bucket. See [EPM–ECE–PPC Operating Model](../architecture/epm-ece-ppc-operating-model.md#9-2026-11-26-ppc-canonical-world-model-and-five-repository-boundary).
+**2026-12-02 PPC world-model boundary:** This document defines the reusable two-bucket S3/R2 observable-versus-hidden storage pattern. Across the five-repository ecosystem, `aadehamid/pearland-petroleum-corporation` executes the canonical Refinery A world model and 384-document `PPC-018` corpus across its separate observable (`pearland-petroleum-corp`) and hidden (`pearland-petroleum-hidden`) R2 buckets, while ECE retires LSC as a competing synthetic enterprise world and keeps only minimal local fixtures in `fixtures/golden/` for standalone contract tests. See [EPM-ECE-PPC Operating Model](../architecture/epm-ece-ppc-operating-model.md#9-five-repository-ecosystem-boundary-updated-2026-12-02).
 
 ### 5.3 Analytical tools as optional consumers of R2
 

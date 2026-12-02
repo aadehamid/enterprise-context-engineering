@@ -27,14 +27,14 @@ ECE does not hardcode PPC in its core code and stays testable in isolation with 
 
 ECE executes its reusable context and evaluation framework:
 
-- artifact manifest and SHA-256 integrity verification;
-- provenance and schema validation (`ece-contracts-v1.0.0`);
-- five-timestamp cutoff filtering and temporal validation;
-- pluggable domain-ontology loading combined with ECE context graph construction;
-- cutoff-bounded retrieval products;
-- blind grounding, epistemic-labeling, and anti-leak evaluation (`pipelines/bundle_runner.py`, `scripts/run_bundle_eval.py`);
-- hidden-truth isolation checks;
-- versioned contract releases.
+- artifact manifest and SHA-256 integrity verification (implemented in `pipelines/bundle_runner.py`);
+- provenance and schema validation (`ece-contracts-v1.0.0`, implemented in `pipelines/context_engine.py`);
+- five-timestamp cutoff filtering and temporal validation (implemented in `pipelines/context_engine.py` and `pipelines/bundle_runner.py`);
+- blind grounding, epistemic-labeling, and anti-leak evaluation (implemented in `evaluations/rubrics/blind_evaluator.py` and `scripts/run_bundle_eval.py`);
+- hidden-truth isolation checks (implemented in `pipelines/context_engine.py` and `pipelines/bundle_runner.py`);
+- pluggable domain-ontology loading combined with ECE context graph construction (target Phase 3);
+- cutoff-bounded retrieval products (target Phase 3);
+- versioned contract releases (`ece-contracts-v1.0.0` published).
 
 PPC executes the realistic enterprise simulation and synthetic corpus generation (`WorldExportBundle` v1/v2 and the 384-document 12-native-format `PPC-018` corpus).
 
@@ -44,7 +44,7 @@ ECE does not fork domain semantics when an authoritative domain ontology exists,
 
 1. **EPM** owns the company-agnostic downstream refining ontology (`ds-business-process/1.0`, KPIs, processes, value streams, assets).
 2. **PPC** specializes EPM into Pearland Petroleum Corporation's concrete enterprise ontology (Refinery A units, tanks, tags, products, customers, and decision roles).
-3. **ECE** owns generic context semantics (`EvidenceItem`, `Artifact`, `SourceAssertion`, `Claim`, `Decision`, `DecisionOption`, `Constraint`, `Outcome`, epistemic status, claim locators, and temporal provenance) and exposes a pluggable ontology interface. When ECE runs on PPC, it loads PPC's EPM-specialized ontology at runtime. When ECE runs on another enterprise, it loads that enterprise's specialized ontology without code changes.
+3. **ECE** owns generic context semantics (`EvidenceItem`, `Artifact`, `SourceAssertion`, `Claim`, `Decision`, `DecisionOption`, `Constraint`, `Outcome`, epistemic status, claim locators, and temporal provenance). Its planned Phase 3 semantic layer will expose a pluggable ontology interface so that when ECE runs on PPC it loads PPC's EPM-specialized ontology at runtime, and when ECE runs on another enterprise it loads that enterprise's specialized ontology without code changes. Current `pipelines/context_engine.py` and `scripts/run_bundle_eval.py` operate on JSON Schema contracts and cutoff bundles without an ontology loader yet.
 
 ## 4. Versioned ECE contracts
 
@@ -109,7 +109,7 @@ Within the five-repository downstream ecosystem, ownership splits as follows:
 
 - **PPC (`aadehamid/pearland-petroleum-corporation`)** owns the single canonical enterprise world model (Refinery A: `WM-1` through `WM-3`, Scenarios A, B, and C, and Unit `5A`), specializes EPM's domain ontology for Pearland Petroleum Corporation, isolates hidden world truth and hidden evaluation ledgers exclusively under `evaluation/hidden/` (`pearland-petroleum-hidden`), and publishes `WorldExportBundle` v1/v2 plus the 384-document 12-native-format `PPC-018` corpus to `pearland-petroleum-corp`.
 - **EPM (`aadehamid/enterprise-performance-model`)** owns the company-agnostic downstream business, process, and KPI ontology (`ds-business-process/1.0`).
-- **ECE (`aadehamid/enterprise-context-engineering`)** owns company-agnostic context, provenance, temporal-validity, hidden-truth isolation, and evaluation contracts (`ece-contracts-v1.0.0`, `pipelines/context_engine.py`, `pipelines/bundle_runner.py`, `scripts/run_bundle_eval.py`) and accepts a consumer's specialized ontology (such as PPC's specialization of EPM) at runtime. Lagos Specialty Chemicals (LSC) is retired as a competing synthetic enterprise world; the four small LSC files in `fixtures/golden/` serve strictly as minimal isolated schema unit-test fixtures.
+- **ECE (`aadehamid/enterprise-context-engineering`)** owns company-agnostic context, provenance, temporal-validity, hidden-truth isolation, and evaluation contracts (`ece-contracts-v1.0.0`, `pipelines/context_engine.py`, `pipelines/bundle_runner.py`, `scripts/run_bundle_eval.py`). Its planned Phase 3 semantic layer will accept a consumer's specialized ontology (such as PPC's specialization of EPM) at runtime. Lagos Specialty Chemicals (LSC) is retired as a competing synthetic enterprise world; the four small LSC files in `fixtures/golden/` serve strictly as minimal isolated schema unit-test fixtures.
 - **ICE (`aadehamid/industrial-context-engineering`, formerly `scada_harmonization`)** owns OT harmonization and Sparkplug B UNS patterns (`ice-contracts-v1.2.0`), validated live against all 22 frozen PPC Refinery A OT tags.
 - **EDI (`aadehamid/engineering-drawing-intelligence`, formerly `Engineering_Drawing_to_Graph`)** owns engineering drawing, DEXPI topology, and M2 controlled publication patterns (`structured-dexpi-v1.0.0`), validated live against PPC `CFG-0`.
 
