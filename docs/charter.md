@@ -51,7 +51,7 @@ Explicitly out of scope — enforced at every phase gate:
 | Role | Responsibility | Held by |
 |---|---|---|
 | Maintainer | Approves releases, phase-gate sign-off, breaking changes to the semantic model or schemas, evaluation rubric changes | Hamid |
-| Semantic layer owner | Ontology, taxonomy, SHACL shapes, mappings, competency questions | TBD — aligned (2026-12-02, item 3): EPM owns the company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`), PPC specializes it for Pearland Petroleum Corporation, and ECE's planned Phase 3 semantic layer will load the consumer's specialized ontology via a pluggable interface while owning generic ECE context semantics (labels are presentation, slugs/IRIs are identity, SemVer per module). |
+| Semantic layer owner | Ontology, taxonomy, SHACL shapes, mappings, competency questions | TBD — aligned (2026-12-02, item 3): EPM owns the company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`, pending upstream release), PPC will specialize it for Pearland Petroleum Corporation once released, and ECE's planned Phase 2 semantic layer will load the consumer's specialized ontology via a pluggable interface while owning generic ECE context semantics (labels are presentation, slugs/IRIs are identity, SemVer per module). |
 | Corpus / generator owner | Scenario configs, decision ledger, generators, validation | TBD |
 | Retrieval / evaluation owner | Index, graph build, question sets, rubrics, hidden-truth harness | TBD |
 
@@ -89,9 +89,10 @@ set, including controlled ambiguity and contradiction cases.
 *Gate: success criteria evaluated on the golden set; maintainer sign-off.*
 
 **Phase 2 — Retrieval products**
-Document index, semantic graph, metadata/catalog entries, vector
-representations, and source-to-answer evidence links. Agent answers carry
-claim-level citations and evidence/inference/unknown labels.
+Document index, pluggable specialized domain-ontology loader, semantic graph,
+metadata/catalog entries, vector representations, and source-to-answer evidence
+links. Agent answers carry claim-level citations and evidence/inference/unknown
+labels.
 *Gate: provenance and labeling criteria met on an expanded question set, and
 hidden truth verified isolated from every store actually on the retrieval
 path, including any shared platform store.*
@@ -114,10 +115,11 @@ mechanically in CI, including on any shared-platform stores in use.*
 - **GitHub** holds source, schemas, generators, and docs. Hidden evaluation
   truth is never committed.
 - **Pluggable specialized domain ontology (EPM -> PPC -> ECE).** EPM owns the
-  company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`),
-  and PPC specializes it for Pearland Petroleum Corporation. ECE's planned
-  semantic layer will load a consumer's specialized domain ontology at runtime
-  rather than forking domain semantics inside ECE or hardcoding PPC (current
+  company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`,
+  pending upstream release), and PPC will specialize it for Pearland Petroleum
+  Corporation once released. ECE's planned Phase 2 semantic layer will load a
+  consumer's specialized domain ontology at runtime rather than forking domain
+  semantics inside ECE or hardcoding PPC (current
   `pipelines/` and `scripts/run_bundle_eval.py` handle JSON contract validation,
   cutoff filtering, and blind evaluation without an ontology loader yet). ECE
   adds only generic context semantics (EvidenceItem, Artifact, SourceAssertion,
@@ -175,13 +177,14 @@ mechanically in CI, including on any shared-platform stores in use.*
 2. Named owners for the semantic, corpus, and retrieval/evaluation areas
    (Section 3) — or hold all three with the maintainer for now.
 3. **Direction aligned (2026-12-02, Owner Hamid Adesokan):** EPM owns the
-   company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`),
-   PPC specializes it for Pearland Petroleum Corporation, and ECE's planned
-   Phase 3 semantic layer will load the consumer's specialized ontology at
-   runtime through a pluggable interface rather than forking domain semantics
-   or maintaining LSC as a competing synthetic enterprise world. Row-by-row
-   approval of ECE's public ontology import candidates in
-   `docs/architecture/ontology-reuse-baseline.md` remains open.
+   company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`,
+   pending upstream release), PPC will specialize it for Pearland Petroleum
+   Corporation once released, and ECE's planned Phase 2 semantic layer will load
+   the consumer's specialized ontology at runtime through a pluggable interface
+   rather than forking domain semantics or maintaining LSC as a competing
+   synthetic enterprise world. Row-by-row approval of ECE's public ontology
+   import candidates in `docs/architecture/ontology-reuse-baseline.md` remains
+   open.
 4. Timeline or "no dates, gates only" — the charter currently runs on gates.
 5. **Decided (2026-11-30, Owner Hamid Adesokan):** Publish the first versioned
    reusable JSON Schema contract package (`ece-contracts-v1.0.0`:

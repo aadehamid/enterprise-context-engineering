@@ -78,7 +78,7 @@ The actual bucket names are environment/configuration values. Do not hard-code t
 
 - Shared client/helper code may be reused across projects.
 - Each enterprise world keeps its own bucket names, credentials, release manifests, scenario identifiers, and hidden-truth prefixes. Hidden truth is never readable by operational retrieval or answering agents.
-- ECE does not duplicate PPC's canonical Refinery A corpus into a second competing bucket; ECE validates observable cutoff bundles directly and only needs its own bucket if standalone Phase 3 ECE indexes or non-PPC corpora are hosted later.
+- ECE does not duplicate PPC's canonical Refinery A corpus into a second competing bucket; ECE validates observable cutoff bundles directly and only needs its own bucket if standalone charter Phase 2 ECE indexes or non-PPC corpora are hosted later.
 
 ### 3.2 Durable data belongs in R2
 
@@ -458,60 +458,48 @@ After successful validation and upload:
 
 ## 8. Manifests, provenance, and integrity controls
 
-### 8.1 Dataset release manifest (illustrative example)
+### 8.1 Dataset release manifest (schema-valid example)
 
-Every dataset release includes a machine-readable manifest conforming to `schemas/dataset-manifest.schema.json` (`ece-contracts-v1.0.0`). The snippet below is an illustrative historical draft layout (for live PPC releases, `pearland-petroleum-corporation` publishes validated manifests under `manifests/generation/ppc018/v1.0.0/dataset_manifest.json` in `pearland-petroleum-corp`):
+Every dataset release includes a machine-readable manifest conforming to `schemas/dataset-manifest.schema.json` (`ece-contracts-v1.0.0`). Every artifact entry lists observable objects only; `hidden_truth_isolation` attests where hidden truth is stored separately (never inside the observable bucket). For live PPC releases, `pearland-petroleum-corporation` publishes validated manifests under `manifests/generation/ppc018/v1.0.0/dataset_manifest.json` in `pearland-petroleum-corp`:
 
 ```json
 {
-  "project": "enterprise-context-engineering",
-  "fictitious_enterprise": "Illustrative Synthetic Enterprise (historical LSC draft)",
-  "release": "0.1.0",
-  "run_id": "ece-gen-20260920-001",
+  "schema_version": "1.0.0",
+  "dataset_id": "example-enterprise-release-001",
+  "release_version": "ece-contracts-v1.0.0",
+  "contract_package_version": "1.0.0",
+  "scenario_id": "example-ci-v1",
   "generated_at": "2026-09-20T00:00:00Z",
-  "synthetic": true,
-  "classification": "synthetic",
-  "scenario": {
-    "name": "example-ci-v1",
-    "version": "1.0.0",
+  "reproducibility": {
     "seed": 20260920,
-    "scale_profile": "pilot"
+    "generator_version": "1.0.0",
+    "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   },
-  "generator": {
-    "repository": "aadehamid/enterprise-context-engineering",
-    "git_commit": "<commit-sha>",
-    "generator_version": "0.1.0"
-  },
-  "storage": {
-    "bucket": "<ECE_R2_OBSERVABLE_BUCKET>",
-    "canonical_prefix": "cache/canonical/scenario=lsc-ci-v1/release=0.1.0/",
-    "structured_prefix": "cache/structured/",
-    "documents_prefix": "cache/documents/",
-    "graph_prefix": "cache/graph/"
+  "hidden_truth_isolation": {
+    "isolated": true,
+    "hidden_location": "r2://<ECE_R2_HIDDEN_BUCKET>/evaluation/hidden/scenario=example-ci-v1/release=1.0.0/",
+    "observable_leak_scan_passed": true,
+    "scan_findings_count": 0
   },
   "artifacts": [
     {
-      "key": "cache/structured/planning/scenario=lsc-ci-v1/release=0.1.0/region=south/period=2017-09/lp-model-readout.parquet",
-      "classification": "synthetic",
-      "artifact_type": "structured_planning_record",
       "schema_version": "1.0.0",
-      "row_count": 1000,
-      "sha256": "<hash>"
+      "artifact_id": "EX-ART-2026-0001",
+      "artifact_type": "structured_planning_record",
+      "media_type": "application/vnd.apache.parquet",
+      "uri": "observable/structured/planning/scenario=example-ci-v1/release=1.0.0/lp-model-readout.parquet",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "byte_size": 4096,
+      "source_classification": "synthetic",
+      "access_tier": "observable",
+      "created_at": "2026-09-20T00:00:00Z",
+      "synthetic_provenance": {
+        "scenario_id": "example-ci-v1",
+        "seed": 20260920,
+        "generator_version": "1.0.0",
+        "release_version": "ece-contracts-v1.0.0"
+      }
     }
-  ],
-  "validation": {
-    "schema_status": "passed",
-    "semantic_status": "passed",
-    "temporal_validation_status": "passed",
-    "provenance_validation_status": "passed",
-    "reconciliation_status": "passed",
-    "quality_rule_set": "quality-v1"
-  },
-  "restrictions": [
-    "All content is synthetic and not a record of actual events.",
-    "No real personal or confidential company data.",
-    "Do not use for live operational, safety, legal, financial, accounting, regulatory, or engineering decisions.",
-    "Hidden evaluation truth is excluded from development/tuning artifacts."
   ]
 }
 ```
@@ -763,12 +751,12 @@ Do not remove an artifact required to reproduce a published, reviewed, or benchm
 
 ---
 
-## 14. Implementation status and remaining Phase 3 checklist
+## 14. Implementation status and remaining charter Phase 2 checklist
 
 - [x] Publish reusable dataset and artifact manifest contracts with SHA-256 verification (`ece-contracts-v1.0.0`, `pipelines/context_engine.py`, `pipelines/bundle_runner.py`, `scripts/run_bundle_eval.py`).
 - [x] Enforce distinct observable and hidden credential paths and validate the two-bucket storage pattern end-to-end against the canonical synthetic corpus (`aadehamid/pearland-petroleum-corporation` `PPC-018`: 384 native artifacts across 12 formats in `pearland-petroleum-corp`, hidden ledger in `pearland-petroleum-hidden` with HTTP 403 boundary proof, replayed across 27 cutoffs via `scripts/run_bundle_eval.py`).
-- [ ] Add reusable R2 reader/index utilities (`boto3` + `.env.example`) when ECE Phase 3 hosts standalone retrieval indexes over observable R2 bundles.
-- [ ] Stand up ECE's Phase 3 retrieval index and pluggable domain-ontology ingestion pipeline over observable R2 bundles.
+- [ ] Add reusable R2 reader/index utilities (`boto3` + `.env.example`) when charter Phase 2 hosts standalone retrieval indexes over observable R2 bundles.
+- [ ] Stand up ECE's charter Phase 2 retrieval index and pluggable domain-ontology ingestion pipeline over observable R2 bundles.
 
 ---
 

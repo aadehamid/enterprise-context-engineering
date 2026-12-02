@@ -22,7 +22,7 @@ Reuse technology only when it supports ECE's own responsibilities: observable bu
 | PostgreSQL + pgvector | artifact/source-assertion metadata and vector retrieval | simple relational + vector foundation |
 | DuckDB | Parquet/JSON/CSV processing, validation, corpus analysis | lightweight local analytical compute |
 | DuckLake | structured release/evaluation history when needed | durable analytical tables without separate warehouse |
-| Apache Jena/Fuseki | pluggable consumer-specialized domain ontology (for Pearland Petroleum, PPC's specialization of EPM), ECE context ontology, RDF provenance, SHACL/SPARQL | formal semantic/constraint layer |
+| Apache Jena/Fuseki | pluggable consumer-specialized domain ontology (for Pearland Petroleum, PPC's future specialization of EPM), ECE context ontology, RDF provenance, SHACL/SPARQL | formal semantic/constraint layer |
 | Neo4j Community | decision/evidence/context graph | efficient operational traversal |
 | OpenMetadata | dataset/artifact catalog, ownership, lineage context | catalog control plane |
 | Great Expectations | structured synthetic-data and release validation | explicit quality execution |

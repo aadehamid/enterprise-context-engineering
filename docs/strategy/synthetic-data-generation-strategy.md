@@ -7,7 +7,7 @@
 **Date:** 2026-12-02 (baseline 2026-09-20)  
 **Applies to:** `aadehamid/enterprise-context-engineering`
 
-> **Ecosystem alignment (2026-12-02):** This document remains the reusable synthetic decision-provenance methodology for ECE. Across the five-repository ecosystem, Pearland Petroleum Corporation (`aadehamid/pearland-petroleum-corporation`, `PPC-018`) now owns and executes the canonical 12-month synthetic enterprise simulation and 384-document 12-native-format unstructured evidence corpus (with hidden ledgers isolated in `pearland-petroleum-hidden`), while ECE keeps only minimal standalone fixtures in `fixtures/golden/` for fast schema and rubric unit tests, validates PPC observable bundles via `scripts/run_bundle_eval.py`, and will load consumer-specialized ontologies at runtime in Phase 3. See [docs/architecture/epm-ece-ppc-operating-model.md](../architecture/epm-ece-ppc-operating-model.md).
+> **Ecosystem alignment (2026-12-02):** This document remains the reusable synthetic decision-provenance methodology for ECE. Across the five-repository ecosystem, Pearland Petroleum Corporation (`aadehamid/pearland-petroleum-corporation`, `PPC-018`) now owns and executes the canonical 12-month synthetic enterprise simulation and 384-document 12-native-format unstructured evidence corpus (with hidden ledgers isolated in `pearland-petroleum-hidden`), while ECE keeps only minimal standalone fixtures in `fixtures/golden/` for fast schema and rubric unit tests, validates PPC observable bundles via `scripts/run_bundle_eval.py`, and will load consumer-specialized ontologies at runtime in charter Phase 2. See [docs/architecture/epm-ece-ppc-operating-model.md](../architecture/epm-ece-ppc-operating-model.md).
 
 ---
 
@@ -89,7 +89,7 @@ The corpus may include synthetic content for:
 9. **Reproducibility is mandatory.** Record scenario version, generator version, seed, prompt/template version, model/provider, run ID, validation results, checksums, and release version.
 10. **Evaluation truth is isolated.** The canonical ledger and hidden answer key must not be available to a system being evaluated.
 11. **Two metadata axes.** Record source/data classification and epistemic status separately (see 5.4).
-12. **Pluggable specialized domain semantics; do not fork them.** Under the 2026-12-02 alignment in charter item 3, EPM owns the company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`), PPC specializes it for Pearland Petroleum Corporation, and ECE's planned semantic layer will load the consumer's specialized ontology at runtime while adding only generic context semantics.
+12. **Pluggable specialized domain semantics; do not fork them.** Under the 2026-12-02 alignment in charter item 3, EPM owns the company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`, pending upstream release), PPC will specialize it for Pearland Petroleum Corporation once released, and ECE's planned charter Phase 2 semantic layer will load the consumer's specialized ontology at runtime while adding only generic context semantics.
 
 ---
 
@@ -359,7 +359,7 @@ These products can accelerate record generation but must be constrained by scena
 The generation and validation pipeline may reuse platform components shared with sibling projects, as described in the [Shared Technical Foundation](../architecture/shared-technical-foundation.md) (see its 2026-11-26 note on PPC's reconciled Delta Lake, NATS JetStream, and Git Turtle plus `pyshacl` to Neo4j baseline). These are implementation choices, not requirements of this strategy:
 
 - **DuckDB** for processing and validating generated Parquet/JSON/CSV; **DuckLake** for structured release and evaluation history when volume justifies it. R2 remains the durable store for native documents, large datasets, and hidden truth.
-- **Apache Jena/Fuseki** for the pluggable consumer-specialized domain ontology (for Pearland Petroleum, PPC's specialization of EPM), ECE context semantics, RDF provenance, and SHACL validation.
+- **Apache Jena/Fuseki** for the pluggable consumer-specialized domain ontology (for Pearland Petroleum, PPC's future specialization of EPM), ECE context semantics, RDF provenance, and SHACL validation.
 - **Neo4j** for the decision/evidence/context graph.
 
 Whichever components are used, hidden truth must stay isolated from every shared store available to the evaluated agent.
