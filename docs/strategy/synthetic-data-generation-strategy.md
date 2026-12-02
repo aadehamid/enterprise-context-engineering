@@ -2,10 +2,12 @@
 
 ## Enterprise Context Engineering
 
-**Status:** Draft for implementation  
-**Version:** 0.1.0  
-**Date:** 2026-09-20  
+**Status:** Reusable methodology (realized at enterprise scale in `aadehamid/pearland-petroleum-corporation` `PPC-018`)  
+**Version:** 0.2.0  
+**Date:** 2026-12-02 (baseline 2026-09-20)  
 **Applies to:** `aadehamid/enterprise-context-engineering`
+
+> **Ecosystem alignment (2026-12-02):** This document remains the reusable synthetic decision-provenance methodology for ECE. Across the five-repository ecosystem, Pearland Petroleum Corporation (`aadehamid/pearland-petroleum-corporation`, `PPC-018`) now owns and executes the canonical 12-month synthetic enterprise simulation and 384-document 12-native-format unstructured evidence corpus (with hidden ledgers isolated in `pearland-petroleum-hidden`), while ECE keeps only minimal standalone fixtures in `fixtures/golden/` for fast schema and rubric unit tests and consumes PPC observable bundles and specialized ontologies at runtime. See [docs/architecture/epm-ece-ppc-operating-model.md](../architecture/epm-ece-ppc-operating-model.md).
 
 ---
 

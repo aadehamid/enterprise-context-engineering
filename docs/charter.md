@@ -113,36 +113,35 @@ mechanically in CI, including on any shared-platform stores in use.*
   specifies the Cloudflare endpoint, not the migration procedure.
 - **GitHub** holds source, schemas, generators, and docs. Hidden evaluation
   truth is never committed.
-- **Downstream Oil and Gas Ontology (from EPM)** — the same artifact earlier
-  called the "LSC ontology work"; Lagos Specialty Chemicals (LSC) remains this
-  repo's worked-example scenario. **Proposed dependency rule** (pending open
-  decision 3): import it, do not fork it. ECE would add only generic context
+- **Pluggable specialized domain ontology (EPM -> PPC -> ECE).** EPM owns the
+  company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`),
+  and PPC specializes it for Pearland Petroleum Corporation. ECE loads a
+  consumer's specialized domain ontology at runtime rather than forking domain
+  semantics inside ECE or hardcoding PPC. ECE adds only generic context
   semantics (EvidenceItem, Artifact, SourceAssertion, Claim, Decision,
-  Constraint, Outcome, provenance).
+  Constraint, Outcome, epistemic status, claim locators, and temporal
+  provenance). Lagos Specialty Chemicals (LSC) is retired as a parallel
+  synthetic enterprise world; the four small LSC JSON files in
+  `fixtures/golden/` remain strictly as minimal isolated schema unit-test
+  fixtures.
 - **Shared technical foundation.** Reusing the platform components described
   in `docs/architecture/shared-technical-foundation.md` is an implementation
   choice, not a scope expansion. A technology enters ECE only when an ECE
   requirement justifies it. Shared infrastructure must not weaken hidden-truth
   isolation.
-- **PPC is an external proving-ground consumer, not an ECE runtime
-  dependency.** ECE builds and validates its artifacts without PPC. ECE
-  intends to publish versioned contracts (evidence-item schema, artifact
-  manifest, source-assertion/claim model, decision-dossier schema, provenance
-  and temporal-context models, evidence/inference/contradiction/unknown
-  vocabulary, hidden-truth isolation rules, evaluation rubric); once
-  published, PPC release manifests record the ECE versions they consume. The
-  first reusable JSON Schema contract package (`ece-contracts-v1.0.0` under
-  `schemas/`, validated by `scripts/validate_contracts.py` and `scripts/check.sh`)
-  is published per the 2026-11-30 owner ruling closing open decision 5 below;
-  the remaining Phase 3 evaluation rubrics and release pipelines stay open. On 2026-11-26, PPC
-  reconciled its baseline (`ADR-0040` through `ADR-0056`) as the canonical
-  Refinery A enterprise world model across the five-repository ecosystem (EPM,
-  ECE, `industrial-context-engineering`, `engineering-drawing-intelligence`,
-  and PPC), consuming ECE through a commit-pinned provisional adapter
-  (`ADR-0042`) and planning a two-part `WorldExportBundle` (`observable/` for
-  sister repositories; `hidden_truth/` under `evaluation/hidden/` for grading
-  only) in `WP-8B` (`ADR-0053`). ECE keeps LSC as its independent worked
-  example and does not duplicate PPC's Refinery A world truth. See
+- **PPC is the canonical synthetic downstream proving ground, not a hardcoded
+  code dependency.** ECE keeps its core runtime and standalone unit tests
+  company-agnostic so ECE can run on any enterprise, while PPC
+  (`aadehamid/pearland-petroleum-corporation`) serves as the single canonical
+  realistic enterprise testbed across the five-repository ecosystem (EPM, ECE,
+  `industrial-context-engineering`, `engineering-drawing-intelligence`, and
+  PPC). ECE has published `ece-contracts-v1.0.0` under `schemas/` (closing open
+  decision 5) plus `pipelines/context_engine.py`, `pipelines/bundle_runner.py`,
+  and `scripts/run_bundle_eval.py`. PPC has promoted `ECE` to an approved
+  upstream release, published `WorldExportBundle` v1/v2 and the 384-document
+  12-native-format `PPC-018` corpus (with hidden truth isolated in
+  `pearland-petroleum-hidden`), and executed live replay across all 384 files
+  and 27 cutoffs through `scripts/run_bundle_eval.py`. See
   `docs/architecture/epm-ece-ppc-operating-model.md`.
 - **Compute** for generation, validation, and graph builds: TBD — sized at
   the Phase 1 gate.
@@ -173,10 +172,14 @@ mechanically in CI, including on any shared-platform stores in use.*
 1. Final success-criteria targets (Section 1).
 2. Named owners for the semantic, corpus, and retrieval/evaluation areas
    (Section 3) — or hold all three with the maintainer for now.
-3. Whether the semantic layer lives here or is imported from the Downstream
-   Oil and Gas Ontology (from EPM) (recommendation: import, don't duplicate).
-   That ontology is the same artifact earlier called the "LSC ontology work";
-   LSC remains this repo's worked-example scenario and is separate from PPC.
+3. **Direction aligned (2026-12-02, Owner Hamid Adesokan):** EPM owns the
+   company-agnostic Downstream Oil and Gas Ontology (`ds-business-process/1.0`),
+   PPC specializes it for Pearland Petroleum Corporation, and ECE loads the
+   consumer's specialized ontology at runtime through a pluggable interface
+   rather than forking domain semantics or maintaining LSC as a competing
+   synthetic enterprise world. Row-by-row approval of ECE's public ontology
+   import candidates in `docs/architecture/ontology-reuse-baseline.md` remains
+   open.
 4. Timeline or "no dates, gates only" — the charter currently runs on gates.
 5. **Decided (2026-11-30, Owner Hamid Adesokan):** Publish the first versioned
    reusable JSON Schema contract package (`ece-contracts-v1.0.0`:
