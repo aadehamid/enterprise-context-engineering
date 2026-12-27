@@ -27,7 +27,9 @@ credentials.json
 /.claude/
 /.codex/
 /.cursor/
-/.entire/
+/.entire/*
+!/.entire/.gitignore
+!/.entire/settings.json
 /.opencode/
 /.pi/
 
