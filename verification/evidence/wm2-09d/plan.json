@@ -9,10 +9,10 @@
      "method": "test",
      "required": true,
      "tool": "Python unittest",
-     "version": "jsonschema 4.23.0, referencing 0.36.2, pytest 9.2.0, pypdf 7.4.2",
+     "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
      "runtime": "CPython 3.12.13",
-     "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py",
-     "scope": "35 test functions on bundles that the tests write themselves, with each kind of damage, and all 95 shared cases against PPC's expected answers.",
+     "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py",
+     "scope": "45 test functions on bundles that the tests write themselves, with each kind of damage, and all 95 shared cases against PPC's expected answers.",
      "assumptions": [
       "The bundles in the tests are made up and small.",
       "PPC's coding agent wrote the expected answers of the shared cases. No person has checked them yet."
@@ -25,11 +25,15 @@
        "pipelines/document_text.py",
        "pipelines/world_bundle.py",
        "pipelines/world_bundle_consumer.py",
-       "scripts/open_world_bundle.py"
+       "scripts/open_world_bundle.py",
+       "evaluations/__init__.py",
+       "evaluations/rubrics/__init__.py",
+       "evaluations/rubrics/blind_evaluator.py"
       ],
       "harness": [
        "tests/contracts/test_document_text.py",
        "tests/evaluation/test_world_bundle.py",
+       "tests/evaluation/test_ece_runtime_and_rubric.py",
        "scripts/world_bundle_controls.py"
       ],
       "requirements": [
@@ -49,10 +53,10 @@
      "method": "behavior",
      "required": true,
      "tool": "scripts/world_bundle_controls.py",
-     "version": "the committed revision of the script, with jsonschema 4.23.0, referencing 0.36.2, pytest 9.2.0, pypdf 7.4.2",
+     "version": "the committed revision of the script, with jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
      "runtime": "CPython 3.12.13",
      "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <folder>",
-     "scope": "19 single changes, one at a time, in a copy of the files. The named test must fail by assertion with the expected words, and must pass again after the change is undone.",
+     "scope": "25 single changes, one at a time, in a copy of the files. The named test must fail by assertion with the expected words, and must pass again after the change is undone.",
      "assumptions": [
       "Each control is one change. Combinations are not tried.",
       "A control shows that its test notices that change. It does not show that the test notices every fault."
@@ -65,11 +69,15 @@
        "pipelines/document_text.py",
        "pipelines/world_bundle.py",
        "pipelines/world_bundle_consumer.py",
-       "scripts/open_world_bundle.py"
+       "scripts/open_world_bundle.py",
+       "evaluations/__init__.py",
+       "evaluations/rubrics/__init__.py",
+       "evaluations/rubrics/blind_evaluator.py"
       ],
       "harness": [
        "tests/contracts/test_document_text.py",
        "tests/evaluation/test_world_bundle.py",
+       "tests/evaluation/test_ece_runtime_and_rubric.py",
        "scripts/world_bundle_controls.py"
       ],
       "requirements": [
@@ -89,10 +97,10 @@
      "method": "test",
      "required": true,
      "tool": "python3 scripts/open_world_bundle.py",
-     "version": "jsonschema 4.23.0, referencing 0.36.2, pytest 9.2.0, pypdf 7.4.2",
+     "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
      "runtime": "CPython 3.12.13",
-     "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/open_world_bundle.py <bundle> --sha256 <digest of its manifest>",
-     "scope": "One bundle that PPC built from its generated development and validation data. The command opens it with this reader and prints what it read. The log leaves out every count of documents, evidence items and dossiers.",
+     "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/open_world_bundle.py <bundle> --sha256 <digest of its manifest> --check-only",
+     "scope": "One bundle that PPC built from its generated development and validation data. With --check-only the command prints that it accepted the bundle and nothing of what the bundle holds. It checks every file, record and shared case and looks each quoted passage up in its document.",
      "assumptions": [
       "The bundle was built for this trial and lies on the author's machine. PPC has not released it, so nobody else can repeat this run.",
       "The lockfile pins no bundle. A released bundle needs a run of its own."
@@ -105,7 +113,10 @@
        "pipelines/document_text.py",
        "pipelines/world_bundle.py",
        "pipelines/world_bundle_consumer.py",
-       "scripts/open_world_bundle.py"
+       "scripts/open_world_bundle.py",
+       "evaluations/__init__.py",
+       "evaluations/rubrics/__init__.py",
+       "evaluations/rubrics/blind_evaluator.py"
       ],
       "harness": [
        "scripts/open_world_bundle.py"
