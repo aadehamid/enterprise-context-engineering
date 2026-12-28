@@ -7,7 +7,7 @@
 | `lock.json` | The version and manifest digest of the accepted bundle, and the digest of `pipelines/world_bundle_consumer.py` |
 | `parity_vectors.json` | The publisher's shared cases with their expected answers, copied without a change |
 
-No bundle has been released yet, so the lockfile pins none and the reader opens nothing without a digest.
+No bundle has been released yet, so the lockfile pins none and the reader opens nothing without a digest. Nothing else in this repository uses the reader yet. `scripts/run_bundle_eval.py` reads another format.
 
 ## What a reader sees
 
@@ -28,6 +28,6 @@ An evidence item or a dossier that is labelled as a contradiction is refused. Wh
      --with pypdf==7.4.2 python3 scripts/open_world_bundle.py FOLDER --sha256 DIGEST
    ```
 
-   The script checks every file and every record, looks up each quoted passage in its document, and counts what each role may read.
+   The script checks every file and every record, looks up each quoted passage in its document, and counts what each role may read. With `--check-only` it prints only that it accepted the bundle.
 4. Write the version, both digests and a note into `lock.json`, and copy the bundle's `conformance/parity_vectors.json` here.
 5. Run `scripts/check.sh`.

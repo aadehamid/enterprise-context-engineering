@@ -337,12 +337,27 @@ class RefusedRecordTest(BundleCase):
         self.refuse("which is not there", claim("supporting_evidence_ids", ["D-9-E1"]))
         self.refuse("a contradiction", claim("contradicting_evidence_ids", ["D-2-E1"]))
         self.refuse("does not fit decision-dossier", dossier("claims", []))
+        self.refuse("after the cutoff of the bundle", dossier("cutoff_at", "2026-07-01T06:00:00.000000Z"))
+        self.refuse("no UTC instant", dossier("cutoff_at", "2026-03-04T12:00:00Z"))
         self.refuse("name different decisions", lambda example: example.decisions.clear())
 
     def test_a_record_of_another_shape(self) -> None:
         self.refuse("another shape", lambda example: example.artifacts[0].pop("lifecycle"))
         self.refuse("another shape", lambda example: example.evidence[0].pop("span"))
         self.refuse("another shape", lambda example: example.evidence.append([]))
+
+    def test_an_access_rule_of_another_shape(self) -> None:
+        for wrong in ({"lab": "yes"}, "lab", [1], None):
+            self.refuse("D-1: its systems are no list of names", lambda example: example.resources.__setitem__("D-1", wrong))
+            self.refuse("DEC-1: its systems are no list of names", lambda example: example.decisions.__setitem__("DEC-1", wrong))
+        self.refuse("the access grants are no list", lambda example: setattr(example, "grants", {"G-1": {}}))
+        for wrong in ("G-1", {}, {"principal": "Chemist"}, {"principal": {"kind": "ROLE"}}):
+            self.refuse("does not say to whom", lambda example: example.grants.append(wrong))
+
+    def test_a_document_that_cannot_be_read(self) -> None:
+        self.example.artifacts[0]["file_format"] = "json"
+        with self.assertRaisesRegex(Refused, "D-1 is no readable json file"):
+            self.open().check_passages()
 
     def test_a_passage_that_its_document_does_not_hold(self) -> None:
         text = "Sulfur is 12 ppm."
@@ -384,14 +399,23 @@ class LockfileTest(unittest.TestCase):
 
 
 class CommandTest(BundleCase):
-    def run_command(self, digest: str) -> subprocess.CompletedProcess[str]:
-        command = [sys.executable, "scripts/open_world_bundle.py", str(self.folder), "--sha256", digest]
+    def run_command(self, digest: str, *more: str) -> subprocess.CompletedProcess[str]:
+        command = [sys.executable, "scripts/open_world_bundle.py", str(self.folder), "--sha256", digest, *more]
         return subprocess.run(command, cwd=REPO_ROOT, capture_output=True, text=True, encoding="utf-8")
 
     def test_the_command_counts_what_each_role_may_read(self) -> None:
         done = self.run_command(self.publish())
         self.assertEqual((done.returncode, done.stderr), (0, ""))
         self.assertEqual(json.loads(done.stdout)["documents_that_a_holder_of_the_role_may_read"], {"Chemist": 2, "Clerk": 3})
+
+    def test_the_command_can_keep_what_it_read_to_itself(self) -> None:
+        done = self.run_command(self.publish(), "--check-only")
+        self.assertEqual((done.returncode, done.stderr), (0, ""))
+        self.assertEqual(done.stdout, "accepted: every file, record, shared case and quoted passage was checked\n")
+        self.example.texts["D-1"] = "Sulfur is 12 ppm."
+        self.example.artifacts[0] = self.example._artifact("D-1")
+        done = self.run_command(self.publish(), "--check-only")
+        self.assertEqual((done.returncode, done.stdout), (1, ""))
 
     def test_the_command_says_why_it_refuses(self) -> None:
         self.publish()

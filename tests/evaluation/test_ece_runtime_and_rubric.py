@@ -1,6 +1,7 @@
 """Tests for ECE context-engineering runtime (pipelines/context_engine.py) and blind rubric."""
 from __future__ import annotations
 
+import copy
 import unittest
 
 from evaluations.rubrics.blind_evaluator import evaluate_blind_answer
@@ -332,6 +333,22 @@ class TestECERuntimeAndBlindRubric(unittest.TestCase):
         )
         self.assertFalse(future_score["passed"])
         self.assertEqual(future_score["temporal_leak_count"], 1)
+
+        # An item that was recorded and published in time but ingested after the cutoff is a leak too.
+        late = copy.deepcopy(corpus[0])
+        late["evidence_id"] = "EV-LATE-004"
+        late["timestamps"]["ingested_at"] = "2017-08-27T00:00:00Z"
+        late_score = evaluate_blind_answer(
+            answer_claims=[
+                {"claim_id": "A-LATE", "statement": "Storage is constrained.", "epistemic_status": "direct_evidence",
+                 "cited_evidence_ids": ["EV-LATE-004"]},
+                {"claim_id": "A-UNK", "statement": "Other unknowns remain.", "epistemic_status": "unknown", "cited_evidence_ids": []},
+            ],
+            observable_dossier=dossier,
+            all_evidence_items=[*corpus, late],
+        )
+        self.assertFalse(late_score["passed"])
+        self.assertEqual(late_score["temporal_leak_count"], 1)
 
         # Failure mode 3: ungrounded direct_evidence claim
         ungrounded_score = evaluate_blind_answer(

@@ -33,6 +33,7 @@ class Control(NamedTuple):
     new: str
     test: str
     words: str
+    module: str = TESTS
 
 
 CONTROLS = (
@@ -93,12 +94,32 @@ CONTROLS = (
             '!= consumer.VISIBLE:\n                    raise _refuse(f"{name} cites {cited}, which had not',
             '== "":\n                    raise _refuse(f"{name} cites {cited}, which had not',
             "RefusedRecordTest.test_a_dossier_that_tells_too_much", NOT_REFUSED),
+    Control("dossier-after-the-bundle-accepted", READER,
+            '        if _instant(dossier, "cutoff_at", name) > _instant({"cutoff": self.cutoff_utc}, "cutoff", "the bundle"):\n',
+            '        if _instant(dossier, "cutoff_at", name) < 0:\n',
+            "RefusedRecordTest.test_a_dossier_that_tells_too_much", NOT_REFUSED),
+    Control("misshapen-access-rule-accepted", READER,
+            "    if not isinstance(resources, (list, tuple)) or not all(isinstance(name, str) for name in resources):\n", "    if False:\n",
+            "RefusedRecordTest.test_an_access_rule_of_another_shape", NOT_REFUSED),
+    Control("misshapen-grant-accepted", READER,
+            "        for grant in grants:\n            _check_grant(grant)\n", "",
+            "RefusedRecordTest.test_an_access_rule_of_another_shape", NOT_REFUSED),
+    Control("rubric-forgets-ingestion", "evaluations/rubrics/blind_evaluator.py",
+            '        if parse_rfc3339_utc(ts["ingested_at"]) > cutoff_dt:\n            is_future = True\n', "",
+            "TestECERuntimeAndBlindRubric.test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes", "True is not false",
+            "tests.evaluation.test_ece_runtime_and_rubric"),
+    Control("minus-sign-ignored", "pipelines/document_text.py",
+            '(?:(?<!\\w)[-\\u2212])?', "", "DocumentTextTest.test_a_number_is_compared_whole", "True is not false",
+            "tests.contracts.test_document_text"),
+    Control("part-of-a-number-matches", "pipelines/document_text.py",
+            '    before = "" if wanted[0].isalpha() else r"(?<![\\d.-])"\n', '    before = ""\n',
+            "DocumentTextTest.test_a_number_is_compared_whole", "True is not false", "tests.contracts.test_document_text"),
 )
 
 
-def run_test(folder: Path, test: str) -> tuple[int, str]:
+def run_test(folder: Path, module: str, test: str) -> tuple[int, str]:
     environment = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
-    done = subprocess.run([sys.executable, "-m", "unittest", f"{TESTS}.{test}"], cwd=folder, env=environment,
+    done = subprocess.run([sys.executable, "-m", "unittest", f"{module}.{test}"], cwd=folder, env=environment,
                           capture_output=True, text=True, encoding="utf-8")
     return done.returncode, done.stdout + done.stderr
 
@@ -114,13 +135,13 @@ def run_control(control: Control, logs: Path | None = None) -> str:
         if sound.count(control.old) != 1:
             return "the text to change is not there exactly once"
         path.write_text(sound.replace(control.old, control.new), encoding="utf-8")
-        changed = run_test(folder, control.test)
+        changed = run_test(folder, control.module, control.test)
         path.write_text(sound, encoding="utf-8")
-        restored = run_test(folder, control.test)
+        restored = run_test(folder, control.module, control.test)
     if logs is not None:
         for stage, (code, text) in (("changed", changed), ("restored", restored)):
             shown = text.replace(os.path.realpath(name), "<copy>").replace(name, "<copy>").replace(str(Path.home()), "<home>")
-            head = f"control: {control.name}\nstage: {stage}\ntest: {control.test}\nexit: {code}\n"
+            head = f"control: {control.name}\nstage: {stage}\ntest: {control.module}.{control.test}\nexit: {code}\n"
             (logs / f"{control.name}.{stage}.log").write_text(head + shown, encoding="utf-8")
     if changed[0] != 1 or "FAILED (failures=" not in changed[1] or "errors=" in changed[1] or control.words not in changed[1]:
         return f"the test did not notice the change (exit {changed[0]})"

@@ -13,6 +13,8 @@ A reader sees a document only when all of this holds at the cutoff:
 
 Whatever cannot be read or does not agree with the rest of the bundle is refused.
 
+Nothing else in this repository uses this module yet. ``bundle_runner.py`` reads another format.
+
 ``world_bundle_consumer.py`` is a verbatim copy of the file that the publisher gives to its
 readers. Do not edit it: take a new copy with a new bundle.
 """
@@ -26,7 +28,7 @@ from typing import Any, NamedTuple
 
 from pipelines import world_bundle_consumer as consumer
 from pipelines.context_engine import REPO_ROOT, ece_validator
-from pipelines.document_text import READERS, holds
+from pipelines.document_text import READERS, UNREADABLE, holds
 
 LOCKFILE = REPO_ROOT / "fixtures" / "world_bundle" / "lock.json"
 LOCK_VERSION = "world-bundle-lock/1"
@@ -108,6 +110,18 @@ def _instant(clocks: Row, name: str, whose: str) -> int:
     return at
 
 
+def _systems(resources: Any, whose: str) -> tuple[str, ...]:
+    if not isinstance(resources, (list, tuple)) or not all(isinstance(name, str) for name in resources):
+        raise _refuse(f"{whose}: its systems are no list of names")
+    return tuple(resources)
+
+
+def _check_grant(grant: Any) -> None:
+    principal = grant.get("principal") if isinstance(grant, dict) else None
+    if not isinstance(principal, dict) or not all(isinstance(principal.get(part), str) for part in ("kind", "id")):
+        raise _refuse("an access grant does not say to whom it is given")
+
+
 def arrival(clocks: Row, cutoff_utc: str) -> str:
     """Say whether a record had been ingested by the cutoff, had only been delivered, or neither.
 
@@ -156,6 +170,10 @@ class EvidenceWorld:
         """``decisions`` lists the systems whose reader may see the dossier of each decision."""
         self.documents = dict(documents)
         self.cutoff_utc = cutoff_utc
+        if not isinstance(grants, list):
+            raise _refuse("the access grants are no list")
+        for grant in grants:
+            _check_grant(grant)
         self.grants = list(grants)
         for name, document in self.documents.items():
             self._check_document(name, document)
@@ -163,7 +181,7 @@ class EvidenceWorld:
         for row in evidence:
             self._check_evidence(row["evidence"], row["span"])
         self.dossiers = _by(({**row, **ADDED_BY_THE_READER} for row in dossiers), "decision_id", "the dossier of the decision")
-        self.decisions = {name: tuple(resources) for name, resources in decisions.items()}
+        self.decisions = {name: _systems(resources, name) for name, resources in decisions.items()}
         if set(self.decisions) != set(self.dossiers):
             raise _refuse("the dossiers and their access rules name different decisions")
         for dossier in self.dossiers.values():
@@ -205,6 +223,8 @@ class EvidenceWorld:
     def _check_dossier(self, dossier: Row) -> None:
         name = dossier["dossier_id"]
         _valid(dossier, "decision-dossier.schema.json", name)
+        if _instant(dossier, "cutoff_at", name) > _instant({"cutoff": self.cutoff_utc}, "cutoff", "the bundle"):
+            raise _refuse(f"{name} has a cutoff after the cutoff of the bundle")
         if dossier["dossier_visibility"] != "observable_as_of" or dossier["outcome_summary"] is not None:
             raise _refuse(f"{name} tells more than could be observed")
         for claim in dossier["claims"]:
@@ -220,7 +240,11 @@ class EvidenceWorld:
         """Refuse the bundle when a quoted passage is not in its document. This reads every document."""
         for name, item in self.evidence.items():
             document = self.documents[item["artifact_id"]]
-            if not holds(document.row["file_format"], document.raw, item["claim_text"]):
+            try:
+                found = holds(document.row["file_format"], document.raw, item["claim_text"])
+            except UNREADABLE as error:
+                raise _refuse(f"{item['artifact_id']} is no readable {document.row['file_format']} file: {error!r}") from error
+            if not found:
                 raise _refuse(f"{name} quotes a text that its document does not hold")
 
     def visibility(self, document_id: str, cutoff_utc: str) -> str:
@@ -247,8 +271,9 @@ class EvidenceWorld:
     def dossier_for(self, reader: Reader, decision_id: str) -> DossierView:
         """Return the dossier of a decision without the claims that the reader may not see.
 
-        The reader needs READ on the system of the decision, or ``NotAllowed`` is raised. A claim is left out when it cites a document that the reader may not open. Its identifier is
-        returned, so that the gap is known. Its text is not.
+        The reader needs READ on the system of the decision, or ``NotAllowed`` is raised. A claim is
+        left out when it cites a document that the reader may not open. Its identifier is returned,
+        so that the gap is known. Its text is not.
         """
         dossier = dict(self.dossiers[decision_id])
         if not self._has_read(reader, self.decisions[decision_id], dossier["cutoff_at"]):
@@ -299,7 +324,7 @@ def open_evidence_world(folder: Path, expected_manifest_sha256: str | None = Non
             stored = f"documents/sha256/{digest[:2]}/{digest}"
             if stored not in files:
                 raise _refuse(f"{name}: its file is not in the bundle")
-            documents[name] = Document(row, files[stored], tuple(resources[name]))
+            documents[name] = Document(row, files[stored], _systems(resources[name], name))
         grants = consumer.read_json(files[WORKFORCE])["access_grants"]
         return EvidenceWorld(
             documents, _lines(files[EVIDENCE]), _lines(files[DOSSIERS]), access["decisions"], grants,

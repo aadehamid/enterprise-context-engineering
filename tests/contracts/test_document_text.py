@@ -6,7 +6,7 @@ import json
 import unittest
 import zipfile
 
-from pipelines.document_text import READERS, holds
+from pipelines.document_text import READERS, UNREADABLE, holds
 
 PASSAGE = "Tank level: 12.5 ft, checked at noon"
 
@@ -68,6 +68,24 @@ class DocumentTextTest(unittest.TestCase):
         for file_format, raw in DOCUMENTS.items():
             with self.subTest(file_format):
                 self.assertFalse(holds(file_format, raw, PASSAGE.replace("12.5", "12.6")))
+
+    def test_a_number_is_compared_whole(self) -> None:
+        for written, quoted in (("125", "12.5"), ("1.25", "12.5"), ("-12.5", "12.5"), ("12.5", "-12.5"), ("12 5", "12.5"),
+                                ("112.5", "12.5"), ("12.57", "12.5"), ("0.5", ".5"), ("\u221212.5", "12.5")):
+            with self.subTest(written=written, quoted=quoted):
+                self.assertFalse(holds("txt", f"Level {written} ft".encode(), f"Level {quoted} ft"))
+                self.assertFalse(holds("txt", f"Level {written} ft".encode(), quoted))
+
+    def test_the_same_number_is_found_across_lines_and_signs(self) -> None:
+        for written, quoted in (("at\n12.5 ft", "at 12.5 ft"), ("on 2026-03-04, 12\nft", "2026-03-04, 12 ft"),
+                                ("Level \u221212.5", "Level -12.5"), ("SO-704-1", "SO-704-1"), ("- 5 ft", "5 ft")):
+            with self.subTest(quoted):
+                self.assertTrue(holds("txt", written.encode(), quoted))
+
+    def test_bytes_of_another_format_raise_one_of_the_named_errors(self) -> None:
+        for file_format in ("txt", "json", "pdf", "docx"):
+            with self.subTest(file_format), self.assertRaises(UNREADABLE):
+                holds(file_format, b"\xff\xfe no document", PASSAGE)
 
     def test_a_passage_without_a_letter_or_digit_is_not_found(self) -> None:
         self.assertFalse(holds("txt", b"a - b", " - "))
