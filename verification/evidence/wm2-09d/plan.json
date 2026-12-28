@@ -92,7 +92,7 @@
      "version": "jsonschema 4.23.0, referencing 0.36.2, pytest 9.2.0, pypdf 7.4.2",
      "runtime": "CPython 3.12.13",
      "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/open_world_bundle.py <bundle> --sha256 <digest of its manifest>",
-     "scope": "One bundle that PPC built from its generated development and validation data. The command opens it with this reader and prints what it read.",
+     "scope": "One bundle that PPC built from its generated development and validation data. The command opens it with this reader and prints what it read. The log leaves out every count of documents, evidence items and dossiers.",
      "assumptions": [
       "The bundle was built for this trial and lies on the author's machine. PPC has not released it, so nobody else can repeat this run.",
       "The lockfile pins no bundle. A released bundle needs a run of its own."
