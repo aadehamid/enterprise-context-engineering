@@ -1,12 +1,18 @@
 """Get the text out of a stored document, to check that a quoted passage is really in it.
 
-Twelve file formats have a reader here. Each returns the blocks of a document: its paragraphs, cells,
-messages or, where a format marks none, its whole text. ``holds`` looks for a passage inside one
-block. Only the kind and number of spaces and line breaks may differ. Every other character counts,
-and the passage must begin and end where a word does. ``$1,250`` is therefore not in ``$1,250,000``.
+The publisher writes its documents with code of its own, and each of the twelve formats uses few
+elements. The readers for HTML, subtitles, e-mail and Office files know those elements and refuse a
+document with any other, because a superscript, a hidden sheet or a second kind of cell can change
+what a person sees.
+
+A reader returns the blocks of a document: its paragraphs, cells, messages or subtitles. ``holds``
+looks for a passage inside one block. Only the kind and number of spaces and line breaks may differ.
+Every other character counts, and the passage must begin and end where a word does. ``$1,250`` is
+therefore not in ``$1,250,000``.
 
 ``holds`` says that the words are there. It cannot say that they mean the same on their own: ``10 ppm``
-is found in ``< 10 ppm``, and ``12`` in ``12 500`` when an ordinary space groups the digits.
+is found in ``< 10 ppm``, and ``12`` in ``12 500`` when an ordinary space groups the digits. A PDF gives
+its text without its layout, so a raised digit there looks like any other.
 """
 from __future__ import annotations
 
@@ -21,47 +27,64 @@ import re
 import zipfile
 import zlib
 from html.parser import HTMLParser
-from typing import Any, Callable, Iterator
+from typing import Any, Callable, Iterable, Iterator
 from xml.etree import ElementTree
 
-# What the readers raise on bytes that are not of their format. A wrong PDF raises pypdf's own errors,
-# which are made from Exception only, so ``_pdf`` turns them into ValueError.
-UNREADABLE = (ValueError, LookupError, zipfile.BadZipFile, zlib.error, ElementTree.ParseError)
+# What the readers raise on bytes that they cannot read. A wrong PDF raises pypdf's own errors, which
+# are made from Exception only, so ``_pdf`` turns them into ValueError.
+UNREADABLE = (ValueError, LookupError, csv.Error, zipfile.BadZipFile, zlib.error, ElementTree.ParseError)
 
-# Tags inside a line of HTML. Every other tag ends the block before it.
-_INLINE = {"a", "abbr", "b", "code", "em", "i", "mark", "s", "small", "span", "strong", "sub", "sup", "u"}
-_UNSEEN = {"script", "style"}
-_CUE_TAG = re.compile(r"</?(?:c|i|b|u|v|lang|ruby|rt)(?:[.\s][^<>\n]*)?>|<[0-9:.]+>")
+# Each element as the publisher writes it, with the names of its attributes.
+_HTML = set("html[lang] head[] meta[charset] title[] script[] script[src] script[id,type] body[] section[] div[id] h1[] h2[] p[]".split())
+_DOCX = set(
+    "document[Ignorable] body[] p[] pPr[] pStyle[val] r[] t[] tbl[] tblPr[] tblW[type,w] tblGrid[] gridCol[w] tr[] tc[] tcPr[] tcW[type,w] "
+    "tblLook[firstColumn,firstRow,lastColumn,lastRow,noHBand,noVBand,val] sectPr[rsidR,rsidRPr,rsidSect] pgSz[h,w] "
+    "pgMar[bottom,footer,gutter,header,left,right,top] cols[space] docGrid[linePitch]".split())
+_PPTX = set(
+    "sld[] cSld[] spTree[] sp[] nvGrpSpPr[] nvSpPr[] cNvPr[id,name] cNvGrpSpPr[] cNvSpPr[] cNvSpPr[txBox] nvPr[] ph[type] grpSpPr[] spPr[] spLocks[noGrp] "
+    "xfrm[] off[x,y] ext[cx,cy] prstGeom[prst] avLst[] noFill[] txBody[] bodyPr[] bodyPr[wrap] spAutoFit[] lstStyle[] p[] pPr[] defRPr[sz] r[] t[] "
+    "clrMapOvr[] masterClrMapping[]".split())
+_XLSX = set("workbook[] sheets[] sheet[id,name,sheetId] worksheet[] sheetData[] row[r] c[r] c[r,t] is[] t[space] f[] v[]".split())
+_OFFICE = "http://schemas.openxmlformats.org/{}/2006/main"
+_WORD, _DRAWING, _SLIDE, _SHEET = (_OFFICE.format(name) for name in ("wordprocessingml", "drawingml", "presentationml", "spreadsheetml"))
 
 
-class _Blocks(HTMLParser):
+def _known(name: str, attributes: Iterable[str], known: set[str]) -> None:
+    written = f"{name}[{','.join(sorted(attributes))}]"
+    if written not in known:
+        raise ValueError(f"the element {written} is none that this reader knows")
+
+
+class _Page(HTMLParser):
+    """The headings and paragraphs of a page. None of them holds another element."""
+
     def __init__(self) -> None:
         super().__init__()
-        self.found = [""]
-        self.unseen = False
+        self.found: list[str] = []
+        self.reading = False
 
     def handle_starttag(self, tag: str, attrs: Any) -> None:
-        if tag not in _INLINE:
-            self.found.append("")
-        if tag in _UNSEEN:
-            self.unseen = True
+        _known(tag, (name for name, _ in attrs), _HTML)
+        self.reading = tag in ("h1", "h2", "p")
+        self.found.append("")
 
     def handle_endtag(self, tag: str) -> None:
-        self.unseen = False
-        if tag not in _INLINE:
-            self.found.append("")
+        self.reading = False
 
     def handle_data(self, data: str) -> None:
-        if not self.unseen:
+        if self.reading:
             self.found[-1] += data
 
 
 def _strings(value: Any) -> Iterator[str]:
-    """Yield every text of a JSON document, and every named value as ``name: value``, which is how a fact is quoted."""
+    """Yield every text of a JSON document, and every named one also as ``name: text``, which is how a fact is quoted.
+
+    An underscore between two letters is quoted as a space. One beside a digit stays, because it can part a number.
+    """
     if isinstance(value, dict):
         for name, held in value.items():
             if isinstance(held, str):
-                yield f"{name.replace('_', ' ')}: {held}"
+                yield f"{re.sub('(?<=[A-Za-z])_(?=[A-Za-z])', ' ', name)}: {held}"
             yield from _strings(held)
     elif isinstance(value, list):
         for held in value:
@@ -84,30 +107,44 @@ def _csv(raw: bytes) -> list[str]:
     return found
 
 
+def _plain(raw: bytes) -> list[str]:
+    """Return the paragraphs, which blank lines part."""
+    return re.split(r"\n[ \t]*\n", raw.decode("utf-8").replace("\r\n", "\n"))
+
+
 def _vtt(raw: bytes) -> list[str]:
-    """Return the text of each cue without its tags."""
+    """Return the text of each cue. The only tag names the speaker at the start of a line."""
+    title, *parts = _plain(raw)
+    if title.strip() != "WEBVTT":
+        raise ValueError("the file does not begin with WEBVTT alone")
     found = []
-    for part in re.split(r"\n[ \t]*\n", raw.decode("utf-8").replace("\r\n", "\n")):
-        lines = part.split("\n")
-        times = [place for place, line in enumerate(lines) if "-->" in line]
-        if times:
-            found.append(html.unescape(_CUE_TAG.sub("", "\n".join(lines[times[0] + 1:]))))
+    for part in parts:
+        lines = part.strip("\n").split("\n")
+        if lines == [""] or lines[0].split(" ")[0] == "NOTE":
+            continue
+        if "-->" in lines[0]:
+            lines.insert(0, "")
+        if len(lines) < 3 or "-->" not in lines[1]:
+            raise ValueError("a part of the file is no cue and no note")
+        text = "\n".join(re.sub(r"^<v [^<>&]+>", "", line) for line in lines[2:])
+        if "<" in text or "-->" in text:
+            raise ValueError("a cue holds a tag that this reader does not know")
+        found.append(html.unescape(text))
     return found
 
 
 def _html(raw: bytes) -> list[str]:
-    parser = _Blocks()
-    parser.feed(raw.decode("utf-8"))
-    parser.close()
-    return parser.found
+    page = _Page()
+    page.feed(raw.decode("utf-8"))
+    page.close()
+    return page.found
 
 
 def _eml(raw: bytes) -> list[str]:
-    body = email.message_from_bytes(raw, policy=email.policy.default).get_body(("plain", "html"))
-    if body is None:
-        return []
-    text = body.get_content()
-    return _html(text.encode("utf-8")) if body.get_content_subtype() == "html" else [text]
+    message = email.message_from_bytes(raw, policy=email.policy.default)
+    if message.get_content_type() != "text/plain":
+        raise ValueError("the message is not one plain text")
+    return _plain(message.get_content().encode("utf-8"))
 
 
 def _pdf(raw: bytes) -> list[str]:
@@ -120,40 +157,43 @@ def _pdf(raw: bytes) -> list[str]:
         raise ValueError(str(error)) from error
 
 
-def _name(element: ElementTree.Element) -> str:
-    return element.tag.rpartition("}")[2]
-
-
-def _parts(raw: bytes, folder: str) -> dict[str, ElementTree.Element]:
-    """Return the XML files of one folder in an Office file."""
+def _parts(raw: bytes, wanted: str, known: set[str], *namespaces: str) -> list[ElementTree.Element]:
+    """Return the XML files of an Office file whose names fit, after a look at each of their elements."""
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        names = [name for name in archive.namelist() if name.startswith(folder) and name.endswith(".xml")]
-        return {name: ElementTree.fromstring(archive.read(name)) for name in names}
-
-
-def _run_text(element: ElementTree.Element) -> str:
-    """Join the pieces of a paragraph. A program can cut one number into several pieces."""
-    return "".join((part.text or "") if _name(part) == "t" else " " if _name(part) in ("tab", "br", "cr") else "" for part in element.iter())
-
-
-def _paragraphs(folder: str) -> Callable[[bytes], list[str]]:
-    return lambda raw: [_run_text(part) for root in _parts(raw, folder).values() for part in root.iter() if _name(part) == "p"]
-
-
-def _xlsx(raw: bytes) -> list[str]:
-    """Return each cell as it was stored. A cell of the type ``s`` holds the place of its text in a list."""
-    parts = _parts(raw, "xl/")
-    shared = [_run_text(item) for item in parts.pop("xl/sharedStrings.xml", ElementTree.Element("sst"))]
-    found = []
-    for name, root in parts.items():
-        for cell in (part for part in root.iter() if _name(part) == "c" and name.startswith("xl/worksheets/")):
-            value = next((part.text or "" for part in cell if _name(part) == "v"), None)
-            found.append(_run_text(cell) if value is None else shared[int(value)] if cell.get("t") == "s" else value)
+        found = [ElementTree.fromstring(archive.read(name)) for name in archive.namelist() if re.fullmatch(wanted, name)]
+    if not found:
+        raise ValueError(f"the file has no part {wanted}")
+    for element in (element for root in found for element in root.iter()):
+        namespace, _, name = element.tag.lstrip("{").rpartition("}")
+        if namespace not in namespaces:
+            raise ValueError(f"the element {element.tag} is none that this reader knows")
+        _known(name, (attribute.rpartition("}")[2] for attribute in element.attrib), known)
     return found
 
 
-def _plain(raw: bytes) -> list[str]:
-    return [raw.decode("utf-8")]
+def _texts(roots: list[ElementTree.Element], namespace: str) -> list[str]:
+    """Return the paragraphs. A program can cut one number into several runs."""
+    return ["".join(text.text or "" for text in part.iter(f"{{{namespace}}}t")) for root in roots for part in root.iter(f"{{{namespace}}}p")]
+
+
+def _docx(raw: bytes) -> list[str]:
+    return _texts(_parts(raw, r"word/document\.xml", _DOCX, _WORD), _WORD)
+
+
+def _pptx(raw: bytes) -> list[str]:
+    return _texts(_parts(raw, r"ppt/slides/[^/]+\.xml", _PPTX, _SLIDE, _DRAWING), _DRAWING)
+
+
+def _xlsx(raw: bytes) -> list[str]:
+    """Return the text or the number of each cell. The publisher writes no styles, so a number is shown as it is stored."""
+    _parts(raw, r"xl/workbook\.xml", _XLSX, _SHEET)
+    found = []
+    for cell in (cell for root in _parts(raw, r"xl/worksheets/[^/]+\.xml", _XLSX, _SHEET) for cell in root.iter(f"{{{_SHEET}}}c")):
+        kind = cell.get("t")
+        if kind not in (None, "inlineStr", "e"):
+            raise ValueError(f"a cell of the type {kind} is none that this reader knows")
+        found += [text.text or "" for text in cell.iter(f"{{{_SHEET}}}{'t' if kind == 'inlineStr' else 'v'}")]
+    return found
 
 
 READERS: dict[str, Callable[[bytes], list[str]]] = {
@@ -166,8 +206,8 @@ READERS: dict[str, Callable[[bytes], list[str]]] = {
     "eml": _eml,
     "plotly_html": _html,
     "pdf": _pdf,
-    "docx": _paragraphs("word/"),
-    "pptx": _paragraphs("ppt/slides/"),
+    "docx": _docx,
+    "pptx": _pptx,
     "xlsx": _xlsx,
 }
 

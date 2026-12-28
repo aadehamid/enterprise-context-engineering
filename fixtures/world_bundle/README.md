@@ -29,5 +29,7 @@ An evidence item or a dossier that is labelled as a contradiction is refused. Wh
    ```
 
    The script checks every file and every record, looks up each quoted passage in its document, and counts what each role may read. With `--check-only` it prints only that it accepted the bundle.
+
+   A page, a subtitle file, an e-mail or an Office file that uses an element the publisher did not use before is refused, and the message names the element. Decide first how a person sees that element. Then add it to `pipelines/document_text.py` with a test.
 4. Write the version, both digests and a note into `lock.json`, and copy the bundle's `conformance/parity_vectors.json` here.
 5. Run `scripts/check.sh`.
