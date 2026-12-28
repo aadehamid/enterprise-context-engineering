@@ -4,6 +4,6 @@ test: tests.evaluation.test_world_bundle.OpenTest.test_a_forbidden_word_is_refus
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.033s
+Ran 1 test in 0.029s
 
 OK

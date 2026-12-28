@@ -7,7 +7,7 @@ FFFFF
 FAIL: test_a_name_keeps_the_underscore_beside_a_digit (tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit) [12]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 163, in test_a_name_keeps_the_underscore_beside_a_digit
+  File "<copy>/tests/contracts/test_document_text.py", line 168, in test_a_name_keeps_the_underscore_beside_a_digit
     self.assertFalse(holds("json", raw, quoted))
 AssertionError: True is not false
 
@@ -15,7 +15,7 @@ AssertionError: True is not false
 FAIL: test_a_name_keeps_the_underscore_beside_a_digit (tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit) [batch 12]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 163, in test_a_name_keeps_the_underscore_beside_a_digit
+  File "<copy>/tests/contracts/test_document_text.py", line 168, in test_a_name_keeps_the_underscore_beside_a_digit
     self.assertFalse(holds("json", raw, quoted))
 AssertionError: True is not false
 
@@ -23,7 +23,7 @@ AssertionError: True is not false
 FAIL: test_a_name_keeps_the_underscore_beside_a_digit (tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit) [SO 704]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 163, in test_a_name_keeps_the_underscore_beside_a_digit
+  File "<copy>/tests/contracts/test_document_text.py", line 168, in test_a_name_keeps_the_underscore_beside_a_digit
     self.assertFalse(holds("json", raw, quoted))
 AssertionError: True is not false
 
@@ -31,7 +31,7 @@ AssertionError: True is not false
 FAIL: test_a_name_keeps_the_underscore_beside_a_digit (tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit) [704]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 163, in test_a_name_keeps_the_underscore_beside_a_digit
+  File "<copy>/tests/contracts/test_document_text.py", line 168, in test_a_name_keeps_the_underscore_beside_a_digit
     self.assertFalse(holds("json", raw, quoted))
 AssertionError: True is not false
 
@@ -39,7 +39,7 @@ AssertionError: True is not false
 FAIL: test_a_name_keeps_the_underscore_beside_a_digit (tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 164, in test_a_name_keeps_the_underscore_beside_a_digit
+  File "<copy>/tests/contracts/test_document_text.py", line 169, in test_a_name_keeps_the_underscore_beside_a_digit
     self.assertTrue(holds("json", raw, "batch_12_500: ok") and holds("json", raw, "D2-ULS price usd: 88.5"))
 AssertionError: False is not true
 

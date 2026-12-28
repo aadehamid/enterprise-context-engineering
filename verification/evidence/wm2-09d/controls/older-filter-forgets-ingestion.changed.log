@@ -22,6 +22,6 @@ AssertionError: Items in the first set but not the second:
 'D-3-E1'
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.024s
+Ran 1 test in 0.027s
 
 FAILED (failures=2)

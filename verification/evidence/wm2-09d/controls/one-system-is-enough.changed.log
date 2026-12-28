@@ -25,6 +25,6 @@ First extra element 2:
 + ['D-1', 'D-3']
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.010s
+Ran 1 test in 0.009s
 
 FAILED (failures=1)

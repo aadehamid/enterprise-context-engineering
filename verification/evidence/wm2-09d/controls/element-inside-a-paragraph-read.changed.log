@@ -1,0 +1,33 @@
+control: element-inside-a-paragraph-read
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused
+exit: 1
+FF
+======================================================================
+FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused) [plotly_html] (words='script stands inside p')
+Each of these can make a person see something else than the plain text says.
+----------------------------------------------------------------------
+ValueError: the end tag script closes nothing that is open
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
+    with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "script stands inside p" does not match "the end tag script closes nothing that is open"
+
+======================================================================
+FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused) [plotly_html] (words='meta stands inside p')
+Each of these can make a person see something else than the plain text says.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
+    with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (failures=2)

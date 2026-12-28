@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/negative-controls
-revision: 8b7d41381374c0f5b356aaef5faa3784afe33cbd
+revision: 0ec4211ca0f8774cdc6f6919d2e75a8a23b1ff74
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <logs>/controls
 exit code: 0
 --- stdout ---
@@ -34,9 +34,12 @@ run-of-a-number-stands-alone: noticed, and passes again
 unknown-element-read: noticed, and passes again
 unknown-namespace-read: noticed, and passes again
 tag-inside-a-subtitle-read: noticed, and passes again
+element-inside-a-paragraph-read: noticed, and passes again
+cue-without-a-time-read: noticed, and passes again
+workbook-with-styles-read: noticed, and passes again
 name-splits-a-number: noticed, and passes again
 remark-inside-a-quoted-cell: noticed, and passes again
-33 of 33 noticed
+36 of 36 noticed
 
 --- stderr ---
 

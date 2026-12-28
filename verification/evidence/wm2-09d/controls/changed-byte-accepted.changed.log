@@ -30,6 +30,6 @@ Traceback (most recent call last):
 AssertionError: "has changed" does not match "D-1: the stored bytes are not the ones that the document names"
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.025s
+Ran 1 test in 0.014s
 
 FAILED (failures=2)

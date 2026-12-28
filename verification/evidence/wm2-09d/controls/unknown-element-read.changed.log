@@ -7,48 +7,64 @@ FFFFFFFFFFF
 FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused) [plotly_html] (words='sup\\[\\]')
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
+ValueError: the element sup stands inside p
+
+During handling of the above exception, another exception occurred:
+
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ValueError not raised
+AssertionError: "sup\[\]" does not match "the element sup stands inside p"
 
 ======================================================================
 FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused) [plotly_html] (words='s\\[\\]')
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
+ValueError: the element s stands inside p
+
+During handling of the above exception, another exception occurred:
+
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ValueError not raised
+AssertionError: "s\[\]" does not match "the element s stands inside p"
 
 ======================================================================
 FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused) [plotly_html] (words='br\\[\\]')
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
+ValueError: the element br stands inside p
+
+During handling of the above exception, another exception occurred:
+
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ValueError not raised
+AssertionError: "br\[\]" does not match "the element br stands inside p"
 
 ======================================================================
 FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused) [plotly_html] (words='template\\[\\]')
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
+ValueError: the end tag template closes nothing that is open
+
+During handling of the above exception, another exception occurred:
+
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: ValueError not raised
+AssertionError: "template\[\]" does not match "the end tag template closes nothing that is open"
 
 ======================================================================
 FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused) [plotly_html] (words='p\\[hidden\\]')
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: ValueError not raised
@@ -58,7 +74,7 @@ FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_d
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: ValueError not raised
@@ -68,7 +84,7 @@ FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_d
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: ValueError not raised
@@ -78,7 +94,7 @@ FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_d
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: ValueError not raised
@@ -88,7 +104,7 @@ FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_d
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: ValueError not raised
@@ -98,7 +114,7 @@ FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_d
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: ValueError not raised
@@ -108,12 +124,12 @@ FAIL: test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_d
 Each of these can make a person see something else than the plain text says.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_an_element_that_ppc_does_not_write_is_refused
+  File "<copy>/tests/contracts/test_document_text.py", line 161, in test_an_element_that_ppc_does_not_write_is_refused
     with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: ValueError not raised
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.003s
+Ran 1 test in 0.004s
 
 FAILED (failures=11)

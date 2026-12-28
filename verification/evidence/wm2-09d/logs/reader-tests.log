@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/reader-tests
-revision: 8b7d41381374c0f5b356aaef5faa3784afe33cbd
+revision: 0ec4211ca0f8774cdc6f6919d2e75a8a23b1ff74
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py
 exit code: 0
 --- stdout ---
@@ -65,7 +65,7 @@ test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes (tes
 test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations) ... ok
 
 ----------------------------------------------------------------------
-Ran 54 tests in 0.830s
+Ran 54 tests in 0.928s
 
 OK
 

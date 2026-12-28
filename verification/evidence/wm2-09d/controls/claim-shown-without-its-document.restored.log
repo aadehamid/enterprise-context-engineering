@@ -4,6 +4,6 @@ test: tests.evaluation.test_world_bundle.DossierTest.test_a_claim_that_the_reade
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.008s
+Ran 1 test in 0.018s
 
 OK
