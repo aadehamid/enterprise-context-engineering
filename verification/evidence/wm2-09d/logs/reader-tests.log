@@ -1,22 +1,25 @@
 check: WM2-PROJ-04/reader-tests
-revision: d295c451b6eb7bfc6689c8f0a81e8aa451599a62
+revision: 8b7d41381374c0f5b356aaef5faa3784afe33cbd
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py
 exit code: 0
 --- stdout ---
 
 --- stderr ---
-test_a_number_cut_by_a_format_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_by_a_format_stays_one_number) ... ok
+test_a_name_keeps_the_underscore_beside_a_digit (tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit) ... ok
+test_a_number_cut_into_runs_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_into_runs_stays_one_number) ... ok
 test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) ... ok
 test_a_passage_is_found_in_each_format (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_found_in_each_format) ... ok
 test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) ... ok
 test_a_passage_without_a_letter_or_digit_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_without_a_letter_or_digit_is_not_found) ... ok
 test_a_remark_in_a_table_is_read_as_text (tests.contracts.test_document_text.DocumentTextTest.test_a_remark_in_a_table_is_read_as_text) ... ok
+test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused)
+Each of these can make a person see something else than the plain text says. ... ok
 test_another_number_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_another_number_is_not_found) ... ok
 test_bytes_of_another_format_raise_one_of_the_named_errors (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_raise_one_of_the_named_errors) ... invalid pdf header: b'\xff\xfe no'
 EOF marker not found
 ok
 test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) ... ok
-test_only_what_a_person_sees_is_read (tests.contracts.test_document_text.DocumentTextTest.test_only_what_a_person_sees_is_read) ... ok
+test_only_headings_and_paragraphs_of_a_page_are_read (tests.contracts.test_document_text.DocumentTextTest.test_only_headings_and_paragraphs_of_a_page_are_read) ... ok
 test_spaces_and_line_breaks_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_spaces_and_line_breaks_may_differ) ... ok
 test_there_is_a_document_for_each_reader (tests.contracts.test_document_text.DocumentTextTest.test_there_is_a_document_for_each_reader) ... ok
 test_what_a_match_does_not_say (tests.contracts.test_document_text.DocumentTextTest.test_what_a_match_does_not_say)
@@ -62,7 +65,7 @@ test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes (tes
 test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations) ... ok
 
 ----------------------------------------------------------------------
-Ran 52 tests in 0.854s
+Ran 54 tests in 0.830s
 
 OK
 

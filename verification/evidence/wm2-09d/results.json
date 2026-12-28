@@ -2,10 +2,10 @@
  "format": "verification-results/1",
  "runs": {
   "WM2-PROJ-04/reader-tests": {
-   "revision": "d295c451b6eb7bfc6689c8f0a81e8aa451599a62",
-   "fingerprint": "95872ae755a7da8ec14c20a9bf13080b4557e8530d1b4fe90baca2a09eb897fa",
+   "revision": "8b7d41381374c0f5b356aaef5faa3784afe33cbd",
+   "fingerprint": "b1905290abb060b595bc32d5818090788274476f2386989727489535b1635c6f",
    "outcome": "TESTED",
-   "detail": "Exit 0. 52 tests ran and passed.",
+   "detail": "Exit 0. 54 tests ran and passed.",
    "execution": {
     "tool": "Python unittest",
     "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
@@ -16,7 +16,7 @@
     "artifacts": [
      {
       "path": "logs/reader-tests.log",
-      "sha256": "623985d08c2ebf63709c8fbb630e6b0b6d04074215da7de93b9e6b10d87501ea"
+      "sha256": "e0affdd0111b670d1472971420ae6cc1e064946be51d196992d68caf9709eadb"
      }
     ]
    },
@@ -26,19 +26,19 @@
     "restored": true,
     "failure": {
      "path": "controls/changed-byte-accepted.changed.log",
-     "sha256": "86bdd58dbb2b108eaa52be6797ce5457da0e4e3d44c3825b29de884b959255ac"
+     "sha256": "5799f3d670cb4ec83cbce9d55eca03b001136dea57497e0793ba464e7bcb4304"
     },
     "rerun": {
      "path": "controls/changed-byte-accepted.restored.log",
-     "sha256": "7f34775fdc032e4ef9da4119b70ad03e269a93534b4ca99e3812fd80b8be1afa"
+     "sha256": "9684d855837361fc314caf5e2464c0a38887762ce3e363fa5efc52b16a915a44"
     }
    }
   },
   "WM2-PROJ-04/negative-controls": {
-   "revision": "d295c451b6eb7bfc6689c8f0a81e8aa451599a62",
-   "fingerprint": "f3147a271234993c50939bcb635bfc5742d2d2e183ca312b2412631a95eaa02c",
+   "revision": "8b7d41381374c0f5b356aaef5faa3784afe33cbd",
+   "fingerprint": "2d6aaff2f1c9c95cf3f3c47ceafffd7f1b1bbb78e42d2352a41c7be362f35701",
    "outcome": "TESTED",
-   "detail": "Exit 0. 29 of 29 changes were noticed, and each test passed again after the change was undone. The folder controls holds both logs of each control.",
+   "detail": "Exit 0. 33 of 33 changes were noticed, and each test passed again after the change was undone. The folder controls holds both logs of each control.",
    "execution": {
     "tool": "scripts/world_bundle_controls.py",
     "version": "the committed revision of the script, with jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
@@ -49,7 +49,7 @@
     "artifacts": [
      {
       "path": "logs/negative-controls.log",
-      "sha256": "589536bcba752334d754cec25157a69fe8c0c7a333e495148f2ca008afc9c1f4"
+      "sha256": "a540f962300989b5cd22601ac931b00f9e8ac72ae628238cb7ec9ddedccabaa7"
      },
      {
       "path": "controls/added-file-accepted.changed.log",
@@ -57,7 +57,7 @@
      },
      {
       "path": "controls/added-file-accepted.restored.log",
-      "sha256": "838e9e0e43ee44777fffec4cd88c49a911d2155f93c7728ad1eb50fc89b11cdf"
+      "sha256": "cfda5841fc6f097a575316db90490d2b17f64e9031d97ed4ebb78a346cd63f6a"
      },
      {
       "path": "controls/arrival-not-asked.changed.log",
@@ -77,11 +77,11 @@
      },
      {
       "path": "controls/changed-byte-accepted.changed.log",
-      "sha256": "86bdd58dbb2b108eaa52be6797ce5457da0e4e3d44c3825b29de884b959255ac"
+      "sha256": "5799f3d670cb4ec83cbce9d55eca03b001136dea57497e0793ba464e7bcb4304"
      },
      {
       "path": "controls/changed-byte-accepted.restored.log",
-      "sha256": "7f34775fdc032e4ef9da4119b70ad03e269a93534b4ca99e3812fd80b8be1afa"
+      "sha256": "9684d855837361fc314caf5e2464c0a38887762ce3e363fa5efc52b16a915a44"
      },
      {
       "path": "controls/changed-manifest-accepted.changed.log",
@@ -97,7 +97,7 @@
      },
      {
       "path": "controls/claim-shown-without-its-document.restored.log",
-      "sha256": "3c565e070fbc8a1b34412046dbf2837d7de65498d3849c3d142fdaa400ac0ac4"
+      "sha256": "9077482ab171c6b5fed1336901e0e3141d4801ce52ede6b7d03218ea14957998"
      },
      {
       "path": "controls/contradiction-accepted.changed.log",
@@ -105,7 +105,7 @@
      },
      {
       "path": "controls/contradiction-accepted.restored.log",
-      "sha256": "9bef4c5dddc8a4d26169392b335513f08e1491ef9a5d201c25087253ab2f6d4d"
+      "sha256": "4b35eccb007cb595bd44731f7d5d910f8386faaae88c0d63e52e115960018a25"
      },
      {
       "path": "controls/cut-passage-accepted.changed.log",
@@ -113,15 +113,15 @@
      },
      {
       "path": "controls/cut-passage-accepted.restored.log",
-      "sha256": "9041bce80b5c457decda54de972c9ee4a497ba230ed5462b10cde8e33882377e"
+      "sha256": "e41151d240540f9b4bbad2f90db85c6c85ac6383183f68cd7ae574d88a6000a4"
      },
      {
       "path": "controls/decision-open-to-everyone.changed.log",
-      "sha256": "1b06df426ac6c9de1a38a2a177b1f39d5c9f76a1fde97056527893ca94e93bd1"
+      "sha256": "c85da191d6de09c4df0be51479cd9b325de224d2ecd0b80512e44bc7247e8297"
      },
      {
       "path": "controls/decision-open-to-everyone.restored.log",
-      "sha256": "30dd86aa3d46c54b9706a39a068591fe646563abd53c2411a9b92f8d7120d7be"
+      "sha256": "de96d074e15a2d0a3b66643fc998488a77fa28db0b0c1faf5948814478ea2624"
      },
      {
       "path": "controls/delivered-document-shown-too-early.changed.log",
@@ -129,7 +129,7 @@
      },
      {
       "path": "controls/delivered-document-shown-too-early.restored.log",
-      "sha256": "781668c772d315fc53f2600f16e46d979d56d2e9a45ca8c1234f376660a4d5f2"
+      "sha256": "7a0aef7f74a15b232da6c9a65cc0ae8335b8c3b6bfda8b82ff6b5e6ce5aac339"
      },
      {
       "path": "controls/document-without-a-system-open.changed.log",
@@ -141,11 +141,11 @@
      },
      {
       "path": "controls/dossier-after-the-bundle-accepted.changed.log",
-      "sha256": "c7a3154ff77520ed2c074da6c3e0d7aef74a8093d6eedac1bd563dba188c580a"
+      "sha256": "76d2d118f38992790a773af76a662e6a3f78e57daa537faf8984945ad35f5c49"
      },
      {
       "path": "controls/dossier-after-the-bundle-accepted.restored.log",
-      "sha256": "a42b6c029f48ab49140ec8e30f4a0af5f3e252660b806b033ed407b337c18ae1"
+      "sha256": "48f2d380453d5c861ff9738a433913bcb7b9bacb21263f4368889d8c089e60d5"
      },
      {
       "path": "controls/expired-grant-still-counts.changed.log",
@@ -157,15 +157,15 @@
      },
      {
       "path": "controls/forbidden-word-accepted.changed.log",
-      "sha256": "ba4e19568ead9c790bda501e1af4e57bcf2f30330be75f1c2e7459285327c745"
+      "sha256": "b7ecff9a9bed703e5e1e8ff8de86d0c6e8cb5527be283de1b761a5fa1b2a93d7"
      },
      {
       "path": "controls/forbidden-word-accepted.restored.log",
-      "sha256": "115e68640f639bbce4eb7ac89c4fd32119549ba73f6bce4c263fb2856ea849c5"
+      "sha256": "71560324cc1e477ee324fad1512b8eabc4737f858ecd0f9d93dfb5820753211b"
      },
      {
       "path": "controls/group-of-a-number-matches.changed.log",
-      "sha256": "441752336cd5841a9cb0d54b5ecb4e87e5e7b1ce60680057ef6cf1ae28cef78a"
+      "sha256": "d56e7155b87484c590aebebacadb1f91e91f4358ac1f307ea3de3e7b9faac692"
      },
      {
       "path": "controls/group-of-a-number-matches.restored.log",
@@ -181,7 +181,7 @@
      },
      {
       "path": "controls/later-evidence-cited.changed.log",
-      "sha256": "944ce7e1afb3f57e0ab0c7349869868e269f69ed5c68a05be834f620b27733e5"
+      "sha256": "bfe959661fb0cb13070808ee9cb9b48a6273d217e7fc7adb114436da47ea1b04"
      },
      {
       "path": "controls/later-evidence-cited.restored.log",
@@ -189,7 +189,7 @@
      },
      {
       "path": "controls/letter-case-ignored.changed.log",
-      "sha256": "bab824662208c6e589717dcb20a19d83008d38dea98b65e9430c864b64674077"
+      "sha256": "4ccf8e79078efd72f1dab99eb09e8f8e124b98d28f223170030301238edd1c1d"
      },
      {
       "path": "controls/letter-case-ignored.restored.log",
@@ -197,39 +197,47 @@
      },
      {
       "path": "controls/misshapen-access-rule-accepted.changed.log",
-      "sha256": "48f120e5b9e3e239473cfc60b4598a12cc8b3c354ce46955576a51466c1887d5"
+      "sha256": "02a75b4077cfd0d701e5759d3ed0ff0b714ce158be99690df5b4d2093f3ad2ee"
      },
      {
       "path": "controls/misshapen-access-rule-accepted.restored.log",
-      "sha256": "c7e95d6a5b858cd77d913b855db2eeea7bb228cedbdcf750ca0f895e0a9a9cf4"
+      "sha256": "fdfac3b029ca1d3a851b8f58ffd31ae286003959750ed5108168ad22ec97478d"
      },
      {
       "path": "controls/misshapen-grant-accepted.changed.log",
-      "sha256": "8bbcc5b516e86d8111abcfdfcd3b7937e2c932a221ce1776d5060bf55bc8c0ab"
+      "sha256": "67f07e5e1274abb44ccbe23e04234d197aac7cbe67f7e8c5b853fabdb056f15c"
      },
      {
       "path": "controls/misshapen-grant-accepted.restored.log",
       "sha256": "8cbe90a4f24eb4774946ef32f0c6edfca13e16183f7d882bbedc937a517d6ad4"
      },
      {
+      "path": "controls/name-splits-a-number.changed.log",
+      "sha256": "bd5a6baa4c6720ed52d0fda37e5a7e9a0f59036327603f2a350722f1b9c26f9c"
+     },
+     {
+      "path": "controls/name-splits-a-number.restored.log",
+      "sha256": "04acea60ffb61fbbc033c0148f5036a8bb5a8b894d2cbf71f1d0111f04f4c5f0"
+     },
+     {
       "path": "controls/older-filter-forgets-ingestion.changed.log",
-      "sha256": "785ac755905dea267b9a748c41864d803647e558186b1d249ae4c3b3fd4521fd"
+      "sha256": "8e4a530cc69ec3203fd7dfa2f189ec27cfe7f48db4451f234abfe7ffcc0fff63"
      },
      {
       "path": "controls/older-filter-forgets-ingestion.restored.log",
-      "sha256": "de8b78af6bda95cafed265084f4a348220d562e3050fdffeefc544045c9eceb0"
+      "sha256": "41ac76f4ac118c52e4e58811d4d09e0d51bbd5930d021418f33f7a295247dde3"
      },
      {
       "path": "controls/one-system-is-enough.changed.log",
-      "sha256": "65323a30952fa2e197e969dd4c6ae355ef83e58b409d34d8a84d0030cc495ab0"
+      "sha256": "a81cbdd9e649347a7d6eb229b05061d739bfd035d5df930c15f6c6d2ff92167f"
      },
      {
       "path": "controls/one-system-is-enough.restored.log",
-      "sha256": "5b52e621a62452a87967333d11680bc15475b51af6e3d8e32547407686fb30ce"
+      "sha256": "17883e1635c0ee43808c6ff92a74fa5f035a86e363ea28b420c52c76bd36048b"
      },
      {
       "path": "controls/part-of-a-number-matches.changed.log",
-      "sha256": "65eab458364847b48aa48c816aec56ed5e1dcefe7674274eaf055c8aa27ffba7"
+      "sha256": "f94e9aa6a7d3499d45efae0a26131e6de862a90a0de5eea51e722242ed07278a"
      },
      {
       "path": "controls/part-of-a-number-matches.restored.log",
@@ -237,15 +245,15 @@
      },
      {
       "path": "controls/passage-across-two-blocks.changed.log",
-      "sha256": "aec80525d8f59e0ced413ca3d3708f35131a7944d06ab223302545566ae128e9"
+      "sha256": "81d06ceb2f192d7fc76bbb4b06138e6392a3d4fadda37cbaf459beb6d5c02707"
      },
      {
       "path": "controls/passage-across-two-blocks.restored.log",
-      "sha256": "9f0ea0adcec32819bd51ffeecd40b83c35c9816c0d97f3b32937b34ea694ebe4"
+      "sha256": "b9960d4437a6d1ddd59e09f3d5431fc8b5c9137e149cfce5a7d69312d02de803"
      },
      {
       "path": "controls/remark-inside-a-quoted-cell.changed.log",
-      "sha256": "9033992cd6d640b9b07688f6cb5669ed35efba8e81f4451cbee2198dc0b6b503"
+      "sha256": "fed2557897852deb1a643818f27643b6ca3d82852a81887955e9eeee176c5fc8"
      },
      {
       "path": "controls/remark-inside-a-quoted-cell.restored.log",
@@ -269,26 +277,50 @@
      },
      {
       "path": "controls/run-of-a-number-stands-alone.changed.log",
-      "sha256": "d1841a123a990ff8877463e860c7c3c9b8037173c03af5e21f58df8a5370f228"
+      "sha256": "45e42f3f305e617929139c2afcb126e1afadbbac07bff2af71896a6e91aa5be4"
      },
      {
       "path": "controls/run-of-a-number-stands-alone.restored.log",
-      "sha256": "44495736c3dab6c6a25957c8e6f2beaf39725c324e9a81d0ccca56a97c1c1b68"
+      "sha256": "e119a9b80a429ca1604646c901df5ca62254eda40a3084628508b70ee88cff41"
      },
      {
       "path": "controls/shared-cases-not-asked.changed.log",
-      "sha256": "877394436ac72323730249eafbc55c2eb5fe4bb88ac30334a49b5e34d821035b"
+      "sha256": "fea5e6175d163979800330ee6f3249c097d2594d07e3c49d314b920019f6d830"
      },
      {
       "path": "controls/shared-cases-not-asked.restored.log",
-      "sha256": "185981cbc9f1e92e54e1270f63f709e9936f44b89caf864b7c3d93e490e74d00"
+      "sha256": "f3d31d9c9a070e9065e7b944997faf9620146cb07553475ee77b9e13bef40570"
+     },
+     {
+      "path": "controls/tag-inside-a-subtitle-read.changed.log",
+      "sha256": "5abbfeec7bc473e6911298771b4b075ce2482fe700606ed045f5ff65f59b4ed6"
+     },
+     {
+      "path": "controls/tag-inside-a-subtitle-read.restored.log",
+      "sha256": "b070faa3fd885b21c21af11a5fe421ca23c36d223eb4034cfe4a2223f35dc4c4"
+     },
+     {
+      "path": "controls/unknown-element-read.changed.log",
+      "sha256": "c22d4104a8aa13ad02ffa956dde89adb62d28adaea74f96162add69446b295bd"
+     },
+     {
+      "path": "controls/unknown-element-read.restored.log",
+      "sha256": "4e6bc621399b8d2926ac5e96587b7e7ec5e3533fc192321ef28f10d558199f57"
+     },
+     {
+      "path": "controls/unknown-namespace-read.changed.log",
+      "sha256": "8260ca4a86a39c8269138186068dfb0f9cdd7ac877e8ecdeeac0a1c93b482bce"
+     },
+     {
+      "path": "controls/unknown-namespace-read.restored.log",
+      "sha256": "3fd52670f342bdf4652189a061a4c4fbbe94662e6b53b9acdf00ab07914fabc5"
      }
     ]
    }
   },
   "WM2-PROJ-04/trial-bundle": {
-   "revision": "d295c451b6eb7bfc6689c8f0a81e8aa451599a62",
-   "fingerprint": "d5dae6eb3cc0f0d58e0a7bd044382a9886ec7ebb2bab0b0df2a6d6518c33de47",
+   "revision": "8b7d41381374c0f5b356aaef5faa3784afe33cbd",
+   "fingerprint": "da7ef271be8e0fc0e60291a6664fe9ed600985d546043505dd086fbf55d03263",
    "outcome": "TESTED",
    "detail": "Exit 0. It checks every file, record and shared case and looks each quoted passage up in its document.",
    "execution": {
@@ -301,7 +333,7 @@
     "artifacts": [
      {
       "path": "logs/trial-bundle.log",
-      "sha256": "72307a6167bf409030bf6dc9b3b0a4705335091a74bb5c7d671bce3356768ffe"
+      "sha256": "704c920b5e79a571395ef2d21dc4ae818f28bd676e85172037e7ebd024ba3e43"
      }
     ]
    }

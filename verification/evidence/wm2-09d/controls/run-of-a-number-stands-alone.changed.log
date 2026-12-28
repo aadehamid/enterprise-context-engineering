@@ -1,33 +1,25 @@
 control: run-of-a-number-stands-alone
 stage: changed
-test: tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_by_a_format_stays_one_number
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_into_runs_stays_one_number
 exit: 1
-FFF
+FF
 ======================================================================
-FAIL: test_a_number_cut_by_a_format_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_by_a_format_stays_one_number) [docx]
+FAIL: test_a_number_cut_into_runs_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_into_runs_stays_one_number) [docx]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 119, in test_a_number_cut_by_a_format_stays_one_number
-    self.assertTrue(holds(file_format, raw, "-$1,250,000"))
-AssertionError: False is not true
+  File "<copy>/tests/contracts/test_document_text.py", line 135, in test_a_number_cut_into_runs_stays_one_number
+    self.assertFalse(any(holds(file_format, raw, part) for part in ("$1,250", "-$1,250", "$1,250,000", "1", ",000")))
+AssertionError: True is not false
 
 ======================================================================
-FAIL: test_a_number_cut_by_a_format_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_by_a_format_stays_one_number) [pptx]
+FAIL: test_a_number_cut_into_runs_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_into_runs_stays_one_number) [pptx]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 119, in test_a_number_cut_by_a_format_stays_one_number
-    self.assertTrue(holds(file_format, raw, "-$1,250,000"))
-AssertionError: False is not true
-
-======================================================================
-FAIL: test_a_number_cut_by_a_format_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_by_a_format_stays_one_number) [xlsx]
-----------------------------------------------------------------------
-Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 119, in test_a_number_cut_by_a_format_stays_one_number
-    self.assertTrue(holds(file_format, raw, "-$1,250,000"))
-AssertionError: False is not true
+  File "<copy>/tests/contracts/test_document_text.py", line 135, in test_a_number_cut_into_runs_stays_one_number
+    self.assertFalse(any(holds(file_format, raw, part) for part in ("$1,250", "-$1,250", "$1,250,000", "1", ",000")))
+AssertionError: True is not false
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.001s
 
-FAILED (failures=3)
+FAILED (failures=2)
