@@ -56,7 +56,7 @@
      "version": "the committed revision of the script, with jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
      "runtime": "CPython 3.12.13",
      "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <folder>",
-     "scope": "33 single changes, one at a time, in a copy of the files. The named test must fail by assertion with the expected words, and must pass again after the change is undone.",
+     "scope": "36 single changes, one at a time, in a copy of the files. The named test must fail by assertion with the expected words, and must pass again after the change is undone.",
      "assumptions": [
       "Each control is one change. Combinations are not tried.",
       "A control shows that its test notices that change. It does not show that the test notices every fault."
