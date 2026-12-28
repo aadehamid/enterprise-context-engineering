@@ -109,12 +109,17 @@ def _instant(clocks: Row, name: str, whose: str) -> int:
 
 
 def arrival(clocks: Row, cutoff_utc: str) -> str:
-    """Say whether a record had been ingested by the cutoff, had only been delivered, or neither."""
+    """Say whether a record had been ingested by the cutoff, had only been delivered, or neither.
+
+    A clock that is there and is no UTC instant is ``REFUSED``. It must not pass for a record that never arrived.
+    """
     cutoff = consumer.micros(cutoff_utc)
     if cutoff is None:
         raise ValueError("the cutoff is no UTC instant with six decimals")
-    return consumer.visibility(
-        consumer.micros(clocks["delivered_at_utc"]), consumer.micros(clocks["ingested_at_utc"]), cutoff)
+    delivered, ingested = (consumer.micros(clocks[name]) for name in ("delivered_at_utc", "ingested_at_utc"))
+    if (delivered is None) != (clocks["delivered_at_utc"] is None) or (ingested is None) != (clocks["ingested_at_utc"] is None):
+        return consumer.REFUSED
+    return consumer.visibility(delivered, ingested, cutoff)
 
 
 def has_grant(grants: Any, reader: Reader, action: str, resources: Sequence[str], channel: str, cutoff_utc: str) -> bool:
