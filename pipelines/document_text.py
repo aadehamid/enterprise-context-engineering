@@ -1,8 +1,10 @@
 """Get the text out of a stored document, to check that a quoted passage is really in it.
 
 Twelve file formats have a reader here. Each returns the document's words in reading order. The
-readers keep no layout, so ``holds`` compares letters and numbers only. A decimal point and a minus
-sign belong to their number.
+readers keep no layout, so ``holds`` ignores spaces, line breaks and the punctuation between words.
+A word that holds a digit is compared whole, with its sign, currency, separators and unit. ``$1,250``
+is therefore not a part of ``$1,250,000``. Two words stay two words: ``12`` is found in ``12 500``,
+because a table can hold two numbers side by side. A minus sign with a space after it is a dash.
 """
 from __future__ import annotations
 
@@ -13,6 +15,7 @@ import io
 import json
 import re
 import zipfile
+import zlib
 from html.parser import HTMLParser
 from typing import Any, Callable, Iterator
 from xml.etree import ElementTree
@@ -23,7 +26,7 @@ _OFFICE_PARTS = {"docx": "word/", "pptx": "ppt/slides/", "xlsx": "xl/"}
 
 # What the readers raise on bytes that are not of their format. A wrong PDF raises pypdf's own errors,
 # which are made from Exception only, so ``_pdf`` turns them into ValueError.
-UNREADABLE = (ValueError, KeyError, zipfile.BadZipFile, ElementTree.ParseError)
+UNREADABLE = (ValueError, LookupError, zipfile.BadZipFile, zlib.error, ElementTree.ParseError)
 
 
 class _Words(HTMLParser):
@@ -53,7 +56,16 @@ def _json(raw: bytes) -> str:
 
 
 def _csv(raw: bytes) -> str:
-    return " ".join(cell for row in csv.reader(io.StringIO(raw.decode("utf-8"))) for cell in row)
+    """Return the cells of each row. A line that begins with # is a remark, and its commas belong to its text."""
+    lines = raw.decode("utf-8").splitlines(keepends=True)
+    remarks = [line for line in lines if line.startswith("#")]
+    table = csv.reader(io.StringIO("".join(line for line in lines if not line.startswith("#"))))
+    return " ".join([*remarks, *(cell for row in table for cell in row)])
+
+
+def _vtt(raw: bytes) -> str:
+    """Return the cues without their tags. A tag such as <v Name> stands right before the first word."""
+    return re.sub(r"<[^<>\n]*>", " ", raw.decode("utf-8"))
 
 
 def _html(raw: bytes) -> str:
@@ -96,7 +108,7 @@ def _plain(raw: bytes) -> str:
 READERS: dict[str, Callable[[bytes], str]] = {
     "txt": _plain,
     "md": _plain,
-    "vtt": _plain,
+    "vtt": _vtt,
     "csv": _csv,
     "json": _json,
     "chat_json": _json,
@@ -107,24 +119,40 @@ READERS: dict[str, Callable[[bytes], str]] = {
 }
 
 
-# A number with its minus sign and decimal points, or a run of letters.
-_PIECE = re.compile(r"(?:(?<!\w)[-\u2212])?(?:\d+(?:\.\d+)*|(?<![\w.])\.\d+)|[^\W\d_]+")
+# Marks that text, tables and Markdown put around a word. They say nothing about a number.
+_AROUND = "*_`|\"'\u2018\u2019\u201c\u201d"
+_AFTER = _AROUND + ".,;:!?"
+_PAIRS = ("()", "[]", "{}")
+# Spaces that do not break a line can group the digits of one number.
+_GROUPED = re.compile(r"(?<=\d)[\u00a0\u2007\u2009\u202f](?=\d)")
 
 
-def _bare(text: str) -> str:
-    """Return letters and numbers without spaces and punctuation. A space stays between two numbers."""
-    kept = ""
-    for piece in _PIECE.findall(text):
-        kept += " " + piece if kept[-1:].isdigit() and not piece[0].isalpha() else piece
-    return kept.replace("\u2212", "-").casefold()
+def _number_word(word: str) -> str:
+    """Return a word that holds a digit without the marks around it. A bracket goes only when its partner is elsewhere."""
+    before = None
+    while word != before:
+        before = word
+        word = word.lstrip(_AROUND).rstrip(_AFTER)
+        for opening, closing in _PAIRS:
+            if word.startswith(opening) and closing not in word:
+                word = word[1:]
+            if word.endswith(closing) and opening not in word:
+                word = word[:-1]
+    return word
+
+
+def _comparable(text: str) -> str:
+    """Return the letters of the words without a digit, and each word with a digit whole and set apart."""
+    kept = []
+    for word in _GROUPED.sub("\u00b7", text).replace("\u2212", "-").split():
+        if any(sign.isnumeric() for sign in word):
+            kept.append(f"\n{_number_word(word)}\n")
+        else:
+            kept.append("".join(sign for sign in word if sign.isalpha()))
+    return "".join(kept).casefold()
 
 
 def holds(file_format: str, raw: bytes, passage: str) -> bool:
-    """Say whether a document holds a passage, whatever its line breaks and punctuation."""
-    wanted = _bare(passage)
-    if not wanted:
-        return False
-    # A passage that begins or ends with a number must not match a part of a longer number.
-    before = "" if wanted[0].isalpha() else r"(?<![\d.-])"
-    after = r"(?!\.?\d)" if wanted[-1].isdigit() else ""
-    return re.search(before + re.escape(wanted) + after, _bare(READERS[file_format](raw))) is not None
+    """Say whether a document holds a passage, whatever its line breaks and the punctuation between its words."""
+    wanted = _comparable(passage)
+    return bool(wanted) and wanted in _comparable(READERS[file_format](raw))

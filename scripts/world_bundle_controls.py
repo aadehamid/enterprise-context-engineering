@@ -109,10 +109,16 @@ CONTROLS = (
             "TestECERuntimeAndBlindRubric.test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes", "True is not false",
             "tests.evaluation.test_ece_runtime_and_rubric"),
     Control("minus-sign-ignored", "pipelines/document_text.py",
-            '(?:(?<!\\w)[-\\u2212])?', "", "DocumentTextTest.test_a_number_is_compared_whole", "True is not false",
+            "{_number_word(word)}", "{_number_word(word).lstrip('-')}", "DocumentTextTest.test_a_number_is_compared_whole", "True is not false",
             "tests.contracts.test_document_text"),
+    Control("bracket-of-a-negative-amount-ignored", "pipelines/document_text.py",
+            "if word.startswith(opening) and closing not in word:", "if word.startswith(opening):",
+            "DocumentTextTest.test_a_word_with_a_digit_is_compared_whole", "True is not false", "tests.contracts.test_document_text"),
+    Control("group-of-a-number-matches", "pipelines/document_text.py",
+            '_GROUPED.sub("\\u00b7", text)', 'text.replace(",", " ")',
+            "DocumentTextTest.test_a_word_with_a_digit_is_compared_whole", "True is not false", "tests.contracts.test_document_text"),
     Control("part-of-a-number-matches", "pipelines/document_text.py",
-            '    before = "" if wanted[0].isalpha() else r"(?<![\\d.-])"\n', '    before = ""\n',
+            'kept.append(f"\\n{_number_word(word)}\\n")', "kept.append(_number_word(word))",
             "DocumentTextTest.test_a_number_is_compared_whole", "True is not false", "tests.contracts.test_document_text"),
 )
 

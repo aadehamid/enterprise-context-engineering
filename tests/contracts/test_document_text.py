@@ -76,6 +76,26 @@ class DocumentTextTest(unittest.TestCase):
                 self.assertFalse(holds("txt", f"Level {written} ft".encode(), f"Level {quoted} ft"))
                 self.assertFalse(holds("txt", f"Level {written} ft".encode(), quoted))
 
+    def test_a_word_with_a_digit_is_compared_whole(self) -> None:
+        for written, quoted in (("$1,250,000", "$1,250"), ("12,500 bbl/d", "12"), ("12,500 bbl/d", "500 bbl/d"), ("-$12.5/bbl", "$12.5/bbl"),
+                                ("$12.5/bbl", "-$12.5/bbl"), ("(12.5) M", "12.5 M"), ("1.2e-5 ppm", "1.2e5 ppm"), ("1.2e5 ppm", "1.2"),
+                                ("Level--12.5", "Level -12.5"), ("1/2 open", "1"), ("1/2 open", "2 open"), ("12:30", "12"), ("10\u00b2 m", "10"),
+                                ("1\u00bd in", "1"), ("12.5%", "12.5"), ("12\u202f500 bbl", "12"), ("SO-704-1", "SO-704"), ("\u201312.5", "12.5")):
+            with self.subTest(written=written, quoted=quoted):
+                self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+                self.assertTrue(holds("txt", f"Value {written} end".encode(), written))
+
+    def test_marks_around_a_number_do_not_matter(self) -> None:
+        for written, quoted in (("**12.5** ft", "12.5 ft"), ("(12.5 ft at noon)", "12.5 ft"), ("at noon (at 12.5)", "at 12.5"), ("| 12.5 | ft", "12.5 ft"),
+                                ("It is 12.5. Then", "It is 12.5"), ("\u201c12.5\u201d ft", "12.5 ft")):
+            with self.subTest(written):
+                self.assertTrue(holds("txt", written.encode(), quoted))
+
+    def test_a_remark_in_a_table_and_a_speaker_in_a_subtitle_are_read(self) -> None:
+        self.assertTrue(holds("csv", b"# Prices: A-1,66.13 USD\nday,price\n3,4\n", "Prices: A-1,66.13 USD"))
+        self.assertFalse(holds("csv", b"day,price\n12,500\n", "12,500"))
+        self.assertTrue(holds("vtt", b"WEBVTT\n\n00:00.000 --> 00:02.000\n<v Ana>SO-7 is late\n", "SO-7 is late"))
+
     def test_the_same_number_is_found_across_lines_and_signs(self) -> None:
         for written, quoted in (("at\n12.5 ft", "at 12.5 ft"), ("on 2026-03-04, 12\nft", "2026-03-04, 12 ft"),
                                 ("Level \u221212.5", "Level -12.5"), ("SO-704-1", "SO-704-1"), ("- 5 ft", "5 ft")):
