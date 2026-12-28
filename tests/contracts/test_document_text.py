@@ -142,6 +142,10 @@ class DocumentTextTest(unittest.TestCase):
         cases = (
             ("plotly_html", b"<p>10<sup>2</sup> m</p>", r"sup\[\]"), ("plotly_html", b"<p><s>$10</s> $12</p>", r"s\[\]"), ("plotly_html", b"<p>12<br>5</p>", r"br\[\]"),
             ("plotly_html", b"<template><p>12</p></template>", r"template\[\]"), ("plotly_html", b"<p hidden>12</p>", r"p\[hidden\]"),
+            ("plotly_html", b"<p>12<script></script>5</p>", "script stands inside p"), ("plotly_html", b'<p>12<meta charset="utf-8">5</p>', "meta stands inside p"), ("plotly_html", b"<p>12</sup>5</p>", "end tag sup"),
+            ("plotly_html", b"<p>12</h1>5</p>", "end tag h1"),
+            ("vtt", b"WEBVTT\n\nSTYLE\n/* a --> b */\n12\n", "no cue and no note"), ("vtt", b"WEBVTT\n\n00:05.000 --> 00:02.000\n12\n", "no cue and no note"),
+            ("vtt", b"\n" + vtt("12"), "WEBVTT alone"),
             ("vtt", vtt("<v Ana>12<0.5>5"), "a tag"), ("vtt", vtt("<v Ana>Index <i 10 and j > 5"), "a tag"), ("vtt", vtt("<v Ana>12</v><v Bob>500</v>"), "a tag"),
             ("vtt", b"WEBVTT\n\nREGION\nid:12\n", "no cue and no note"), ("vtt", b"WEBVTT 12\n", "WEBVTT alone"),
             ("vtt", vtt("12\n00:02.000 --> 00:03.000\n5"), "a tag"),
@@ -150,7 +154,8 @@ class DocumentTextTest(unittest.TestCase):
             ("pptx", pptx(run.format('<rPr baseline="30000"/>')), r"rPr\[baseline\]"), ("pptx", pptx(run.format(""), ' show="0"'), r"sld\[show\]"),
             ("xlsx", xlsx('<c r="A1" t="b"><v>1</v></c>'), "the type b"), ("xlsx", xlsx('<c r="A1" t="s"><v>1</v></c>'), "the type s"),
             ("xlsx", xlsx('<c r="A1" s="1"><v>46085</v></c>'), r"c\[r,s\]"), ("xlsx", xlsx('<c r="A1"><v>12</v></c>', ' state="hidden"'), r"sheet\[id,name,sheetId,state\]"),
-            ("eml", b"Content-Type: text/html; charset=utf-8\n\n<p>12</p>\n", "not one plain text"),
+            ("xlsx", office(xl__workbook="<a/>", xl__styles="<a/>"), "xl/styles.xml"),
+            ("eml", b"Content-Type: text/html; charset=utf-8\n\n<p>12</p>\n", "text/html"), ("eml", b"Content-Type: text/plain; format=flowed; delsp=yes\n\n12 \n500\n", "flowed"),
         )
         for file_format, raw, words in cases:
             with self.subTest(file_format, words=words), self.assertRaisesRegex(ValueError, words):
@@ -174,7 +179,9 @@ class DocumentTextTest(unittest.TestCase):
         raw = vtt("<v Ana>Sulfur &lt; 10 ppm and pressure &gt; 50 psi")
         self.assertTrue(holds("vtt", raw, "Sulfur < 10 ppm and pressure > 50 psi"))
         self.assertFalse(holds("vtt", raw, "Sulfur 50 psi") or holds("vtt", raw, "not shown") or holds("vtt", raw, "Ana"))
-        self.assertFalse(holds("vtt", raw.replace(b"NOTE not shown", b"NOTE\n00:00.000 --> 00:02.000\n999 ppm"), "999 ppm"))
+        for note in (b"NOTE\n", b"NOTE\told cue\n", b"NOTE old cue\n \n"):
+            with self.subTest(note=note):
+                self.assertFalse(holds("vtt", raw.replace(b"NOTE not shown", note + b"00:00.000 --> 00:02.000\n999 ppm"), "999 ppm"))
 
     def test_only_headings_and_paragraphs_of_a_page_are_read(self) -> None:
         raw = b"<head><title>7</title></head><script>var level = 12 ;</script><h2>8</h2><p>Level</p>"
