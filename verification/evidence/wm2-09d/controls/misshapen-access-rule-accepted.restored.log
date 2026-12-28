@@ -1,0 +1,9 @@
+control: misshapen-access-rule-accepted
+stage: restored
+test: tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.081s
+
+OK

@@ -1,0 +1,9 @@
+control: changed-manifest-accepted
+stage: restored
+test: tests.evaluation.test_world_bundle.OpenTest.test_a_manifest_that_is_not_the_pinned_one_is_refused
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

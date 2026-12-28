@@ -1,0 +1,278 @@
+{
+ "format": "verification-results/1",
+ "runs": {
+  "WM2-PROJ-04/reader-tests": {
+   "revision": "0e7fb984cde1947a3e40331efecc9824b9bf547f",
+   "fingerprint": "7e067fea9a45ec8462b96699d97bc331b93a5c10414fc582807b0e85c4f4e759",
+   "outcome": "TESTED",
+   "detail": "Exit 0. 45 tests ran and passed.",
+   "execution": {
+    "tool": "Python unittest",
+    "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
+    "runtime": "CPython 3.12.13",
+    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py",
+    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py",
+    "fresh": true,
+    "artifacts": [
+     {
+      "path": "logs/reader-tests.log",
+      "sha256": "78d40174872ea3b73b8a3300173fb826b41f462341b5f8160a66a185639e648e"
+     }
+    ]
+   },
+   "control": {
+    "fault": "The reader compares only the length of a file, and no longer its SHA-256.",
+    "detected": true,
+    "restored": true,
+    "failure": {
+     "path": "controls/changed-byte-accepted.changed.log",
+     "sha256": "e801f3bc5db2ada333150f43c5b82429068fe2b92ad82f38a176e784e68a4b04"
+    },
+    "rerun": {
+     "path": "controls/changed-byte-accepted.restored.log",
+     "sha256": "27f57d5754bb4f2a1395398e57478149492228396c46f9d45b7102aba6af93fb"
+    }
+   }
+  },
+  "WM2-PROJ-04/negative-controls": {
+   "revision": "0e7fb984cde1947a3e40331efecc9824b9bf547f",
+   "fingerprint": "515ebe46e1e0dc80f55a24d71bc61a3057a901b123c898d5113249ad41b14d95",
+   "outcome": "TESTED",
+   "detail": "Exit 0. 25 of 25 changes were noticed, and each test passed again after the change was undone. The folder controls holds both logs of each control.",
+   "execution": {
+    "tool": "scripts/world_bundle_controls.py",
+    "version": "the committed revision of the script, with jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
+    "runtime": "CPython 3.12.13",
+    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <folder>",
+    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <logs>/controls",
+    "fresh": true,
+    "artifacts": [
+     {
+      "path": "logs/negative-controls.log",
+      "sha256": "5f4d2b2e4fe894a0ce03073d378aaab138ef1341ba5f43feddf33ee2f850a89b"
+     },
+     {
+      "path": "controls/added-file-accepted.changed.log",
+      "sha256": "2329484cbabf618ef8cc1a439ce0c6fd837ab649437f4a00e47dc0cd6aeb5d6a"
+     },
+     {
+      "path": "controls/added-file-accepted.restored.log",
+      "sha256": "838e9e0e43ee44777fffec4cd88c49a911d2155f93c7728ad1eb50fc89b11cdf"
+     },
+     {
+      "path": "controls/arrival-not-asked.changed.log",
+      "sha256": "90ee3ad24235d02a71d07215386d08b4d42a04de873f9e956b06287fe865fcb0"
+     },
+     {
+      "path": "controls/arrival-not-asked.restored.log",
+      "sha256": "5960960bb443d6a77674b19a27fb45f76e0601cb5aa93d902d209f185c3bbb5e"
+     },
+     {
+      "path": "controls/backdated-grant-counts-too-early.changed.log",
+      "sha256": "e017de63c8ffd8b363f38e367c5a8c2b1e427964ed1ffe59001476760ce21774"
+     },
+     {
+      "path": "controls/backdated-grant-counts-too-early.restored.log",
+      "sha256": "89c4f7e32ce36838c817ace7adc364a3490dc6b0bf467f2330d32636e9c3b17e"
+     },
+     {
+      "path": "controls/changed-byte-accepted.changed.log",
+      "sha256": "e801f3bc5db2ada333150f43c5b82429068fe2b92ad82f38a176e784e68a4b04"
+     },
+     {
+      "path": "controls/changed-byte-accepted.restored.log",
+      "sha256": "27f57d5754bb4f2a1395398e57478149492228396c46f9d45b7102aba6af93fb"
+     },
+     {
+      "path": "controls/changed-manifest-accepted.changed.log",
+      "sha256": "932855ef73fdb8169289113474c9a2a159078730a5a0af36baf4fa52b0fb97d5"
+     },
+     {
+      "path": "controls/changed-manifest-accepted.restored.log",
+      "sha256": "1377ef302306191e2810370bee113c33362d127be29d00ab7e9d5fa43df551f6"
+     },
+     {
+      "path": "controls/claim-shown-without-its-document.changed.log",
+      "sha256": "c60eff0c9c42eeace0a5eaddecaf7f25f8bb207f59cb0d8532c262412c64672c"
+     },
+     {
+      "path": "controls/claim-shown-without-its-document.restored.log",
+      "sha256": "4f1572f39f9ad8238ba07836bfe0c085ff7370515e27bbbed05abbd4e090497b"
+     },
+     {
+      "path": "controls/contradiction-accepted.changed.log",
+      "sha256": "f35f795b90ee5532cae063c07b57cf22c5b483aa01b7b96ad5facd2d9dea13b8"
+     },
+     {
+      "path": "controls/contradiction-accepted.restored.log",
+      "sha256": "3d4015b20f1e1d8683145e0b1926fad0a63e1a045c3f056e0a6c25353a86bb79"
+     },
+     {
+      "path": "controls/cut-passage-accepted.changed.log",
+      "sha256": "6ff7b4506edb47c277567f0cb05bb02cd2c104c2023dd8030c6c137d4b492c23"
+     },
+     {
+      "path": "controls/cut-passage-accepted.restored.log",
+      "sha256": "2904bf233af045d94f3be0a7479e754020219117bbb4b7172cd9fea6d174e7bf"
+     },
+     {
+      "path": "controls/decision-open-to-everyone.changed.log",
+      "sha256": "1b06df426ac6c9de1a38a2a177b1f39d5c9f76a1fde97056527893ca94e93bd1"
+     },
+     {
+      "path": "controls/decision-open-to-everyone.restored.log",
+      "sha256": "30dd86aa3d46c54b9706a39a068591fe646563abd53c2411a9b92f8d7120d7be"
+     },
+     {
+      "path": "controls/delivered-document-shown-too-early.changed.log",
+      "sha256": "81b42dc9472804837b30bbec64f90cb38e131c0449a718f58b4613a05eb9d720"
+     },
+     {
+      "path": "controls/delivered-document-shown-too-early.restored.log",
+      "sha256": "781668c772d315fc53f2600f16e46d979d56d2e9a45ca8c1234f376660a4d5f2"
+     },
+     {
+      "path": "controls/document-without-a-system-open.changed.log",
+      "sha256": "79bc86724d71e10a16f4e4062aff5f934d73f2c8fd1365eb0f84fb7767e53dfa"
+     },
+     {
+      "path": "controls/document-without-a-system-open.restored.log",
+      "sha256": "bde496f7e81b61dc17ea50ac1437638265c2c07ceb86230c9ebb993d53285f37"
+     },
+     {
+      "path": "controls/dossier-after-the-bundle-accepted.changed.log",
+      "sha256": "eed42a922279f7c7ec0bd3d0eba47b7c6883c06d7b9be3aa396b97c193b5b06f"
+     },
+     {
+      "path": "controls/dossier-after-the-bundle-accepted.restored.log",
+      "sha256": "d918a1a326ab2697d303e195c0b7c98b76a3808f97069381b9988dc8ee46669a"
+     },
+     {
+      "path": "controls/expired-grant-still-counts.changed.log",
+      "sha256": "faabb1416014c24a5a365c022238d6e1ae23b7e3b8405d06a9c1534d56721db4"
+     },
+     {
+      "path": "controls/expired-grant-still-counts.restored.log",
+      "sha256": "d3d830290af06bdad13380caf9e03523596df4c1bcf1db5dd6941518d27ea31f"
+     },
+     {
+      "path": "controls/forbidden-word-accepted.changed.log",
+      "sha256": "ba4e19568ead9c790bda501e1af4e57bcf2f30330be75f1c2e7459285327c745"
+     },
+     {
+      "path": "controls/forbidden-word-accepted.restored.log",
+      "sha256": "240321b5bbb7780ba53156966032b38cca75608743bdb0f49c343aad7878e980"
+     },
+     {
+      "path": "controls/kept-back-months-opened.changed.log",
+      "sha256": "f227f28e22a615499b27784e85fcd84b4e3345584bac0569c8e24aa6ddd1a9e3"
+     },
+     {
+      "path": "controls/kept-back-months-opened.restored.log",
+      "sha256": "f4e7e0a2f958041774e56a86b0d1f926532acfc55f276492a538348d3847d207"
+     },
+     {
+      "path": "controls/later-evidence-cited.changed.log",
+      "sha256": "d77a8038c9354254a6a8cafd021fa44a1f3afd57855365cc1ccdb600ac7079a5"
+     },
+     {
+      "path": "controls/later-evidence-cited.restored.log",
+      "sha256": "00d3b53651128c5e9c017bbacf16bfed580b306ae59f95ed554470e1b3008735"
+     },
+     {
+      "path": "controls/minus-sign-ignored.changed.log",
+      "sha256": "885a3c8c87206ae2e6ac5f7090412ea5f9712880a054d7b4fc94dc0ec84387ce"
+     },
+     {
+      "path": "controls/minus-sign-ignored.restored.log",
+      "sha256": "55b64913257132553d7bdb07b9ec1688e4d1014af04867c89a33f99a53fc4c34"
+     },
+     {
+      "path": "controls/misshapen-access-rule-accepted.changed.log",
+      "sha256": "39a601652be943af03e5462910beed007dc200779cd61dfa806cc24b540e3b5e"
+     },
+     {
+      "path": "controls/misshapen-access-rule-accepted.restored.log",
+      "sha256": "c7e95d6a5b858cd77d913b855db2eeea7bb228cedbdcf750ca0f895e0a9a9cf4"
+     },
+     {
+      "path": "controls/misshapen-grant-accepted.changed.log",
+      "sha256": "fe9f0eb8a5fd8c92bf6874ca07a2e36551b05ccb832746e17edd4408a620136d"
+     },
+     {
+      "path": "controls/misshapen-grant-accepted.restored.log",
+      "sha256": "8fb2fb877000cb6b17dc3676b1d89b94e13a01aca3eece494d620344656628ff"
+     },
+     {
+      "path": "controls/older-filter-forgets-ingestion.changed.log",
+      "sha256": "e621c4c7f3da5ca5b6e7846ca79563022b3c93c107649a54f252ebdf4a652038"
+     },
+     {
+      "path": "controls/older-filter-forgets-ingestion.restored.log",
+      "sha256": "de8b78af6bda95cafed265084f4a348220d562e3050fdffeefc544045c9eceb0"
+     },
+     {
+      "path": "controls/one-system-is-enough.changed.log",
+      "sha256": "65323a30952fa2e197e969dd4c6ae355ef83e58b409d34d8a84d0030cc495ab0"
+     },
+     {
+      "path": "controls/one-system-is-enough.restored.log",
+      "sha256": "17883e1635c0ee43808c6ff92a74fa5f035a86e363ea28b420c52c76bd36048b"
+     },
+     {
+      "path": "controls/part-of-a-number-matches.changed.log",
+      "sha256": "ceb99e5495df184972ee56857ab389012da853d7f9c86c850b9b70e7615bd2ad"
+     },
+     {
+      "path": "controls/part-of-a-number-matches.restored.log",
+      "sha256": "76745865360feb6b4d9c46153b97b41b060e4042cc7c13d1425fbbc3c6d66c7a"
+     },
+     {
+      "path": "controls/revoked-grant-still-counts.changed.log",
+      "sha256": "96b15d02da1c21bee111ef24fc773044864424d975e3484041a4c3752c25887b"
+     },
+     {
+      "path": "controls/revoked-grant-still-counts.restored.log",
+      "sha256": "f1710c0c96b7e64313e22b37d1c3eaf2d338dceca4b552fb8ce27d1e893e67fe"
+     },
+     {
+      "path": "controls/rubric-forgets-ingestion.changed.log",
+      "sha256": "ace4adbbb69fbde5af1fe75e4300511b5a262b8b20f349385a352534093c8ea5"
+     },
+     {
+      "path": "controls/rubric-forgets-ingestion.restored.log",
+      "sha256": "9c0e5fd26d49cee838de09c5ee757837f458e744a1130a3e89af06c3eeceecee"
+     },
+     {
+      "path": "controls/shared-cases-not-asked.changed.log",
+      "sha256": "908a47fc3c67934d00ecfe38022ebb6d418ff67f12c659372202446bdd3c88b4"
+     },
+     {
+      "path": "controls/shared-cases-not-asked.restored.log",
+      "sha256": "f3327e09a2bfb46ea79d87ab51ff6393ae15930112e78a940778da4a73189759"
+     }
+    ]
+   }
+  },
+  "WM2-PROJ-04/trial-bundle": {
+   "revision": "0e7fb984cde1947a3e40331efecc9824b9bf547f",
+   "fingerprint": "c933658f6df94ceadc555553875f954ede9e7203bceed2ba5352595a2d0db73e",
+   "outcome": "TESTED",
+   "detail": "Exit 0. It checks every file, record and shared case and looks each quoted passage up in its document.",
+   "execution": {
+    "tool": "python3 scripts/open_world_bundle.py",
+    "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
+    "runtime": "CPython 3.12.13",
+    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/open_world_bundle.py <bundle> --sha256 <digest of its manifest> --check-only",
+    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/open_world_bundle.py <bundle> --sha256 7faf62388fc2a4e86cad9bd36b3283bddc500153e35956b438048655b8ccf698 --check-only",
+    "fresh": true,
+    "artifacts": [
+     {
+      "path": "logs/trial-bundle.log",
+      "sha256": "e1f0a1c98b46dc746da940c171c68b13481d597ea173a83daa0608bccdd0be5f"
+     }
+    ]
+   }
+  }
+ }
+}

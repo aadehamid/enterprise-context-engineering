@@ -1,0 +1,18 @@
+control: decision-open-to-everyone
+stage: changed
+test: tests.evaluation.test_world_bundle.DossierTest.test_a_reader_without_the_system_of_the_decision_sees_nothing_of_it
+exit: 1
+F
+======================================================================
+FAIL: test_a_reader_without_the_system_of_the_decision_sees_nothing_of_it (tests.evaluation.test_world_bundle.DossierTest.test_a_reader_without_the_system_of_the_decision_sees_nothing_of_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 280, in test_a_reader_without_the_system_of_the_decision_sees_nothing_of_it
+    with self.assertRaises(NotAllowed):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: NotAllowed not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

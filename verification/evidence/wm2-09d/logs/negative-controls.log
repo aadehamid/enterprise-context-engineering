@@ -1,0 +1,34 @@
+check: WM2-PROJ-04/negative-controls
+revision: 0e7fb984cde1947a3e40331efecc9824b9bf547f
+command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <logs>/controls
+exit code: 0
+--- stdout ---
+delivered-document-shown-too-early: noticed, and passes again
+arrival-not-asked: noticed, and passes again
+older-filter-forgets-ingestion: noticed, and passes again
+revoked-grant-still-counts: noticed, and passes again
+expired-grant-still-counts: noticed, and passes again
+backdated-grant-counts-too-early: noticed, and passes again
+one-system-is-enough: noticed, and passes again
+document-without-a-system-open: noticed, and passes again
+decision-open-to-everyone: noticed, and passes again
+claim-shown-without-its-document: noticed, and passes again
+changed-byte-accepted: noticed, and passes again
+changed-manifest-accepted: noticed, and passes again
+added-file-accepted: noticed, and passes again
+forbidden-word-accepted: noticed, and passes again
+kept-back-months-opened: noticed, and passes again
+shared-cases-not-asked: noticed, and passes again
+cut-passage-accepted: noticed, and passes again
+contradiction-accepted: noticed, and passes again
+later-evidence-cited: noticed, and passes again
+dossier-after-the-bundle-accepted: noticed, and passes again
+misshapen-access-rule-accepted: noticed, and passes again
+misshapen-grant-accepted: noticed, and passes again
+rubric-forgets-ingestion: noticed, and passes again
+minus-sign-ignored: noticed, and passes again
+part-of-a-number-matches: noticed, and passes again
+25 of 25 noticed
+
+--- stderr ---
+

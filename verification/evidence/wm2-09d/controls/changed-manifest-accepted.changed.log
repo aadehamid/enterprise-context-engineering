@@ -1,0 +1,18 @@
+control: changed-manifest-accepted
+stage: changed
+test: tests.evaluation.test_world_bundle.OpenTest.test_a_manifest_that_is_not_the_pinned_one_is_refused
+exit: 1
+F
+======================================================================
+FAIL: test_a_manifest_that_is_not_the_pinned_one_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_manifest_that_is_not_the_pinned_one_is_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 173, in test_a_manifest_that_is_not_the_pinned_one_is_refused
+    with self.assertRaisesRegex(Refused, "has the SHA-256"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.017s
+
+FAILED (failures=1)

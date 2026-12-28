@@ -1,0 +1,30 @@
+control: one-system-is-enough
+stage: changed
+test: tests.evaluation.test_world_bundle.ReaderTest.test_a_reader_needs_every_system_of_a_document
+exit: 1
+F
+======================================================================
+FAIL: test_a_reader_needs_every_system_of_a_document (tests.evaluation.test_world_bundle.ReaderTest.test_a_reader_needs_every_system_of_a_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 237, in test_a_reader_needs_every_system_of_a_document
+    self.assertEqual(world.readable_documents(CHEMIST, END), ["D-1", "D-3"])
+AssertionError: Lists differ: ['D-1', 'D-2', 'D-3'] != ['D-1', 'D-3']
+
+First differing element 1:
+'D-2'
+'D-3'
+
+First list contains 1 additional elements.
+First extra element 2:
+'D-3'
+
+- ['D-1', 'D-2', 'D-3']
+?         -------
+
++ ['D-1', 'D-3']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

@@ -1,0 +1,9 @@
+control: document-without-a-system-open
+stage: restored
+test: tests.evaluation.test_world_bundle.ReaderTest.test_a_document_without_a_system_is_open_to_nobody
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK

@@ -1,0 +1,35 @@
+control: changed-byte-accepted
+stage: changed
+test: tests.evaluation.test_world_bundle.OpenTest.test_one_changed_byte_is_refused
+exit: 1
+FF
+======================================================================
+FAIL: test_one_changed_byte_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_one_changed_byte_is_refused) [documents/artifacts.jsonl]
+----------------------------------------------------------------------
+pipelines.world_bundle_consumer.BundleRefused: D-2 does not fit artifact-manifest.schema.json: Additional properties are not allowed ('gendrator_version' was unexpected)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 167, in test_one_changed_byte_is_refused
+    with self.subTest(path), self.assertRaisesRegex(Refused, "has changed"):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "has changed" does not match "D-2 does not fit artifact-manifest.schema.json: Additional properties are not allowed ('gendrator_version' was unexpected)"
+
+======================================================================
+FAIL: test_one_changed_byte_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_one_changed_byte_is_refused) [documents/sha256/79/797e99f07e8c0e4a712d3cce843d696d2abd2da521e0c7ef8b1b5c5b39c890d4]
+----------------------------------------------------------------------
+pipelines.world_bundle_consumer.BundleRefused: D-1: the stored bytes are not the ones that the document names
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 167, in test_one_changed_byte_is_refused
+    with self.subTest(path), self.assertRaisesRegex(Refused, "has changed"):
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "has changed" does not match "D-1: the stored bytes are not the ones that the document names"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+FAILED (failures=2)

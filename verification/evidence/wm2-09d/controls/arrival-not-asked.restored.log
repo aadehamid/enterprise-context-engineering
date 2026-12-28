@@ -1,0 +1,9 @@
+control: arrival-not-asked
+stage: restored
+test: tests.evaluation.test_world_bundle.ReaderTest.test_a_document_counts_from_the_moment_it_was_ingested
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK

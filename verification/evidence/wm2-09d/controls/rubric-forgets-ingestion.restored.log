@@ -1,0 +1,9 @@
+control: rubric-forgets-ingestion
+stage: restored
+test: tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

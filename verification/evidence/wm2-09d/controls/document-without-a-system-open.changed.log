@@ -1,0 +1,17 @@
+control: document-without-a-system-open
+stage: changed
+test: tests.evaluation.test_world_bundle.ReaderTest.test_a_document_without_a_system_is_open_to_nobody
+exit: 1
+F
+======================================================================
+FAIL: test_a_document_without_a_system_is_open_to_nobody (tests.evaluation.test_world_bundle.ReaderTest.test_a_document_without_a_system_is_open_to_nobody)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 243, in test_a_document_without_a_system_is_open_to_nobody
+    self.assertNotIn("D-1", self.open().readable_documents(CLERK, END))
+AssertionError: 'D-1' unexpectedly found in ['D-1', 'D-2', 'D-3']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+FAILED (failures=1)

@@ -1,0 +1,9 @@
+control: older-filter-forgets-ingestion
+stage: restored
+test: tests.evaluation.test_world_bundle.ReaderTest.test_the_older_filter_of_this_repository_uses_the_same_moment
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.023s
+
+OK

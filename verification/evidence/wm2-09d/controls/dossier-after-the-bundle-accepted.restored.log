@@ -1,0 +1,9 @@
+control: dossier-after-the-bundle-accepted
+stage: restored
+test: tests.evaluation.test_world_bundle.RefusedRecordTest.test_a_dossier_that_tells_too_much
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.048s
+
+OK

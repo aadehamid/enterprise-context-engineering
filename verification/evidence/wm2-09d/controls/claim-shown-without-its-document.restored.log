@@ -1,0 +1,9 @@
+control: claim-shown-without-its-document
+stage: restored
+test: tests.evaluation.test_world_bundle.DossierTest.test_a_claim_that_the_reader_may_not_see_is_left_out_and_named
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK

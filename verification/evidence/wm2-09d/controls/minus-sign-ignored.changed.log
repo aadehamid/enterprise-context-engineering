@@ -1,0 +1,33 @@
+control: minus-sign-ignored
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole
+exit: 1
+FFF
+======================================================================
+FAIL: test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) (written='-12.5', quoted='12.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 76, in test_a_number_is_compared_whole
+    self.assertFalse(holds("txt", f"Level {written} ft".encode(), f"Level {quoted} ft"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) (written='12.5', quoted='-12.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 76, in test_a_number_is_compared_whole
+    self.assertFalse(holds("txt", f"Level {written} ft".encode(), f"Level {quoted} ft"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) (written='−12.5', quoted='12.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 76, in test_a_number_is_compared_whole
+    self.assertFalse(holds("txt", f"Level {written} ft".encode(), f"Level {quoted} ft"))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=3)

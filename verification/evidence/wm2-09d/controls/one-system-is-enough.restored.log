@@ -1,0 +1,9 @@
+control: one-system-is-enough
+stage: restored
+test: tests.evaluation.test_world_bundle.ReaderTest.test_a_reader_needs_every_system_of_a_document
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+OK
