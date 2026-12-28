@@ -21,6 +21,6 @@ First extra element 0:
 -  "VIS-05: 'VISIBLE', and 'DELIVERED_NOT_INGESTED' is expected"]
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.002s
+Ran 1 test in 0.004s
 
 FAILED (failures=1)

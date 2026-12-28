@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/negative-controls
-revision: 0e7fb984cde1947a3e40331efecc9824b9bf547f
+revision: 9764108483a672ce96282b6d99392083cc16bdda
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <logs>/controls
 exit code: 0
 --- stdout ---
@@ -27,8 +27,10 @@ misshapen-access-rule-accepted: noticed, and passes again
 misshapen-grant-accepted: noticed, and passes again
 rubric-forgets-ingestion: noticed, and passes again
 minus-sign-ignored: noticed, and passes again
+bracket-of-a-negative-amount-ignored: noticed, and passes again
+group-of-a-number-matches: noticed, and passes again
 part-of-a-number-matches: noticed, and passes again
-25 of 25 noticed
+27 of 27 noticed
 
 --- stderr ---
 

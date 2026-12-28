@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/reader-tests
-revision: 0e7fb984cde1947a3e40331efecc9824b9bf547f
+revision: 9764108483a672ce96282b6d99392083cc16bdda
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py
 exit code: 0
 --- stdout ---
@@ -8,10 +8,13 @@ exit code: 0
 test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) ... ok
 test_a_passage_is_found_in_each_format (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_found_in_each_format) ... ok
 test_a_passage_without_a_letter_or_digit_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_without_a_letter_or_digit_is_not_found) ... ok
+test_a_remark_in_a_table_and_a_speaker_in_a_subtitle_are_read (tests.contracts.test_document_text.DocumentTextTest.test_a_remark_in_a_table_and_a_speaker_in_a_subtitle_are_read) ... ok
+test_a_word_with_a_digit_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_word_with_a_digit_is_compared_whole) ... ok
 test_another_number_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_another_number_is_not_found) ... ok
 test_bytes_of_another_format_raise_one_of_the_named_errors (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_raise_one_of_the_named_errors) ... invalid pdf header: b'\xff\xfe no'
 EOF marker not found
 ok
+test_marks_around_a_number_do_not_matter (tests.contracts.test_document_text.DocumentTextTest.test_marks_around_a_number_do_not_matter) ... ok
 test_the_same_number_is_found_across_lines_and_signs (tests.contracts.test_document_text.DocumentTextTest.test_the_same_number_is_found_across_lines_and_signs) ... ok
 test_there_is_a_document_for_each_reader (tests.contracts.test_document_text.DocumentTextTest.test_there_is_a_document_for_each_reader) ... ok
 test_the_command_can_keep_what_it_read_to_itself (tests.evaluation.test_world_bundle.CommandTest.test_the_command_can_keep_what_it_read_to_itself) ... ok
@@ -54,7 +57,7 @@ test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes (tes
 test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations) ... ok
 
 ----------------------------------------------------------------------
-Ran 45 tests in 0.831s
+Ran 48 tests in 1.019s
 
 OK
 

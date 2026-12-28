@@ -2,7 +2,7 @@ control: part-of-a-number-matches
 stage: changed
 test: tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole
 exit: 1
-FFFF
+FFFFF
 ======================================================================
 FAIL: test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) (written='-12.5', quoted='12.5')
 ----------------------------------------------------------------------
@@ -13,6 +13,14 @@ AssertionError: True is not false
 
 ======================================================================
 FAIL: test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) (written='112.5', quoted='12.5')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 77, in test_a_number_is_compared_whole
+    self.assertFalse(holds("txt", f"Level {written} ft".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) (written='12.57', quoted='12.5')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
   File "<copy>/tests/contracts/test_document_text.py", line 77, in test_a_number_is_compared_whole
@@ -38,4 +46,4 @@ AssertionError: True is not false
 ----------------------------------------------------------------------
 Ran 1 test in 0.001s
 
-FAILED (failures=4)
+FAILED (failures=5)

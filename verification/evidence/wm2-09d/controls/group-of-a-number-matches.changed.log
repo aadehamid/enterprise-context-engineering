@@ -1,0 +1,41 @@
+control: group-of-a-number-matches
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_word_with_a_digit_is_compared_whole
+exit: 1
+FFFF
+======================================================================
+FAIL: test_a_word_with_a_digit_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_word_with_a_digit_is_compared_whole) (written='$1,250,000', quoted='$1,250')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 85, in test_a_word_with_a_digit_is_compared_whole
+    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_word_with_a_digit_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_word_with_a_digit_is_compared_whole) (written='12,500 bbl/d', quoted='12')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 85, in test_a_word_with_a_digit_is_compared_whole
+    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_word_with_a_digit_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_word_with_a_digit_is_compared_whole) (written='12,500 bbl/d', quoted='500 bbl/d')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 85, in test_a_word_with_a_digit_is_compared_whole
+    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_word_with_a_digit_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_word_with_a_digit_is_compared_whole) (written='12\u202f500 bbl', quoted='12')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 85, in test_a_word_with_a_digit_is_compared_whole
+    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=4)
