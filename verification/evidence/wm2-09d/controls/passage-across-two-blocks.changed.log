@@ -1,0 +1,57 @@
+control: passage-across-two-blocks
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block
+exit: 1
+FFFFFF
+======================================================================
+FAIL: test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) [csv]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 108, in test_a_passage_lies_inside_one_block
+    self.assertFalse(holds(file_format, raw, "12 500") or holds(file_format, raw, "12,500") or holds(file_format, raw, "12500"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) [json]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 108, in test_a_passage_lies_inside_one_block
+    self.assertFalse(holds(file_format, raw, "12 500") or holds(file_format, raw, "12,500") or holds(file_format, raw, "12500"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) [plotly_html]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 108, in test_a_passage_lies_inside_one_block
+    self.assertFalse(holds(file_format, raw, "12 500") or holds(file_format, raw, "12,500") or holds(file_format, raw, "12500"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) [vtt]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 108, in test_a_passage_lies_inside_one_block
+    self.assertFalse(holds(file_format, raw, "12 500") or holds(file_format, raw, "12,500") or holds(file_format, raw, "12500"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) [docx]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 108, in test_a_passage_lies_inside_one_block
+    self.assertFalse(holds(file_format, raw, "12 500") or holds(file_format, raw, "12,500") or holds(file_format, raw, "12500"))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) [xlsx]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 108, in test_a_passage_lies_inside_one_block
+    self.assertFalse(holds(file_format, raw, "12 500") or holds(file_format, raw, "12,500") or holds(file_format, raw, "12500"))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=6)

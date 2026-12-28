@@ -1,0 +1,33 @@
+control: letter-case-ignored
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ
+exit: 1
+FFF
+======================================================================
+FAIL: test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) (written='10 mW', quoted='10 MW')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 88, in test_no_character_of_a_passage_may_differ
+    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) (written='10Mb/s', quoted='10MB/s')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 88, in test_no_character_of_a_passage_may_differ
+    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) (written='Not approved', quoted='Approved')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 88, in test_no_character_of_a_passage_may_differ
+    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=3)

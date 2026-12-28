@@ -1,9 +1,0 @@
-control: bracket-of-a-negative-amount-ignored
-stage: restored
-test: tests.contracts.test_document_text.DocumentTextTest.test_a_word_with_a_digit_is_compared_whole
-exit: 0
-.
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-OK

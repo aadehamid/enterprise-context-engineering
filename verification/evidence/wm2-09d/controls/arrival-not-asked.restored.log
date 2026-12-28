@@ -4,6 +4,6 @@ test: tests.evaluation.test_world_bundle.ReaderTest.test_a_document_counts_from_
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.010s
+Ran 1 test in 0.009s
 
 OK

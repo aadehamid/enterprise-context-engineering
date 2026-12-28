@@ -1,0 +1,9 @@
+control: letter-case-ignored
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

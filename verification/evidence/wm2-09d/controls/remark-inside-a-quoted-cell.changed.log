@@ -1,0 +1,17 @@
+control: remark-inside-a-quoted-cell
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_remark_in_a_table_is_read_as_text
+exit: 1
+F
+======================================================================
+FAIL: test_a_remark_in_a_table_is_read_as_text (tests.contracts.test_document_text.DocumentTextTest.test_a_remark_in_a_table_is_read_as_text) [Pump #2 tripped]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 126, in test_a_remark_in_a_table_is_read_as_text
+    self.assertTrue(holds("csv", raw, quoted))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)
