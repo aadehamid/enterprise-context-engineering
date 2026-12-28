@@ -20,6 +20,7 @@
      "control_required": true,
      "inputs": {
       "implementation": [
+       "pipelines/__init__.py",
        "pipelines/context_engine.py",
        "pipelines/document_text.py",
        "pipelines/world_bundle.py",
@@ -36,7 +37,11 @@
       ],
       "configuration": [
        "fixtures/world_bundle/lock.json",
-       "fixtures/world_bundle/parity_vectors.json"
+       "fixtures/world_bundle/parity_vectors.json",
+       "schemas/artifact-manifest.schema.json",
+       "schemas/dataset-manifest.schema.json",
+       "schemas/decision-dossier.schema.json",
+       "schemas/evidence-item.schema.json"
       ]
      }
     },
@@ -55,6 +60,7 @@
      "control_required": false,
      "inputs": {
       "implementation": [
+       "pipelines/__init__.py",
        "pipelines/context_engine.py",
        "pipelines/document_text.py",
        "pipelines/world_bundle.py",
@@ -71,7 +77,11 @@
       ],
       "configuration": [
        "fixtures/world_bundle/lock.json",
-       "fixtures/world_bundle/parity_vectors.json"
+       "fixtures/world_bundle/parity_vectors.json",
+       "schemas/artifact-manifest.schema.json",
+       "schemas/dataset-manifest.schema.json",
+       "schemas/decision-dossier.schema.json",
+       "schemas/evidence-item.schema.json"
       ]
      }
     },
@@ -90,19 +100,26 @@
      "control_required": false,
      "inputs": {
       "implementation": [
+       "pipelines/__init__.py",
        "pipelines/context_engine.py",
        "pipelines/document_text.py",
        "pipelines/world_bundle.py",
        "pipelines/world_bundle_consumer.py",
        "scripts/open_world_bundle.py"
       ],
-      "harness": [],
+      "harness": [
+       "scripts/open_world_bundle.py"
+      ],
       "requirements": [
        "fixtures/world_bundle/README.md"
       ],
       "configuration": [
        "fixtures/world_bundle/lock.json",
-       "fixtures/world_bundle/parity_vectors.json"
+       "fixtures/world_bundle/parity_vectors.json",
+       "schemas/artifact-manifest.schema.json",
+       "schemas/dataset-manifest.schema.json",
+       "schemas/decision-dossier.schema.json",
+       "schemas/evidence-item.schema.json"
       ]
      }
     }
