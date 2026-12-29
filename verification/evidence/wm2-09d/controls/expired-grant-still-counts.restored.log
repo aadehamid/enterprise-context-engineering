@@ -4,6 +4,6 @@ test: tests.evaluation.test_world_bundle.OpenTest.test_every_shared_case_is_answ
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.005s
+Ran 1 test in 0.002s
 
 OK
