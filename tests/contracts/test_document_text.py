@@ -196,6 +196,15 @@ class DocumentTextTest(unittest.TestCase):
             with self.subTest(file_format, raw=raw[:20]), self.assertRaises(UNREADABLE):
                 holds(file_format, raw, PASSAGE)
 
+    def test_an_encrypted_part_and_an_unknown_compression_are_unreadable(self) -> None:
+        sound = office(word__document="<a/>")
+        for name, offset, value in (("encrypted", 6, 1), ("compression", 8, 99)):
+            raw = bytearray(sound)
+            # The same field stands in the header of the part and, two bytes later, in the directory at the end.
+            raw[offset] = raw[sound.rindex(b"PK\x01\x02") + offset + 2] = value
+            with self.subTest(name), self.assertRaises(UNREADABLE):
+                holds("docx", bytes(raw), PASSAGE)
+
     def test_a_passage_without_a_letter_or_digit_is_not_found(self) -> None:
         self.assertFalse(holds("txt", b"a - b", " - ") or holds("txt", b"a - b", ""))
 

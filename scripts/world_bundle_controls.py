@@ -23,6 +23,7 @@ COPIED = ("evaluations", "fixtures", "pipelines", "schemas", "scripts", "tests")
 CONSUMER, READER = "pipelines/world_bundle_consumer.py", "pipelines/world_bundle.py"
 TESTS = "tests.evaluation.test_world_bundle"
 SHARED = "OpenTest.test_every_shared_case_is_answered_as_the_publisher_wrote_it"
+SHAPE = "OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher"
 NOT_REFUSED = "BundleRefused not raised"
 
 
@@ -84,6 +85,12 @@ CONTROLS = (
     Control("shared-cases-not-asked", READER,
             "    wrong = consumer.vector_problems(consumer.read_json(files[consumer.VECTORS]), answer)\n", "    wrong: list[str] = []\n",
             "OpenTest.test_a_bundle_with_a_case_that_this_reader_fails_is_refused", NOT_REFUSED),
+    Control("cutoff-of-a-case-not-checked", READER,
+            "consumer.REFUSED if consumer.micros(given[\"cutoff_utc\"]) is None else arrival(", "consumer.NOT_DELIVERED if consumer.micros(given[\"cutoff_utc\"]) is None else arrival(",
+            SHAPE, "First differing element 0"),
+    Control("letters-of-a-text-count-as-roles", READER,
+            '        if not isinstance(given["roles"], list):', '        if not isinstance(given["roles"], (list, str)):',
+            SHAPE, "('ALLOW', 'DENY') != ('DENY', 'DENY')"),
     Control("cut-passage-accepted", READER,
             'if span["end"] - span["start"] != len(quoted):', "if False:",
             "RefusedRecordTest.test_an_evidence_item_that_does_not_fit_its_document", NOT_REFUSED),

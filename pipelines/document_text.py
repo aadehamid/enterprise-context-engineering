@@ -40,8 +40,9 @@ from typing import Any, Callable, Iterable, Iterator
 from xml.etree import ElementTree
 
 # What the readers raise on bytes that they cannot read. A wrong PDF raises pypdf's own errors, which
-# are made from Exception only, so ``_pdf`` turns them into ValueError.
-UNREADABLE = (ValueError, LookupError, csv.Error, zipfile.BadZipFile, zlib.error, ElementTree.ParseError)
+# are made from Exception only, so ``_pdf`` turns them into ValueError. zipfile raises RuntimeError for
+# an encrypted part and NotImplementedError, which is made from it, for an unknown compression.
+UNREADABLE = (ValueError, LookupError, RuntimeError, csv.Error, zipfile.BadZipFile, zlib.error, ElementTree.ParseError)
 
 # Each element as the publisher writes it, with the names of its attributes.
 _HTML = set("html[lang] head[] meta[charset] title[] script[] script[src] script[id,type] body[] section[] div[id] h1[] h2[] p[]".split())

@@ -147,8 +147,10 @@ def answer(case: Row) -> Any:
     """Answer one of the publisher's shared cases with the code that this repository runs."""
     given = case["given"]
     if case["kind"] == "visibility":
-        return arrival(given, given["cutoff_utc"])
+        return consumer.REFUSED if consumer.micros(given["cutoff_utc"]) is None else arrival(given, given["cutoff_utc"])
     if case["kind"] == "access":
+        if not isinstance(given["roles"], list):  # Otherwise the letters of a text would count as roles.
+            return consumer.DENY
         reader = Reader(given["person"], tuple(given["roles"]))
         allowed = has_grant(given["grants"], reader, given["action"], [given["resource"]], given["channel"], given["cutoff_utc"])
         return consumer.ALLOW if allowed else consumer.DENY
