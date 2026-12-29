@@ -7,7 +7,7 @@ FFFFFFFF
 FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [D-1: its systems are no list of names]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: BundleRefused not raised
@@ -16,7 +16,7 @@ AssertionError: BundleRefused not raised
 FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [DEC-1: its systems are no list of names]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: BundleRefused not raised
@@ -25,7 +25,7 @@ AssertionError: BundleRefused not raised
 FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [D-1: its systems are no list of names]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: BundleRefused not raised
@@ -34,7 +34,7 @@ AssertionError: BundleRefused not raised
 FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [DEC-1: its systems are no list of names]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: BundleRefused not raised
@@ -43,7 +43,7 @@ AssertionError: BundleRefused not raised
 FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [D-1: its systems are no list of names]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: BundleRefused not raised
@@ -52,7 +52,7 @@ AssertionError: BundleRefused not raised
 FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [DEC-1: its systems are no list of names]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: BundleRefused not raised
@@ -61,7 +61,7 @@ AssertionError: BundleRefused not raised
 FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [D-1: its systems are no list of names]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/pipelines/world_bundle.py", line 327, in open_evidence_world
+  File "<copy>/pipelines/world_bundle.py", line 329, in open_evidence_world
     documents[name] = Document(row, files[stored], _systems(resources[name], name))
                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<copy>/pipelines/world_bundle.py", line 116, in _systems
@@ -76,7 +76,7 @@ pipelines.world_bundle_consumer.BundleRefused: a record has another shape than e
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: "D-1: its systems are no list of names" does not match "a record has another shape than expected: TypeError("'NoneType' object is not iterable")"
@@ -85,10 +85,10 @@ AssertionError: "D-1: its systems are no list of names" does not match "a record
 FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [DEC-1: its systems are no list of names]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/pipelines/world_bundle.py", line 329, in open_evidence_world
+  File "<copy>/pipelines/world_bundle.py", line 331, in open_evidence_world
     return EvidenceWorld(
            ^^^^^^^^^^^^^^
-  File "<copy>/pipelines/world_bundle.py", line 184, in __init__
+  File "<copy>/pipelines/world_bundle.py", line 186, in __init__
     self.decisions = {name: _systems(resources, name) for name, resources in decisions.items()}
                             ^^^^^^^^^^^^^^^^^^^^^^^^^
   File "<copy>/pipelines/world_bundle.py", line 116, in _systems
@@ -103,7 +103,7 @@ pipelines.world_bundle_consumer.BundleRefused: a record has another shape than e
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: "DEC-1: its systems are no list of names" does not match "a record has another shape than expected: TypeError("'NoneType' object is not iterable")"

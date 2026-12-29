@@ -204,6 +204,20 @@ class OpenTest(BundleCase):
     def test_every_shared_case_is_answered_as_the_publisher_wrote_it(self) -> None:
         self.assertEqual(consumer.vector_problems(json.loads(VECTORS.read_bytes()), answer), [])
 
+    def test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher(self) -> None:
+        cases = {case["kind"]: case for case in json.loads(VECTORS.read_bytes())["cases"] if case["expected"] in (consumer.VISIBLE, consumer.ALLOW)}
+        role = cases["access"]["given"]["roles"][0]
+        one_letter = json.loads(json.dumps(cases["access"]["given"]["grants"]).replace(json.dumps(role), '"A"'))
+        for kind, changes, expected in (
+            *(("visibility", {"cutoff_utc": cutoff}, consumer.REFUSED) for cutoff in (None, 5, "2026-07-05", "2026-07-05T12:00:00Z")),
+            *(("access", {"roles": roles}, consumer.DENY) for roles in (None, 5, role, {role: 1}, [None])),
+            ("access", {"roles": ["A"], "grants": one_letter}, consumer.ALLOW),
+            ("access", {"roles": "A", "grants": one_letter}, consumer.DENY),
+        ):
+            case = {**cases[kind], "given": {**cases[kind]["given"], **changes}}
+            with self.subTest(kind=kind, **changes):
+                self.assertEqual((answer(case), consumer.answer(case)), (expected, expected))
+
     def test_a_bundle_with_a_case_that_this_reader_fails_is_refused(self) -> None:
         files = self.example.files()
         vectors = json.loads(files[consumer.VECTORS])

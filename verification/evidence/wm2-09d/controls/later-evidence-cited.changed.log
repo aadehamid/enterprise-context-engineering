@@ -7,12 +7,12 @@ F
 FAIL: test_a_dossier_that_tells_too_much (tests.evaluation.test_world_bundle.RefusedRecordTest.test_a_dossier_that_tells_too_much) [had not arrived by its cutoff]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 307, in refuse
     with self.subTest(words), self.assertRaisesRegex(Refused, words):
                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: BundleRefused not raised
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.053s
+Ran 1 test in 0.050s
 
 FAILED (failures=1)

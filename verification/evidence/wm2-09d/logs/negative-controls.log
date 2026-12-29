@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/negative-controls
-revision: 0ec4211ca0f8774cdc6f6919d2e75a8a23b1ff74
+revision: 49c8124fd194c2cfd778d12b54b39ce74769f048
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <logs>/controls
 exit code: 0
 --- stdout ---
@@ -19,6 +19,8 @@ added-file-accepted: noticed, and passes again
 forbidden-word-accepted: noticed, and passes again
 kept-back-months-opened: noticed, and passes again
 shared-cases-not-asked: noticed, and passes again
+cutoff-of-a-case-not-checked: noticed, and passes again
+letters-of-a-text-count-as-roles: noticed, and passes again
 cut-passage-accepted: noticed, and passes again
 contradiction-accepted: noticed, and passes again
 later-evidence-cited: noticed, and passes again
@@ -39,7 +41,7 @@ cue-without-a-time-read: noticed, and passes again
 workbook-with-styles-read: noticed, and passes again
 name-splits-a-number: noticed, and passes again
 remark-inside-a-quoted-cell: noticed, and passes again
-36 of 36 noticed
+38 of 38 noticed
 
 --- stderr ---
 

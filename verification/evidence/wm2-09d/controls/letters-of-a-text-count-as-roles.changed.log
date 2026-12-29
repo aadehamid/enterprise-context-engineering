@@ -1,0 +1,24 @@
+control: letters-of-a-text-count-as-roles
+stage: changed
+test: tests.evaluation.test_world_bundle.OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher
+exit: 1
+F
+======================================================================
+FAIL: test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher (tests.evaluation.test_world_bundle.OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher) (kind='access', roles='A', grants=[{'record_kind': 'ACCESS_GRANT', 'grant_id': 'G-2', 'principal': {'kind': ' role ', 'id': 'A'}, 'action': 'READ', 'resource': 'R12', 'channel': 'API', 'effect': 'ALLOW', 'valid_from_utc': '2026-01-01T06:00:00.000000Z', 'valid_until_utc': None, 'recorded_at_utc': '2026-01-01T06:00:00.000000Z', 'revocation': None, 'issuer_role': 'Data Steward', 'provenance_class': 'SYNTHETIC'}, {'record_kind': 'ACCESS_GRANT', 'grant_id': 'G-1', 'principal': {'kind': 'ROLE', 'id': 'A'}, 'action': 'READ', 'resource': 'R12', 'channel': 'API', 'effect': 'ALLOW', 'valid_from_utc': '2026-01-01T06:00:00.000000Z', 'valid_until_utc': None, 'recorded_at_utc': '2026-01-01T06:00:00.000000Z', 'revocation': None, 'issuer_role': 'Data Steward', 'provenance_class': 'SYNTHETIC'}])
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 219, in test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher
+    self.assertEqual((answer(case), consumer.answer(case)), (expected, expected))
+AssertionError: Tuples differ: ('ALLOW', 'DENY') != ('DENY', 'DENY')
+
+First differing element 0:
+'ALLOW'
+'DENY'
+
+- ('ALLOW', 'DENY')
++ ('DENY', 'DENY')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

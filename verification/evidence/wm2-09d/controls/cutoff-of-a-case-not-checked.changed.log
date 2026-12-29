@@ -1,0 +1,69 @@
+control: cutoff-of-a-case-not-checked
+stage: changed
+test: tests.evaluation.test_world_bundle.OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher
+exit: 1
+FFFF
+======================================================================
+FAIL: test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher (tests.evaluation.test_world_bundle.OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher) (kind='visibility', cutoff_utc=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 219, in test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher
+    self.assertEqual((answer(case), consumer.answer(case)), (expected, expected))
+AssertionError: Tuples differ: ('NOT_DELIVERED', 'REFUSED') != ('REFUSED', 'REFUSED')
+
+First differing element 0:
+'NOT_DELIVERED'
+'REFUSED'
+
+- ('NOT_DELIVERED', 'REFUSED')
++ ('REFUSED', 'REFUSED')
+
+======================================================================
+FAIL: test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher (tests.evaluation.test_world_bundle.OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher) (kind='visibility', cutoff_utc=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 219, in test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher
+    self.assertEqual((answer(case), consumer.answer(case)), (expected, expected))
+AssertionError: Tuples differ: ('NOT_DELIVERED', 'REFUSED') != ('REFUSED', 'REFUSED')
+
+First differing element 0:
+'NOT_DELIVERED'
+'REFUSED'
+
+- ('NOT_DELIVERED', 'REFUSED')
++ ('REFUSED', 'REFUSED')
+
+======================================================================
+FAIL: test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher (tests.evaluation.test_world_bundle.OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher) (kind='visibility', cutoff_utc='2026-07-05')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 219, in test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher
+    self.assertEqual((answer(case), consumer.answer(case)), (expected, expected))
+AssertionError: Tuples differ: ('NOT_DELIVERED', 'REFUSED') != ('REFUSED', 'REFUSED')
+
+First differing element 0:
+'NOT_DELIVERED'
+'REFUSED'
+
+- ('NOT_DELIVERED', 'REFUSED')
++ ('REFUSED', 'REFUSED')
+
+======================================================================
+FAIL: test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher (tests.evaluation.test_world_bundle.OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher) (kind='visibility', cutoff_utc='2026-07-05T12:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 219, in test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher
+    self.assertEqual((answer(case), consumer.answer(case)), (expected, expected))
+AssertionError: Tuples differ: ('NOT_DELIVERED', 'REFUSED') != ('REFUSED', 'REFUSED')
+
+First differing element 0:
+'NOT_DELIVERED'
+'REFUSED'
+
+- ('NOT_DELIVERED', 'REFUSED')
++ ('REFUSED', 'REFUSED')
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=4)

@@ -7,7 +7,7 @@ F
 FAIL: test_a_bundle_with_a_case_that_this_reader_fails_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_bundle_with_a_case_that_this_reader_fails_is_refused)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 212, in test_a_bundle_with_a_case_that_this_reader_fails_is_refused
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 226, in test_a_bundle_with_a_case_that_this_reader_fails_is_refused
     with self.assertRaisesRegex(Refused, "shared case"):
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: BundleRefused not raised

@@ -7,7 +7,7 @@ F
 FAIL: test_a_claim_that_the_reader_may_not_see_is_left_out_and_named (tests.evaluation.test_world_bundle.DossierTest.test_a_claim_that_the_reader_may_not_see_is_left_out_and_named)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/evaluation/test_world_bundle.py", line 273, in test_a_claim_that_the_reader_may_not_see_is_left_out_and_named
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 287, in test_a_claim_that_the_reader_may_not_see_is_left_out_and_named
     self.assertEqual([claim["claim_id"] for claim in view.dossier["claims"]], ["C-1"])
 AssertionError: Lists differ: ['C-1', 'C-2'] != ['C-1']
 
@@ -19,6 +19,6 @@ First extra element 1:
 + ['C-1']
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.009s
+Ran 1 test in 0.010s
 
 FAILED (failures=1)

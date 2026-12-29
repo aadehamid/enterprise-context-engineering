@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/reader-tests
-revision: 0ec4211ca0f8774cdc6f6919d2e75a8a23b1ff74
+revision: 49c8124fd194c2cfd778d12b54b39ce74769f048
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py
 exit code: 0
 --- stdout ---
@@ -14,6 +14,7 @@ test_a_passage_without_a_letter_or_digit_is_not_found (tests.contracts.test_docu
 test_a_remark_in_a_table_is_read_as_text (tests.contracts.test_document_text.DocumentTextTest.test_a_remark_in_a_table_is_read_as_text) ... ok
 test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused)
 Each of these can make a person see something else than the plain text says. ... ok
+test_an_encrypted_part_and_an_unknown_compression_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_an_encrypted_part_and_an_unknown_compression_are_unreadable) ... ok
 test_another_number_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_another_number_is_not_found) ... ok
 test_bytes_of_another_format_raise_one_of_the_named_errors (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_raise_one_of_the_named_errors) ... invalid pdf header: b'\xff\xfe no'
 EOF marker not found
@@ -37,6 +38,7 @@ test_a_pinned_digest_is_returned (tests.evaluation.test_world_bundle.LockfileTes
 test_another_format_is_refused (tests.evaluation.test_world_bundle.LockfileTest.test_another_format_is_refused) ... ok
 test_the_committed_lockfile_is_sound (tests.evaluation.test_world_bundle.LockfileTest.test_the_committed_lockfile_is_sound) ... ok
 test_a_bundle_with_a_case_that_this_reader_fails_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_bundle_with_a_case_that_this_reader_fails_is_refused) ... ok
+test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher (tests.evaluation.test_world_bundle.OpenTest.test_a_case_of_the_wrong_shape_gets_the_answer_of_the_publisher) ... ok
 test_a_forbidden_word_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_forbidden_word_is_refused) ... ok
 test_a_manifest_that_is_not_the_pinned_one_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_manifest_that_is_not_the_pinned_one_is_refused) ... ok
 test_a_missing_or_an_added_file_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_missing_or_an_added_file_is_refused) ... ok
@@ -65,7 +67,7 @@ test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes (tes
 test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations) ... ok
 
 ----------------------------------------------------------------------
-Ran 54 tests in 0.928s
+Ran 56 tests in 0.878s
 
 OK
 
