@@ -43,6 +43,8 @@ def evaluate_blind_answer(
             continue
         ts = item["timestamps"]
         is_future = parse_rfc3339_utc(ts["recorded_at"]) > cutoff_dt
+        if parse_rfc3339_utc(ts["ingested_at"]) > cutoff_dt:
+            is_future = True
         if ts.get("published_at") is not None and parse_rfc3339_utc(ts["published_at"]) > cutoff_dt:
             is_future = True
         if ts.get("effective_from") is not None and parse_rfc3339_utc(ts["effective_from"]) > cutoff_dt:

@@ -10,6 +10,7 @@ Implements reusable ECE runtime mechanics grounded in `schemas/` (`ece-contracts
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import functools
 import hashlib
 import json
 from pathlib import Path
@@ -60,13 +61,9 @@ def _load_schema_registry(
     return schemas, referencing.Registry().with_resources(resources)
 
 
-def validate_against_ece_schema(
-    instance: Mapping[str, Any],
-    schema_name: str,
-    *,
-    schemas_dir: Path = SCHEMAS_DIR,
-) -> None:
-    """Validate a payload against one named ECE Draft 2020-12 schema with RFC3339 format checks."""
+@functools.lru_cache(maxsize=None)
+def ece_validator(schema_name: str, schemas_dir: Path = SCHEMAS_DIR) -> Draft202012Validator:
+    """Return the validator for one named ECE Draft 2020-12 schema with RFC3339 format checks."""
     schemas, registry = _load_schema_registry(schemas_dir)
     if schema_name not in schemas:
         raise KeyError(f"Unknown ECE schema: {schema_name!r}")
@@ -75,11 +72,17 @@ def validate_against_ece_schema(
         raise RuntimeError(
             "jsonschema date-time format checker is unavailable; install rfc3339-validator."
         )
-    validator = Draft202012Validator(
-        schemas[schema_name],
-        registry=registry,
-        format_checker=checker,
-    )
+    return Draft202012Validator(schemas[schema_name], registry=registry, format_checker=checker)
+
+
+def validate_against_ece_schema(
+    instance: Mapping[str, Any],
+    schema_name: str,
+    *,
+    schemas_dir: Path = SCHEMAS_DIR,
+) -> None:
+    """Validate a payload against one named ECE Draft 2020-12 schema with RFC3339 format checks."""
+    validator = ece_validator(schema_name, schemas_dir)
     errors = sorted(validator.iter_errors(dict(instance)), key=lambda err: list(err.path))
     if errors:
         joined = "; ".join(f"{'.'.join(str(p) for p in e.path) or '<root>'}: {e.message}" for e in errors)
@@ -95,7 +98,8 @@ def filter_observable_evidence_as_of(
     """Return only schema-valid non-hidden EvidenceItems observable at or before `cutoff_at`.
 
     Excludes any item whose `source_classification` is not in `OBSERVABLE_CLASSIFICATIONS`,
-    or whose `recorded_at`, `published_at`, or `effective_from` timestamp lies strictly after `cutoff_at`.
+    or whose `recorded_at`, `ingested_at`, `published_at`, or `effective_from` timestamp lies strictly
+    after `cutoff_at`. An item that was sent but had not been ingested was not observable yet.
     """
     cutoff_dt = parse_rfc3339_utc(cutoff_at)
     admitted: list[dict[str, Any]] = []
@@ -107,6 +111,8 @@ def filter_observable_evidence_as_of(
         ts = item["timestamps"]
         recorded_dt = parse_rfc3339_utc(ts["recorded_at"])
         if recorded_dt > cutoff_dt:
+            continue
+        if parse_rfc3339_utc(ts["ingested_at"]) > cutoff_dt:
             continue
         if ts.get("published_at") is not None and parse_rfc3339_utc(ts["published_at"]) > cutoff_dt:
             continue

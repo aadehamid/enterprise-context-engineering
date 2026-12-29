@@ -1,0 +1,27 @@
+control: older-filter-forgets-ingestion
+stage: changed
+test: tests.evaluation.test_world_bundle.ReaderTest.test_the_older_filter_of_this_repository_uses_the_same_moment
+exit: 1
+FF
+======================================================================
+FAIL: test_the_older_filter_of_this_repository_uses_the_same_moment (tests.evaluation.test_world_bundle.ReaderTest.test_the_older_filter_of_this_repository_uses_the_same_moment) [2026-03-05T12:00:00.000000Z]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 233, in test_the_older_filter_of_this_repository_uses_the_same_moment
+    self.assertEqual(admitted, {item["evidence_id"] for item in world.readable_evidence(CLERK, cutoff)})
+AssertionError: Items in the first set but not the second:
+'D-3-E1'
+
+======================================================================
+FAIL: test_the_older_filter_of_this_repository_uses_the_same_moment (tests.evaluation.test_world_bundle.ReaderTest.test_the_older_filter_of_this_repository_uses_the_same_moment) [2026-03-05T12:00:29.999999Z]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 233, in test_the_older_filter_of_this_repository_uses_the_same_moment
+    self.assertEqual(admitted, {item["evidence_id"] for item in world.readable_evidence(CLERK, cutoff)})
+AssertionError: Items in the first set but not the second:
+'D-3-E1'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.027s
+
+FAILED (failures=2)

@@ -1,0 +1,24 @@
+control: claim-shown-without-its-document
+stage: changed
+test: tests.evaluation.test_world_bundle.DossierTest.test_a_claim_that_the_reader_may_not_see_is_left_out_and_named
+exit: 1
+F
+======================================================================
+FAIL: test_a_claim_that_the_reader_may_not_see_is_left_out_and_named (tests.evaluation.test_world_bundle.DossierTest.test_a_claim_that_the_reader_may_not_see_is_left_out_and_named)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 273, in test_a_claim_that_the_reader_may_not_see_is_left_out_and_named
+    self.assertEqual([claim["claim_id"] for claim in view.dossier["claims"]], ["C-1"])
+AssertionError: Lists differ: ['C-1', 'C-2'] != ['C-1']
+
+First list contains 1 additional elements.
+First extra element 1:
+'C-2'
+
+- ['C-1', 'C-2']
++ ['C-1']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

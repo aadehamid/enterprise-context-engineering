@@ -1,0 +1,9 @@
+control: shared-cases-not-asked
+stage: restored
+test: tests.evaluation.test_world_bundle.OpenTest.test_a_bundle_with_a_case_that_this_reader_fails_is_refused
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.008s
+
+OK

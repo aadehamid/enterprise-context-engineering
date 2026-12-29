@@ -1,0 +1,45 @@
+control: misshapen-grant-accepted
+stage: changed
+test: tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape
+exit: 1
+FFFF
+======================================================================
+FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [does not say to whom]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+    with self.subTest(words), self.assertRaisesRegex(Refused, words):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+======================================================================
+FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [does not say to whom]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+    with self.subTest(words), self.assertRaisesRegex(Refused, words):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+======================================================================
+FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [does not say to whom]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+    with self.subTest(words), self.assertRaisesRegex(Refused, words):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+======================================================================
+FAIL: test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) [does not say to whom]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 293, in refuse
+    with self.subTest(words), self.assertRaisesRegex(Refused, words):
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: BundleRefused not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.084s
+
+FAILED (failures=4)

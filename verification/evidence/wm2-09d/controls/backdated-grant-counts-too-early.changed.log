@@ -1,0 +1,24 @@
+control: backdated-grant-counts-too-early
+stage: changed
+test: tests.evaluation.test_world_bundle.OpenTest.test_every_shared_case_is_answered_as_the_publisher_wrote_it
+exit: 1
+F
+======================================================================
+FAIL: test_every_shared_case_is_answered_as_the_publisher_wrote_it (tests.evaluation.test_world_bundle.OpenTest.test_every_shared_case_is_answered_as_the_publisher_wrote_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 205, in test_every_shared_case_is_answered_as_the_publisher_wrote_it
+    self.assertEqual(consumer.vector_problems(json.loads(VECTORS.read_bytes()), answer), [])
+AssertionError: Lists differ: ["ACC-12: 'ALLOW', and 'DENY' is expected"] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+"ACC-12: 'ALLOW', and 'DENY' is expected"
+
+- ["ACC-12: 'ALLOW', and 'DENY' is expected"]
++ []
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

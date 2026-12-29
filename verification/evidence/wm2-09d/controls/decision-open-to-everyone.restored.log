@@ -1,0 +1,9 @@
+control: decision-open-to-everyone
+stage: restored
+test: tests.evaluation.test_world_bundle.DossierTest.test_a_reader_without_the_system_of_the_decision_sees_nothing_of_it
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.015s
+
+OK

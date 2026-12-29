@@ -1,0 +1,9 @@
+control: revoked-grant-still-counts
+stage: restored
+test: tests.evaluation.test_world_bundle.OpenTest.test_every_shared_case_is_answered_as_the_publisher_wrote_it
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK

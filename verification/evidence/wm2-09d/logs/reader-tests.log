@@ -1,0 +1,71 @@
+check: WM2-PROJ-04/reader-tests
+revision: 0ec4211ca0f8774cdc6f6919d2e75a8a23b1ff74
+command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py
+exit code: 0
+--- stdout ---
+
+--- stderr ---
+test_a_name_keeps_the_underscore_beside_a_digit (tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit) ... ok
+test_a_number_cut_into_runs_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_into_runs_stays_one_number) ... ok
+test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) ... ok
+test_a_passage_is_found_in_each_format (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_found_in_each_format) ... ok
+test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) ... ok
+test_a_passage_without_a_letter_or_digit_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_without_a_letter_or_digit_is_not_found) ... ok
+test_a_remark_in_a_table_is_read_as_text (tests.contracts.test_document_text.DocumentTextTest.test_a_remark_in_a_table_is_read_as_text) ... ok
+test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused)
+Each of these can make a person see something else than the plain text says. ... ok
+test_another_number_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_another_number_is_not_found) ... ok
+test_bytes_of_another_format_raise_one_of_the_named_errors (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_raise_one_of_the_named_errors) ... invalid pdf header: b'\xff\xfe no'
+EOF marker not found
+ok
+test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) ... ok
+test_only_headings_and_paragraphs_of_a_page_are_read (tests.contracts.test_document_text.DocumentTextTest.test_only_headings_and_paragraphs_of_a_page_are_read) ... ok
+test_spaces_and_line_breaks_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_spaces_and_line_breaks_may_differ) ... ok
+test_there_is_a_document_for_each_reader (tests.contracts.test_document_text.DocumentTextTest.test_there_is_a_document_for_each_reader) ... ok
+test_what_a_match_does_not_say (tests.contracts.test_document_text.DocumentTextTest.test_what_a_match_does_not_say)
+These two are the limits that the module names. ... ok
+test_what_a_subtitle_compares_is_read (tests.contracts.test_document_text.DocumentTextTest.test_what_a_subtitle_compares_is_read) ... ok
+test_the_command_can_keep_what_it_read_to_itself (tests.evaluation.test_world_bundle.CommandTest.test_the_command_can_keep_what_it_read_to_itself) ... ok
+test_the_command_counts_what_each_role_may_read (tests.evaluation.test_world_bundle.CommandTest.test_the_command_counts_what_each_role_may_read) ... ok
+test_the_command_says_why_it_refuses (tests.evaluation.test_world_bundle.CommandTest.test_the_command_says_why_it_refuses) ... ok
+test_no_bundle_is_committed (tests.evaluation.test_world_bundle.CopiedDataTest.test_no_bundle_is_committed) ... ok
+test_the_reader_names_nothing_of_the_publisher (tests.evaluation.test_world_bundle.CopiedDataTest.test_the_reader_names_nothing_of_the_publisher) ... ok
+test_a_claim_that_the_reader_may_not_see_is_left_out_and_named (tests.evaluation.test_world_bundle.DossierTest.test_a_claim_that_the_reader_may_not_see_is_left_out_and_named) ... ok
+test_a_reader_without_the_system_of_the_decision_sees_nothing_of_it (tests.evaluation.test_world_bundle.DossierTest.test_a_reader_without_the_system_of_the_decision_sees_nothing_of_it) ... ok
+test_a_changed_copy_of_the_reader_is_refused (tests.evaluation.test_world_bundle.LockfileTest.test_a_changed_copy_of_the_reader_is_refused) ... ok
+test_a_pinned_digest_is_returned (tests.evaluation.test_world_bundle.LockfileTest.test_a_pinned_digest_is_returned) ... ok
+test_another_format_is_refused (tests.evaluation.test_world_bundle.LockfileTest.test_another_format_is_refused) ... ok
+test_the_committed_lockfile_is_sound (tests.evaluation.test_world_bundle.LockfileTest.test_the_committed_lockfile_is_sound) ... ok
+test_a_bundle_with_a_case_that_this_reader_fails_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_bundle_with_a_case_that_this_reader_fails_is_refused) ... ok
+test_a_forbidden_word_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_forbidden_word_is_refused) ... ok
+test_a_manifest_that_is_not_the_pinned_one_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_manifest_that_is_not_the_pinned_one_is_refused) ... ok
+test_a_missing_or_an_added_file_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_a_missing_or_an_added_file_is_refused) ... ok
+test_a_part_that_is_not_there_is_named (tests.evaluation.test_world_bundle.OpenTest.test_a_part_that_is_not_there_is_named) ... ok
+test_a_sound_bundle_is_opened (tests.evaluation.test_world_bundle.OpenTest.test_a_sound_bundle_is_opened) ... ok
+test_every_shared_case_is_answered_as_the_publisher_wrote_it (tests.evaluation.test_world_bundle.OpenTest.test_every_shared_case_is_answered_as_the_publisher_wrote_it) ... ok
+test_one_changed_byte_is_refused (tests.evaluation.test_world_bundle.OpenTest.test_one_changed_byte_is_refused) ... ok
+test_the_months_that_are_kept_back_are_refused (tests.evaluation.test_world_bundle.OpenTest.test_the_months_that_are_kept_back_are_refused) ... ok
+test_a_cutoff_that_is_no_instant_is_an_error (tests.evaluation.test_world_bundle.ReaderTest.test_a_cutoff_that_is_no_instant_is_an_error) ... ok
+test_a_denial_wins (tests.evaluation.test_world_bundle.ReaderTest.test_a_denial_wins) ... ok
+test_a_document_counts_from_the_moment_it_was_ingested (tests.evaluation.test_world_bundle.ReaderTest.test_a_document_counts_from_the_moment_it_was_ingested) ... ok
+test_a_document_without_a_system_is_open_to_nobody (tests.evaluation.test_world_bundle.ReaderTest.test_a_document_without_a_system_is_open_to_nobody) ... ok
+test_a_grant_counts_only_while_it_is_in_force (tests.evaluation.test_world_bundle.ReaderTest.test_a_grant_counts_only_while_it_is_in_force) ... ok
+test_a_reader_needs_every_system_of_a_document (tests.evaluation.test_world_bundle.ReaderTest.test_a_reader_needs_every_system_of_a_document) ... ok
+test_the_older_filter_of_this_repository_uses_the_same_moment (tests.evaluation.test_world_bundle.ReaderTest.test_the_older_filter_of_this_repository_uses_the_same_moment) ... ok
+test_a_document_that_cannot_be_read (tests.evaluation.test_world_bundle.RefusedRecordTest.test_a_document_that_cannot_be_read) ... ok
+test_a_document_that_does_not_fit_its_file (tests.evaluation.test_world_bundle.RefusedRecordTest.test_a_document_that_does_not_fit_its_file) ... ok
+test_a_dossier_that_tells_too_much (tests.evaluation.test_world_bundle.RefusedRecordTest.test_a_dossier_that_tells_too_much) ... ok
+test_a_passage_that_its_document_does_not_hold (tests.evaluation.test_world_bundle.RefusedRecordTest.test_a_passage_that_its_document_does_not_hold) ... ok
+test_a_record_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_a_record_of_another_shape) ... ok
+test_an_access_rule_of_another_shape (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_access_rule_of_another_shape) ... ok
+test_an_evidence_item_that_does_not_fit_its_document (tests.evaluation.test_world_bundle.RefusedRecordTest.test_an_evidence_item_that_does_not_fit_its_document) ... ok
+test_artifact_and_dataset_manifest_builders_enforce_sha256_and_isolation (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_artifact_and_dataset_manifest_builders_enforce_sha256_and_isolation) ... ok
+test_as_of_filter_excludes_hidden_and_post_cutoff_evidence (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_as_of_filter_excludes_hidden_and_post_cutoff_evidence) ... ok
+test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes) ... ok
+test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 0.928s
+
+OK
+

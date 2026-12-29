@@ -1,0 +1,26 @@
+control: delivered-document-shown-too-early
+stage: changed
+test: tests.evaluation.test_world_bundle.OpenTest.test_every_shared_case_is_answered_as_the_publisher_wrote_it
+exit: 1
+F
+======================================================================
+FAIL: test_every_shared_case_is_answered_as_the_publisher_wrote_it (tests.evaluation.test_world_bundle.OpenTest.test_every_shared_case_is_answered_as_the_publisher_wrote_it)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_world_bundle.py", line 205, in test_every_shared_case_is_answered_as_the_publisher_wrote_it
+    self.assertEqual(consumer.vector_problems(json.loads(VECTORS.read_bytes()), answer), [])
+AssertionError: Lists differ: ["VIS-03: 'VISIBLE', and 'DELIVERED_NOT_IN[142 chars]ted"] != []
+
+First list contains 3 additional elements.
+First extra element 0:
+"VIS-03: 'VISIBLE', and 'DELIVERED_NOT_INGESTED' is expected"
+
++ []
+- ["VIS-03: 'VISIBLE', and 'DELIVERED_NOT_INGESTED' is expected",
+-  "VIS-04: 'VISIBLE', and 'DELIVERED_NOT_INGESTED' is expected",
+-  "VIS-05: 'VISIBLE', and 'DELIVERED_NOT_INGESTED' is expected"]
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)

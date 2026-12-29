@@ -1,0 +1,9 @@
+control: remark-inside-a-quoted-cell
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_remark_in_a_table_is_read_as_text
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

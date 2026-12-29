@@ -1,0 +1,9 @@
+control: forbidden-word-accepted
+stage: restored
+test: tests.evaluation.test_world_bundle.OpenTest.test_a_forbidden_word_is_refused
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+OK

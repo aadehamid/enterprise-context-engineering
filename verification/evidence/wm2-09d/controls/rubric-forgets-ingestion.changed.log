@@ -1,0 +1,17 @@
+control: rubric-forgets-ingestion
+stage: changed
+test: tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes
+exit: 1
+F
+======================================================================
+FAIL: test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/evaluation/test_ece_runtime_and_rubric.py", line 350, in test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes
+    self.assertFalse(late_score["passed"])
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

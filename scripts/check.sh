@@ -21,4 +21,19 @@ uv run --no-project \
   python3 -m unittest -v tests/contracts/test_ece_schemas.py tests/evaluation/test_ece_runtime_and_rubric.py tests/evaluation/test_bundle_runner.py
 
 echo
+echo "== Evidence of a pinned world bundle =="
+uv run --no-project \
+  --with jsonschema==4.23.0 \
+  --with referencing==0.36.2 \
+  --with rfc3339-validator==0.1.4 \
+  --with pypdf==7.4.2 \
+  python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py
+uv run --no-project \
+  --with jsonschema==4.23.0 \
+  --with referencing==0.36.2 \
+  --with rfc3339-validator==0.1.4 \
+  --with pypdf==7.4.2 \
+  python3 scripts/world_bundle_controls.py
+
+echo
 echo "All checks passed."
