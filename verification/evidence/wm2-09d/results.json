@@ -2,21 +2,21 @@
  "format": "verification-results/1",
  "runs": {
   "WM2-PROJ-04/reader-tests": {
-   "revision": "49c8124fd194c2cfd778d12b54b39ce74769f048",
-   "fingerprint": "8195d6fe5d71f50371454d6a29e947b6427c8a2f9ab22076a5e6868379579e29",
+   "revision": "38d756270e30a637d4ddae40bcd0fe8659203374",
+   "fingerprint": "06d61ca786b85e443223045e08471652fac648bfc8ad175236f1a0b0717c5e89",
    "outcome": "TESTED",
-   "detail": "Exit 0. 56 tests ran and passed.",
+   "detail": "Exit 0. 54 tests ran and passed.",
    "execution": {
     "tool": "Python unittest",
-    "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
+    "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2, python-docx 1.2.0, python-pptx 1.0.2, openpyxl 3.1.5",
     "runtime": "CPython 3.12.13",
-    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py",
-    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py",
+    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py",
+    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py",
     "fresh": true,
     "artifacts": [
      {
       "path": "logs/reader-tests.log",
-      "sha256": "641f34b7a984cdbf11e2f47e5e45d2caa74ec1a6f816d44e59476141986c5414"
+      "sha256": "70d40c779b55323131b919e2c4462bc46e4b5490856051d0be5b6925aba10a24"
      }
     ]
    },
@@ -30,30 +30,30 @@
     },
     "rerun": {
      "path": "controls/changed-byte-accepted.restored.log",
-     "sha256": "7f34775fdc032e4ef9da4119b70ad03e269a93534b4ca99e3812fd80b8be1afa"
+     "sha256": "9684d855837361fc314caf5e2464c0a38887762ce3e363fa5efc52b16a915a44"
     }
    }
   },
   "WM2-PROJ-04/negative-controls": {
-   "revision": "49c8124fd194c2cfd778d12b54b39ce74769f048",
-   "fingerprint": "d46f828603d833fc95614d6f455645c4cd4f6f532c6a744e6a02d3bee9368383",
+   "revision": "38d756270e30a637d4ddae40bcd0fe8659203374",
+   "fingerprint": "d91fce375426780f86e3fc9135c04dae63d858609940981efa866afe77369288",
    "outcome": "TESTED",
-   "detail": "Exit 0. 38 of 38 changes were noticed, and each test passed again after the change was undone. The folder controls holds both logs of each control.",
+   "detail": "Exit 0. 42 of 42 changes were noticed, and each test passed again after the change was undone. The folder controls holds both logs of each control.",
    "execution": {
     "tool": "scripts/world_bundle_controls.py",
-    "version": "the committed revision of the script, with jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
+    "version": "the committed revision of the script, with jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2, python-docx 1.2.0, python-pptx 1.0.2, openpyxl 3.1.5",
     "runtime": "CPython 3.12.13",
-    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <folder>",
-    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <logs>/controls",
+    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 scripts/world_bundle_controls.py --logs <folder>",
+    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 scripts/world_bundle_controls.py --logs <logs>/controls",
     "fresh": true,
     "artifacts": [
      {
       "path": "logs/negative-controls.log",
-      "sha256": "60900efe3a2034c844a9355cf8d773fb9b269b0378e2a0a2cf2903a7dab69752"
+      "sha256": "061f04ce43b448e9d0cee98b635d8241e925a5f97bb175de77121d496a51f168"
      },
      {
       "path": "controls/added-file-accepted.changed.log",
-      "sha256": "53d074cc395b55e3f2967f276e7860189d7eb2bbd7dea5e749961534ae5fb94a"
+      "sha256": "2329484cbabf618ef8cc1a439ce0c6fd837ab649437f4a00e47dc0cd6aeb5d6a"
      },
      {
       "path": "controls/added-file-accepted.restored.log",
@@ -73,7 +73,23 @@
      },
      {
       "path": "controls/backdated-grant-counts-too-early.restored.log",
-      "sha256": "df90809a1796351cf69c42c85102b327c3b7db6f23e0d780c353f39d5261d2cf"
+      "sha256": "89c4f7e32ce36838c817ace7adc364a3490dc6b0bf467f2330d32636e9c3b17e"
+     },
+     {
+      "path": "controls/cell-of-a-page-stands-alone.changed.log",
+      "sha256": "1c1a0ae4d0579a568c6aa6de9a793e9d6fbe569f992373bd27fdc9e371b07370"
+     },
+     {
+      "path": "controls/cell-of-a-page-stands-alone.restored.log",
+      "sha256": "50c1e9c83eb3db792b073a2e1bbed651fa076e937f43ad7fd88fe7c36297a81c"
+     },
+     {
+      "path": "controls/cell-stands-alone.changed.log",
+      "sha256": "43e5725778d94a941712386bbafc23d25fab31c6a4b5a8b9bff18423757bd964"
+     },
+     {
+      "path": "controls/cell-stands-alone.restored.log",
+      "sha256": "35656d91a57a24921dce1d84d0ca265fdc930c237d3940f8a89005da51836df4"
      },
      {
       "path": "controls/changed-byte-accepted.changed.log",
@@ -81,43 +97,43 @@
      },
      {
       "path": "controls/changed-byte-accepted.restored.log",
-      "sha256": "7f34775fdc032e4ef9da4119b70ad03e269a93534b4ca99e3812fd80b8be1afa"
+      "sha256": "9684d855837361fc314caf5e2464c0a38887762ce3e363fa5efc52b16a915a44"
      },
      {
       "path": "controls/changed-manifest-accepted.changed.log",
-      "sha256": "1c3e0e0c3adfc0be79348ae5cab40d5b19837930e8daacea12507507faa36871"
+      "sha256": "fbcf38bcf71eee0ee2670b194bb522ffbb23ffd6a94979ebebeaa7a64a7583c2"
      },
      {
       "path": "controls/changed-manifest-accepted.restored.log",
-      "sha256": "5c41581fc1bf0f7ea6110753f2eeee0413b0d748db6dbd112630ec3d66354fae"
+      "sha256": "7dcd465e46fd24021fe14d972e76fb25b704a0ffc77533680722454226c5ea70"
      },
      {
       "path": "controls/claim-shown-without-its-document.changed.log",
-      "sha256": "75799d1cb1a8878af3a63e0a30ce6710ad111086adf4044cca119f8c6407020f"
+      "sha256": "1e0ea2633f7e5cf34276f75d1834b10f137b503407f2007e7174bb523179ef56"
      },
      {
       "path": "controls/claim-shown-without-its-document.restored.log",
-      "sha256": "5f36475d8267cbcfc215a3ba9218bdc1df6b5d4767e13c2d03b69f42525e7068"
+      "sha256": "3c565e070fbc8a1b34412046dbf2837d7de65498d3849c3d142fdaa400ac0ac4"
      },
      {
       "path": "controls/contradiction-accepted.changed.log",
-      "sha256": "51dedc9df474b4c44fe93bf5a5da26e2a591e57d22fe0673824139551dbe2999"
+      "sha256": "d3d68850558176305db92ce018a628662d48a3064617b027c74b842415c5256e"
      },
      {
       "path": "controls/contradiction-accepted.restored.log",
-      "sha256": "312ded6f7de059b33572b2d9ee3bddc3406bd3d3c4e4f3d8c92881e396163898"
+      "sha256": "ca022b7d37ce6369b989c683d96243c579f31a8a3b163359e32d82333e04b289"
      },
      {
-      "path": "controls/cue-without-a-time-read.changed.log",
-      "sha256": "60fe2e716e1b2cce4590ce54b47b0d2cbadca0ebc0548294f8b1625810b25020"
+      "path": "controls/cue-of-another-form-passed-over.changed.log",
+      "sha256": "5941d9f03e1042ee7af000db193cbec3d0deaf53027be33e4ed2bd62fe05c08c"
      },
      {
-      "path": "controls/cue-without-a-time-read.restored.log",
-      "sha256": "d2d640e752800d9ac66a7d3b1a09d57781e49e16ab043aa3416f8b60c4dd1d1f"
+      "path": "controls/cue-of-another-form-passed-over.restored.log",
+      "sha256": "b041de5b1ff27edea1bb9817329130af6311e3bb1b38cea7101c70030a5cbc5e"
      },
      {
       "path": "controls/cut-passage-accepted.changed.log",
-      "sha256": "e3aa73c543241365e848709856d479cffd56b88f6069809199a29c7ce410a52b"
+      "sha256": "d2052b9a6458cbe437b022fa10fe3c2e16c9fea75d24986c459a979142034d34"
      },
      {
       "path": "controls/cut-passage-accepted.restored.log",
@@ -137,7 +153,7 @@
      },
      {
       "path": "controls/decision-open-to-everyone.restored.log",
-      "sha256": "e0cc74f60cab38edfd0c2731e3d71c6630e0912edb55f0e2bc8edabb651d27d1"
+      "sha256": "72a55f54708eddccfb3c9488d175a2d3a9cb6aea2ed8b15dfc7eeaa2ff29c806"
      },
      {
       "path": "controls/delivered-document-shown-too-early.changed.log",
@@ -145,7 +161,7 @@
      },
      {
       "path": "controls/delivered-document-shown-too-early.restored.log",
-      "sha256": "781668c772d315fc53f2600f16e46d979d56d2e9a45ca8c1234f376660a4d5f2"
+      "sha256": "7a0aef7f74a15b232da6c9a65cc0ae8335b8c3b6bfda8b82ff6b5e6ce5aac339"
      },
      {
       "path": "controls/document-without-a-system-open.changed.log",
@@ -157,19 +173,19 @@
      },
      {
       "path": "controls/dossier-after-the-bundle-accepted.changed.log",
-      "sha256": "c67a14528c20688a60fe82608a78e347be137bbafb898a27524478a6f6b4a7e0"
+      "sha256": "7670760eb2bcdf8703d045232d0af2b12f5b8b29bcc8eaccb3d222646704755b"
      },
      {
       "path": "controls/dossier-after-the-bundle-accepted.restored.log",
-      "sha256": "19adfc6c8862c35e22c44484ffbfeb2f770c550a195841745cf041d2f3fdd96b"
+      "sha256": "559f4590db2f916f74cf878d240adb5ba4e792e9290166825502f9d776df2f9a"
      },
      {
-      "path": "controls/element-inside-a-paragraph-read.changed.log",
-      "sha256": "5464e5ae2bd3c94287e7649723d3ca60724219225ba30f79c3b2122b6957df68"
+      "path": "controls/empty-passage-matches.changed.log",
+      "sha256": "564210b726a6e96791f8fc28a7239c720befbfe1dd35693586d523bf1ba0dfcb"
      },
      {
-      "path": "controls/element-inside-a-paragraph-read.restored.log",
-      "sha256": "614b7ac48230426ad2562b04dc52233e1a9b03464c1a8d6459ac53dc7054c4fc"
+      "path": "controls/empty-passage-matches.restored.log",
+      "sha256": "aa1c54d3474d16bec63f7e308c919f9dc0fbc7ddf370872c83b331aa80c414d3"
      },
      {
       "path": "controls/expired-grant-still-counts.changed.log",
@@ -181,19 +197,27 @@
      },
      {
       "path": "controls/forbidden-word-accepted.changed.log",
-      "sha256": "8819ac09e9f05defeed8718c947c5e9e00b27b95011249c4cdc89061028aaac4"
+      "sha256": "f5bffe6b84d5bac197ef73d2d60c2e55cf16c174e944b34d91a0c0ff736326b9"
      },
      {
       "path": "controls/forbidden-word-accepted.restored.log",
-      "sha256": "5d4cee76c8a64f4968321874dc75116abc5013dc1d1dd2d95e683fae46097250"
+      "sha256": "5577ba9ce98f71e118239f4f6e47f8998ef0589064c62ab130aa9064f68e1721"
      },
      {
       "path": "controls/group-of-a-number-matches.changed.log",
-      "sha256": "d56e7155b87484c590aebebacadb1f91e91f4358ac1f307ea3de3e7b9faac692"
+      "sha256": "e9f3e7f87a8e3e1af6a16d1617705dd9ab2440a86cb1253aca244d3fdc18855e"
      },
      {
       "path": "controls/group-of-a-number-matches.restored.log",
-      "sha256": "a6cf7f46a1596552d9a40b77d8aa55aff1cb804e176927746278a36e469785f0"
+      "sha256": "72d00b6e7240898e7c0cd47fb56e3b2c040d5945e60ec1b5479c1f6bd8776c06"
+     },
+     {
+      "path": "controls/group-of-shapes-passed-over.changed.log",
+      "sha256": "47dfd5224485d2d947547a98d4bb40c50f1b96612d0dae57abcd6a2c3cac3f9a"
+     },
+     {
+      "path": "controls/group-of-shapes-passed-over.restored.log",
+      "sha256": "a3bf18d5b128e3a6b609a860e8815ca4306fe0d6d1b8ef99624dd84ee9a40a65"
      },
      {
       "path": "controls/kept-back-months-opened.changed.log",
@@ -205,51 +229,51 @@
      },
      {
       "path": "controls/later-evidence-cited.changed.log",
-      "sha256": "72aff846c6b9d7101734f3a10576cec52698127e617b5d194b2e0f6973d94bf8"
+      "sha256": "feb2270f8bf769198e4f025f45528b9991017b00f626410bd9ab5f8e7b5883d5"
      },
      {
       "path": "controls/later-evidence-cited.restored.log",
-      "sha256": "00d3b53651128c5e9c017bbacf16bfed580b306ae59f95ed554470e1b3008735"
+      "sha256": "9e8a1d5eb6814d39597a6f13cf2a62e5e6231386c95c7a641e754514e48f5e66"
      },
      {
       "path": "controls/letter-case-ignored.changed.log",
-      "sha256": "4ccf8e79078efd72f1dab99eb09e8f8e124b98d28f223170030301238edd1c1d"
+      "sha256": "d432d557ce8dc179c21f12df71d7c44195d9d2ef9b3628c2f9c281b737e75928"
      },
      {
       "path": "controls/letter-case-ignored.restored.log",
-      "sha256": "892ba46e969856662dd490a0aab3a0fc237474790cde277e79c5de8e79f21c5d"
+      "sha256": "7ef5c5cb8a085a8f6b284b81ed7c829a49dd8f3f18e6a1a1d9d5863248fdb209"
      },
      {
       "path": "controls/letters-of-a-text-count-as-roles.changed.log",
-      "sha256": "4a2ff71981de9b24adf07458a7ed73e95762be2b869d995f8caf741d7914d823"
+      "sha256": "31d6ed804a32b5f1fe5b47848d1d4cc30f13e4e337afb493f8aaebde4af09d9a"
      },
      {
       "path": "controls/letters-of-a-text-count-as-roles.restored.log",
-      "sha256": "4ace5758111c8c0b260d0bfdb720dbb96352f59c9c248430a7a355ef7bc6c21d"
+      "sha256": "99a8f356a12139f0b0300f606f98c814503b2b4fd129d28fbbc4f81becbfc21f"
+     },
+     {
+      "path": "controls/long-fraction-shown.changed.log",
+      "sha256": "ea5c808b43e1a42328c1e9164671a89a1fff842c7b3a375bac6592614eac08f5"
+     },
+     {
+      "path": "controls/long-fraction-shown.restored.log",
+      "sha256": "ca112afd1afb42143d28c8d29d7f59a3032a1c196ddf2faa759a088335e624e4"
      },
      {
       "path": "controls/misshapen-access-rule-accepted.changed.log",
-      "sha256": "2cb7d6e3e1653bfc4895565eaeecad401e6d6b8ec41958e4b4aaf6cef5453dba"
+      "sha256": "bfbd9c09b5fe4626b9cc65ac77eb272a97337ab24191125c286539e3c771c7f4"
      },
      {
       "path": "controls/misshapen-access-rule-accepted.restored.log",
-      "sha256": "81d7577791ff1ac73766e135266850d774c96c428b45a77331f5937dc4838779"
+      "sha256": "51c7216767d41d7a8c796cedf6bb1f7f00b13d19b171b00b9ce0435bc40efb96"
      },
      {
       "path": "controls/misshapen-grant-accepted.changed.log",
-      "sha256": "efcdf92a690e39f0fc9b61228e5cf4224194d58596b622d22c3372958cb4b841"
+      "sha256": "cf5551bb9340ee483f8e299ce50660247a127b679b5d088fcc2888cc6eb30b09"
      },
      {
       "path": "controls/misshapen-grant-accepted.restored.log",
       "sha256": "f8c02818c60ad81dedf0ac4d786576d4def8980747f113c56fa9fb8b87d0159d"
-     },
-     {
-      "path": "controls/name-splits-a-number.changed.log",
-      "sha256": "8e60ffc60fda2ba0f73ce2d5f4c64308f2372cfaa5e33b089731a75506032697"
-     },
-     {
-      "path": "controls/name-splits-a-number.restored.log",
-      "sha256": "04acea60ffb61fbbc033c0148f5036a8bb5a8b894d2cbf71f1d0111f04f4c5f0"
      },
      {
       "path": "controls/older-filter-forgets-ingestion.changed.log",
@@ -257,7 +281,7 @@
      },
      {
       "path": "controls/older-filter-forgets-ingestion.restored.log",
-      "sha256": "41ac76f4ac118c52e4e58811d4d09e0d51bbd5930d021418f33f7a295247dde3"
+      "sha256": "18aec71e4f927a9b145f007c58309dd417b1c7c94f78e233628c152412b1659e"
      },
      {
       "path": "controls/one-system-is-enough.changed.log",
@@ -268,32 +292,24 @@
       "sha256": "17883e1635c0ee43808c6ff92a74fa5f035a86e363ea28b420c52c76bd36048b"
      },
      {
-      "path": "controls/part-of-a-number-matches.changed.log",
-      "sha256": "f94e9aa6a7d3499d45efae0a26131e6de862a90a0de5eea51e722242ed07278a"
+      "path": "controls/part-of-a-line-matches.changed.log",
+      "sha256": "3f4f990475ece9ae3454694563c11f7787faf7b938f5f5048ca783671bbbf54c"
      },
      {
-      "path": "controls/part-of-a-number-matches.restored.log",
-      "sha256": "76745865360feb6b4d9c46153b97b41b060e4042cc7c13d1425fbbc3c6d66c7a"
+      "path": "controls/part-of-a-line-matches.restored.log",
+      "sha256": "673d3134bf49aa4c15d56e61eb7a40085483e96bb1c9b19ea451d6f2a142f9d6"
      },
      {
-      "path": "controls/passage-across-two-blocks.changed.log",
-      "sha256": "81d06ceb2f192d7fc76bbb4b06138e6392a3d4fadda37cbaf459beb6d5c02707"
+      "path": "controls/pasted-list-forgotten.changed.log",
+      "sha256": "160dbf3f4f1c55f9d92545d215f6f8d99b054b3bb2a838e94b17d7b2cc8c9212"
      },
      {
-      "path": "controls/passage-across-two-blocks.restored.log",
-      "sha256": "b9960d4437a6d1ddd59e09f3d5431fc8b5c9137e149cfce5a7d69312d02de803"
-     },
-     {
-      "path": "controls/remark-inside-a-quoted-cell.changed.log",
-      "sha256": "a49d50394374d61fe1f7c77b1b2d045eff7f5c013436104f82253c5321f4326a"
-     },
-     {
-      "path": "controls/remark-inside-a-quoted-cell.restored.log",
-      "sha256": "c055a459b2f449f12ec313975aea6dbadc95616b44e689f01e059ff8234adaf0"
+      "path": "controls/pasted-list-forgotten.restored.log",
+      "sha256": "0687e60e98fdfe9bde25ba3bd5525af02b49bfbd9b89f5afa26e15395d124884"
      },
      {
       "path": "controls/revoked-grant-still-counts.changed.log",
-      "sha256": "96b15d02da1c21bee111ef24fc773044864424d975e3484041a4c3752c25887b"
+      "sha256": "23a0af6b9edeef05b5baf4c588fe2dc2bbb9b73064cd53ae896951927df7f43c"
      },
      {
       "path": "controls/revoked-grant-still-counts.restored.log",
@@ -308,12 +324,12 @@
       "sha256": "9c0e5fd26d49cee838de09c5ee757837f458e744a1130a3e89af06c3eeceecee"
      },
      {
-      "path": "controls/run-of-a-number-stands-alone.changed.log",
-      "sha256": "45e42f3f305e617929139c2afcb126e1afadbbac07bff2af71896a6e91aa5be4"
+      "path": "controls/script-shown.changed.log",
+      "sha256": "f5223c384676a0ed9a139abcbb721bdcb30b3dc435c73d1a81df822dec726ac3"
      },
      {
-      "path": "controls/run-of-a-number-stands-alone.restored.log",
-      "sha256": "e119a9b80a429ca1604646c901df5ca62254eda40a3084628508b70ee88cff41"
+      "path": "controls/script-shown.restored.log",
+      "sha256": "3b32d866b975a72473ed190784d45b6a36dddc3c342819f5b78802cf9138aadc"
      },
      {
       "path": "controls/shared-cases-not-asked.changed.log",
@@ -321,59 +337,75 @@
      },
      {
       "path": "controls/shared-cases-not-asked.restored.log",
-      "sha256": "185981cbc9f1e92e54e1270f63f709e9936f44b89caf864b7c3d93e490e74d00"
+      "sha256": "f3327e09a2bfb46ea79d87ab51ff6393ae15930112e78a940778da4a73189759"
      },
      {
-      "path": "controls/tag-inside-a-subtitle-read.changed.log",
-      "sha256": "20b1bddb0a6e33c5d0fe7cb860307d3561ea8f04b615f5118dc57cd68af6596b"
+      "path": "controls/sign-of-a-dot-kept.changed.log",
+      "sha256": "a83c409b930dadf7bf5b0dc229f58daafe2c8e72c54b5f6693597b1aca18fdfe"
      },
      {
-      "path": "controls/tag-inside-a-subtitle-read.restored.log",
-      "sha256": "dfe6deda073d260afd230505069102f9ada223f2a2ed84dc0a912e37d4fb3ded"
+      "path": "controls/sign-of-a-dot-kept.restored.log",
+      "sha256": "7f3f062f189cf50a4ef06bc33d2dfb0e0a609fc2c403fbf306d005e1154ef263"
      },
      {
-      "path": "controls/unknown-element-read.changed.log",
-      "sha256": "a8eb6e19d09af67e59e0520f1afe163ea235b9fa8ba1c9823f74e01ad5c238bf"
+      "path": "controls/subject-forgotten.changed.log",
+      "sha256": "4a4f293b40410c18dfbd434fef76175e6c065c5ae7776b71ef6a282f8c196390"
      },
      {
-      "path": "controls/unknown-element-read.restored.log",
-      "sha256": "6ce95be16b3fb28024c8affb42aa6a0be83112121ee8abbd19784579164352c2"
+      "path": "controls/subject-forgotten.restored.log",
+      "sha256": "2338cbda0d61987e4544a3a288efbe16c21e5ac3d1049f7436e504f0bbaa333f"
      },
      {
-      "path": "controls/unknown-namespace-read.changed.log",
-      "sha256": "0d18aa0572d686d614a0217a4d5fb95953670540d07ab0a484a6ce2ddc7689c3"
+      "path": "controls/time-of-a-cell-lost.changed.log",
+      "sha256": "b0deeed756c9a4cd95480ed7855da79ea4b4a7b4ae4970ea23066f29d6ed78fc"
      },
      {
-      "path": "controls/unknown-namespace-read.restored.log",
-      "sha256": "4fd1bb291614180411ca4ff3910cce47f2b03e574ebf3dcc7b100c5d506031bb"
+      "path": "controls/time-of-a-cell-lost.restored.log",
+      "sha256": "ad2d598497b04f2be2973238c04ed97a2ac1ac6934c3ae9e77a64ba2c3b24fab"
      },
      {
-      "path": "controls/workbook-with-styles-read.changed.log",
-      "sha256": "4585e5c3d1cfcc47c9a78dc9af40b7cc9b7796f38890a1fb9f03fa22c3f88f93"
+      "path": "controls/two-speakers-read.changed.log",
+      "sha256": "4f0c02ff389a1c8df674548545bdfce7ff16aef1ab0080012cfdc7afc6977700"
      },
      {
-      "path": "controls/workbook-with-styles-read.restored.log",
-      "sha256": "3e71c2538f2f84a1c1c9d315b95f38f65497876949039a548ee1e65e6cc483a6"
+      "path": "controls/two-speakers-read.restored.log",
+      "sha256": "30443029ec330e364706e8c90abbcd5eeebc34506762f3286e9b77ca02d43930"
+     },
+     {
+      "path": "controls/value-without-its-name.changed.log",
+      "sha256": "9cab4b27724aaeda409ed89cda6c241a3f207092b72e5d2150b7368fae39c879"
+     },
+     {
+      "path": "controls/value-without-its-name.restored.log",
+      "sha256": "2a3b63bdb483206c5bd862d2167fa2a6b39821fe1465fe63b15c868c6c599fed"
+     },
+     {
+      "path": "controls/wide-cell-twice.changed.log",
+      "sha256": "35d0b53ac29129be0988b84496ed9e5705c23945f3f802c20f8e93b75fdc37a8"
+     },
+     {
+      "path": "controls/wide-cell-twice.restored.log",
+      "sha256": "6d720169ce18587c04a3ec143ba83e76feb36e926a9856a4c5c645a1535387c7"
      }
     ]
    }
   },
   "WM2-PROJ-04/trial-bundle": {
-   "revision": "49c8124fd194c2cfd778d12b54b39ce74769f048",
-   "fingerprint": "c29598b2ae3f1bf6eae4cdafe11eac89bcf11f3303fd82b366323ef02b14b0f6",
+   "revision": "38d756270e30a637d4ddae40bcd0fe8659203374",
+   "fingerprint": "9158a7efbb1cfe929d19ce386239ae7cbd923cb6efb7d6d912416d2a7497d793",
    "outcome": "TESTED",
    "detail": "Exit 0. It checks every file, record and shared case and looks each quoted passage up in its document.",
    "execution": {
     "tool": "python3 scripts/open_world_bundle.py",
-    "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2",
+    "version": "jsonschema 4.23.0, referencing 0.36.2, rfc3339-validator 0.1.4, pypdf 7.4.2, python-docx 1.2.0, python-pptx 1.0.2, openpyxl 3.1.5",
     "runtime": "CPython 3.12.13",
-    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/open_world_bundle.py <bundle> --sha256 <digest of its manifest> --check-only",
-    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/open_world_bundle.py <bundle> --sha256 7faf62388fc2a4e86cad9bd36b3283bddc500153e35956b438048655b8ccf698 --check-only",
+    "configuration": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 scripts/open_world_bundle.py <bundle> --sha256 <digest of its manifest> --check-only",
+    "command": "uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 scripts/open_world_bundle.py <bundle> --sha256 9b1ea83ca636430a08fa2451ecdf0db64dc6ca98ac67d9f3001a51b2e7039a9a --check-only",
     "fresh": true,
     "artifacts": [
      {
       "path": "logs/trial-bundle.log",
-      "sha256": "bd7dd22d9bfd93f9e3e4a6d638306f0928741ad1040d43c0439d7ec76c45a353"
+      "sha256": "722a5883b2ec9d6947ded6f41575896e8f671de8d7f091439f6b45952a0a7e1e"
      }
     ]
    }

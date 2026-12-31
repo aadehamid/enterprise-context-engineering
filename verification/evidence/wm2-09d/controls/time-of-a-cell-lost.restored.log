@@ -1,0 +1,9 @@
+control: time-of-a-cell-lost
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_cell_is_read_as_a_person_sees_it
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.005s
+
+OK

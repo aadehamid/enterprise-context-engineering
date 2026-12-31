@@ -1,0 +1,17 @@
+control: sign-of-a-dot-kept
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_the_dot_of_a_list_in_a_pdf_is_read_as_a_dot
+exit: 1
+F
+======================================================================
+FAIL: test_the_dot_of_a_list_in_a_pdf_is_read_as_a_dot (tests.contracts.test_document_text.DocumentTextTest.test_the_dot_of_a_list_in_a_pdf_is_read_as_a_dot)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 181, in test_the_dot_of_a_list_in_a_pdf_is_read_as_a_dot
+    self.assertTrue(holds("pdf", pdf("\x7f 12.5 ft"), "\u2022 12.5 ft"))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.039s
+
+FAILED (failures=1)

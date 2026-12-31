@@ -1,0 +1,9 @@
+control: wide-cell-twice
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_row_of_a_table_is_one_line
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.055s
+
+OK

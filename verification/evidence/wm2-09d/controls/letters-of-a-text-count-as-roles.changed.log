@@ -19,6 +19,6 @@ First differing element 0:
 + ('DENY', 'DENY')
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.001s
+Ran 1 test in 0.002s
 
 FAILED (failures=1)

@@ -1,9 +1,0 @@
-control: name-splits-a-number
-stage: restored
-test: tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit
-exit: 0
-.
-----------------------------------------------------------------------
-Ran 1 test in 0.000s
-
-OK

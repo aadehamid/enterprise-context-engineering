@@ -1,0 +1,17 @@
+control: wide-cell-twice
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_row_of_a_table_is_one_line
+exit: 1
+F
+======================================================================
+FAIL: test_a_row_of_a_table_is_one_line (tests.contracts.test_document_text.DocumentTextTest.test_a_row_of_a_table_is_one_line)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 143, in test_a_row_of_a_table_is_one_line
+    self.assertTrue(holds("docx", docx(), "Total of all tanks"), "a cell that spans two columns stands once")
+AssertionError: False is not true : a cell that spans two columns stands once
+
+----------------------------------------------------------------------
+Ran 1 test in 0.056s
+
+FAILED (failures=1)

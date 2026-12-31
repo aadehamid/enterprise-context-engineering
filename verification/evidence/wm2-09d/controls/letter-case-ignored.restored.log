@@ -1,6 +1,6 @@
 control: letter-case-ignored
 stage: restored
-test: tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line
 exit: 0
 .
 ----------------------------------------------------------------------

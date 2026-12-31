@@ -1,0 +1,26 @@
+control: value-without-its-name
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_value_of_a_json_document_has_its_name
+exit: 1
+F
+======================================================================
+FAIL: test_a_value_of_a_json_document_has_its_name (tests.contracts.test_document_text.DocumentTextTest.test_a_value_of_a_json_document_has_its_name)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 156, in test_a_value_of_a_json_document_has_its_name
+    self.assertEqual(lines("json", raw), ["tank level: 12.5", "done: no", "two pumps"])
+AssertionError: Lists differ: ['12.5', 'no', 'two pumps'] != ['tank level: 12.5', 'done: no', 'two pumps']
+
+First differing element 0:
+'12.5'
+'tank level: 12.5'
+
+- ['12.5', 'no', 'two pumps']
++ ['tank level: 12.5', 'done: no', 'two pumps']
+?   ++++++++++++        ++++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

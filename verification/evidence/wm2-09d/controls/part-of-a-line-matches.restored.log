@@ -1,0 +1,9 @@
+control: part-of-a-line-matches
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

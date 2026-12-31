@@ -1,0 +1,9 @@
+control: two-speakers-read
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_subtitle_of_another_form_is_refused
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

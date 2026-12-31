@@ -1,0 +1,24 @@
+control: pasted-list-forgotten
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_chat_shows_what_was_pasted
+exit: 1
+F
+======================================================================
+FAIL: test_a_chat_shows_what_was_pasted (tests.contracts.test_document_text.DocumentTextTest.test_a_chat_shows_what_was_pasted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 162, in test_a_chat_shows_what_was_pasted
+    self.assertEqual(lines("chat_json", raw), ["See below", *expected])
+AssertionError: Lists differ: ['See below'] != ['See below', 'TK-9 | 12.5']
+
+Second list contains 1 additional elements.
+First extra element 1:
+'TK-9 | 12.5'
+
+- ['See below']
++ ['See below', 'TK-9 | 12.5']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

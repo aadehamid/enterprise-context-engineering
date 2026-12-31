@@ -1,0 +1,9 @@
+control: sign-of-a-dot-kept
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_the_dot_of_a_list_in_a_pdf_is_read_as_a_dot
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.034s
+
+OK

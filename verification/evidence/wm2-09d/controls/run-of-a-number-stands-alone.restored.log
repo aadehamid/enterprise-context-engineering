@@ -1,9 +1,0 @@
-control: run-of-a-number-stands-alone
-stage: restored
-test: tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_into_runs_stays_one_number
-exit: 0
-.
-----------------------------------------------------------------------
-Ran 1 test in 0.001s
-
-OK

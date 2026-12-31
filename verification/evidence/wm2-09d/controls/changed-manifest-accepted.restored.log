@@ -4,6 +4,6 @@ test: tests.evaluation.test_world_bundle.OpenTest.test_a_manifest_that_is_not_th
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.007s
+Ran 1 test in 0.008s
 
 OK
