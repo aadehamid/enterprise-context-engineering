@@ -3,9 +3,11 @@ from __future__ import annotations
 
 import io
 import json
+import sys
 import unittest
 from datetime import date, datetime
 from typing import Any
+from unittest import mock
 
 from docx import Document
 from openpyxl import Workbook
@@ -108,6 +110,14 @@ DOCUMENTS = {
 }
 
 
+def outcome(file_format: str, raw: bytes) -> str:
+    """Return the name of the error, so that every other end fails an assertion."""
+    try:
+        return str(lines(file_format, raw))
+    except Exception as error:
+        return type(error).__name__
+
+
 class DocumentTextTest(unittest.TestCase):
     def test_a_passage_is_found_in_each_format(self) -> None:
         self.assertEqual(set(DOCUMENTS), set(READERS))
@@ -180,13 +190,18 @@ class DocumentTextTest(unittest.TestCase):
     def test_the_dot_of_a_list_in_a_pdf_is_read_as_a_dot(self) -> None:
         self.assertTrue(holds("pdf", pdf("\x7f 12.5 ft"), "\u2022 12.5 ft"))
 
+    def test_a_missing_package_is_no_fault_of_the_document(self) -> None:
+        with mock.patch.dict(sys.modules, {"docx": None}):
+            self.assertEqual(outcome("docx", DOCUMENTS["docx"]), "ModuleNotFoundError")
+
     def test_bytes_of_another_format_are_unreadable(self) -> None:
         for file_format in READERS:
-            with self.subTest(file_format), self.assertRaises(Unreadable):
-                lines(file_format, b"\xff\xfe no document")
-        for file_format, raw in (("json", b"[1]"), ("chat_json", b"{}"), ("eml", b"Subject: a\n\nb"), ("doc", b"a")):
-            with self.subTest(file_format, raw=raw), self.assertRaises(Unreadable):
-                lines(file_format, raw)
+            with self.subTest(file_format):
+                self.assertEqual(outcome(file_format, b"\xff\xfe no document"), "Unreadable")
+        for file_format, raw in (("json", b"[1]"), ("chat_json", b"{}"), ("eml", b"Subject: a\n\nb"), ("doc", b"a"), ("chat_json", b'{"messages": [{"text": null}]}'), ("chat_json", b'{"messages": [{"text": 5}]}'),
+                                 ("eml", b"From: a\nSubject: b\nContent-Type: application/octet-stream\n\nc"), ("eml", b"From: a\nSubject: b\nContent-Type: message/rfc822\n\nSubject: c\n\nd")):
+            with self.subTest(file_format, raw=raw):
+                self.assertEqual(outcome(file_format, raw), "Unreadable")
 
 
 if __name__ == "__main__":

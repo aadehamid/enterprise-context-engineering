@@ -11,14 +11,18 @@ Only the kind and number of spaces may differ. ``$1,250`` is therefore not found
 
 The lines are built in the way in which the publisher builds them before it quotes. The README beside the
 lockfile names the publisher's own reader. The cells of a table row are joined by `` | ``, and a value of a JSON document is
-written as ``name: value``.
+written as ``name: value``. A row of a CSV file keeps its commas.
 
 What this check does not see:
 
 * It does not compare the place that the locator names. A passage that stands in another part of the same
   document is found.
 * It reads the text and not the look. A raised digit, a struck word or a hidden sheet is plain text here.
-* A cell with a formula gives the result that was stored with it. Nothing is calculated again.
+* A cell with a formula gives the result that was stored with it. Nothing is calculated again, and no script of
+  a page is run, so the figures of a chart are not read.
+* A number of a workbook, a JSON document or a pasted list is compared to four decimals, a time of a workbook to
+  the minute, and neither in the format in which the program shows it.
+* The headers, footers, notes and comments of an Office file and the names of speakers and senders are not read.
 """
 from __future__ import annotations
 
@@ -219,12 +223,11 @@ def _spaced(text: str) -> str:
 def lines(file_format: str, raw: bytes) -> list[str]:
     """Return the lines of a document that hold something, or raise ``Unreadable``."""
     try:
-        parts = READERS[file_format](raw)
-    except Unreadable:
+        return [line for part in READERS[file_format](raw) for line in map(_spaced, part.split("\n")) if line]
+    except (Unreadable, ImportError):  # A missing package is no fault of the document.
         raise
     except Exception as error:  # Each library has errors of its own for a broken file, and all of them mean the same here.
         raise Unreadable(f"{type(error).__name__}: {error}") from error
-    return [line for part in parts for line in map(_spaced, part.split("\n")) if line]
 
 
 def holds(file_format: str, raw: bytes, passage: str) -> bool:

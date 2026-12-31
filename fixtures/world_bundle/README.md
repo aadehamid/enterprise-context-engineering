@@ -7,7 +7,7 @@
 | `lock.json` | The version and manifest digest of the accepted bundle, and the digest of `pipelines/world_bundle_consumer.py` |
 | `parity_vectors.json` | The publisher's shared cases with their expected answers, copied without a change |
 
-No bundle has been released yet, so the lockfile pins none and the reader opens nothing without a digest. Nothing else in this repository uses the reader yet. `scripts/run_bundle_eval.py` reads another format.
+PPC keeps its releases in private storage. Nobody has chosen one for this repository yet, so the lockfile pins none and the reader opens nothing without a digest. Nothing else in this repository uses the reader yet. `scripts/run_bundle_eval.py` reads another format.
 
 ## What a reader sees
 
