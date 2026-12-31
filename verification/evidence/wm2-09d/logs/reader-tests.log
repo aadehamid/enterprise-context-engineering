@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/reader-tests
-revision: 38d756270e30a637d4ddae40bcd0fe8659203374
+revision: eb06776fa56f5833ed8f0c082f99a7d2d45c44a8
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py
 exit code: 0
 --- stdout ---
@@ -7,6 +7,7 @@ exit code: 0
 --- stderr ---
 test_a_cell_is_read_as_a_person_sees_it (tests.contracts.test_document_text.DocumentTextTest.test_a_cell_is_read_as_a_person_sees_it) ... ok
 test_a_chat_shows_what_was_pasted (tests.contracts.test_document_text.DocumentTextTest.test_a_chat_shows_what_was_pasted) ... ok
+test_a_missing_package_is_no_fault_of_the_document (tests.contracts.test_document_text.DocumentTextTest.test_a_missing_package_is_no_fault_of_the_document) ... ok
 test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line)
 A part of a line can say something else than the line. ... ok
 test_a_passage_is_found_in_each_format (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_found_in_each_format) ... ok
@@ -64,7 +65,7 @@ test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes (tes
 test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations) ... ok
 
 ----------------------------------------------------------------------
-Ran 54 tests in 0.969s
+Ran 55 tests in 1.073s
 
 OK
 

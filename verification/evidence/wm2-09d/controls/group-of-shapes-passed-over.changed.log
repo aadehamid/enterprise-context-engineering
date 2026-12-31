@@ -7,11 +7,11 @@ F
 FAIL: test_a_passage_is_found_in_each_format (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_found_in_each_format) [pptx]
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 117, in test_a_passage_is_found_in_each_format
+  File "<copy>/tests/contracts/test_document_text.py", line 127, in test_a_passage_is_found_in_each_format
     self.assertIn(PASSAGE, lines(file_format, raw))
 AssertionError: 'Tank level: 12.5 ft, checked at noon' not found in ['Tank | Level', 'TK-9 | 12.5 ft']
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.058s
+Ran 1 test in 0.054s
 
 FAILED (failures=1)

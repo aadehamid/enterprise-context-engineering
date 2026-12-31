@@ -4,6 +4,6 @@ test: tests.contracts.test_document_text.DocumentTextTest.test_the_dot_of_a_list
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.034s
+Ran 1 test in 0.032s
 
 OK

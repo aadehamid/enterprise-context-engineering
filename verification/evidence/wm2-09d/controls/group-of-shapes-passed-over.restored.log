@@ -4,6 +4,6 @@ test: tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_foun
 exit: 0
 .
 ----------------------------------------------------------------------
-Ran 1 test in 0.064s
+Ran 1 test in 0.058s
 
 OK

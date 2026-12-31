@@ -1,0 +1,11 @@
+control: body-that-is-no-text-ends-in-an-error
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable
+exit: 0
+invalid pdf header: b'\xff\xfe no'
+EOF marker not found
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+OK

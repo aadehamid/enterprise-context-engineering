@@ -1,0 +1,99 @@
+control: body-that-is-no-text-ends-in-an-error
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable
+exit: 1
+invalid pdf header: b'\xff\xfe no'
+EOF marker not found
+FFFFFFFF
+======================================================================
+FAIL: test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) [pdf]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 200, in test_bytes_of_another_format_are_unreadable
+    self.assertEqual(outcome(file_format, b"\xff\xfe no document"), "Unreadable")
+AssertionError: 'PdfStreamError' != 'Unreadable'
+- PdfStreamError
++ Unreadable
+
+
+======================================================================
+FAIL: test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) [docx]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 200, in test_bytes_of_another_format_are_unreadable
+    self.assertEqual(outcome(file_format, b"\xff\xfe no document"), "Unreadable")
+AssertionError: 'BadZipFile' != 'Unreadable'
+- BadZipFile
++ Unreadable
+
+
+======================================================================
+FAIL: test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) [pptx]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 200, in test_bytes_of_another_format_are_unreadable
+    self.assertEqual(outcome(file_format, b"\xff\xfe no document"), "Unreadable")
+AssertionError: 'BadZipFile' != 'Unreadable'
+- BadZipFile
++ Unreadable
+
+
+======================================================================
+FAIL: test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) [xlsx]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 200, in test_bytes_of_another_format_are_unreadable
+    self.assertEqual(outcome(file_format, b"\xff\xfe no document"), "Unreadable")
+AssertionError: 'BadZipFile' != 'Unreadable'
+- BadZipFile
++ Unreadable
+
+
+======================================================================
+FAIL: test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) [chat_json] (raw=b'{"messages": [{"text": null}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 204, in test_bytes_of_another_format_are_unreadable
+    self.assertEqual(outcome(file_format, raw), "Unreadable")
+AssertionError: 'AttributeError' != 'Unreadable'
+- AttributeError
++ Unreadable
+
+
+======================================================================
+FAIL: test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) [chat_json] (raw=b'{"messages": [{"text": 5}]}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 204, in test_bytes_of_another_format_are_unreadable
+    self.assertEqual(outcome(file_format, raw), "Unreadable")
+AssertionError: 'AttributeError' != 'Unreadable'
+- AttributeError
++ Unreadable
+
+
+======================================================================
+FAIL: test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) [eml] (raw=b'From: a\nSubject: b\nContent-Type: application/octet-stream\n\nc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 204, in test_bytes_of_another_format_are_unreadable
+    self.assertEqual(outcome(file_format, raw), "Unreadable")
+AssertionError: 'TypeError' != 'Unreadable'
+- TypeError
++ Unreadable
+
+
+======================================================================
+FAIL: test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) [eml] (raw=b'From: a\nSubject: b\nContent-Type: message/rfc822\n\nSubject: c\n\nd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 204, in test_bytes_of_another_format_are_unreadable
+    self.assertEqual(outcome(file_format, raw), "Unreadable")
+AssertionError: 'AttributeError' != 'Unreadable'
+- AttributeError
++ Unreadable
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.039s
+
+FAILED (failures=8)

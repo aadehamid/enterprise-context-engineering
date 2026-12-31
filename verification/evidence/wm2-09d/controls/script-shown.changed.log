@@ -7,7 +7,7 @@ F
 FAIL: test_only_the_visible_text_of_a_page_is_read (tests.contracts.test_document_text.DocumentTextTest.test_only_the_visible_text_of_a_page_is_read)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 178, in test_only_the_visible_text_of_a_page_is_read
+  File "<copy>/tests/contracts/test_document_text.py", line 188, in test_only_the_visible_text_of_a_page_is_read
     self.assertEqual(lines("plotly_html", raw), ["Level of TK-9", "12.5 ft", "at noon", "one", "two"])
 AssertionError: Lists differ: ['p {}var level = 12;', 'Level of TK-9', '12.5 ft', 'at noon', 'one', 'two'] != ['Level of TK-9', '12.5 ft', 'at noon', 'one', 'two']
 

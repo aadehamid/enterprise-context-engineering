@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/trial-bundle
-revision: 38d756270e30a637d4ddae40bcd0fe8659203374
+revision: eb06776fa56f5833ed8f0c082f99a7d2d45c44a8
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 scripts/open_world_bundle.py <bundle> --sha256 9b1ea83ca636430a08fa2451ecdf0db64dc6ca98ac67d9f3001a51b2e7039a9a --check-only
 exit code: 0
 --- stdout ---

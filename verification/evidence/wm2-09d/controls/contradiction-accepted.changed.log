@@ -13,6 +13,6 @@ Traceback (most recent call last):
 AssertionError: BundleRefused not raised
 
 ----------------------------------------------------------------------
-Ran 1 test in 0.056s
+Ran 1 test in 0.064s
 
 FAILED (failures=1)

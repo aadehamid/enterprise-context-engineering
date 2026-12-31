@@ -1,5 +1,5 @@
 check: WM2-PROJ-04/negative-controls
-revision: 38d756270e30a637d4ddae40bcd0fe8659203374
+revision: eb06776fa56f5833ed8f0c082f99a7d2d45c44a8
 command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 scripts/world_bundle_controls.py --logs <logs>/controls
 exit code: 0
 --- stdout ---
@@ -28,6 +28,8 @@ dossier-after-the-bundle-accepted: noticed, and passes again
 misshapen-access-rule-accepted: noticed, and passes again
 misshapen-grant-accepted: noticed, and passes again
 rubric-forgets-ingestion: noticed, and passes again
+missing-package-blamed-on-the-document: noticed, and passes again
+body-that-is-no-text-ends-in-an-error: noticed, and passes again
 part-of-a-line-matches: noticed, and passes again
 letter-case-ignored: noticed, and passes again
 group-of-a-number-matches: noticed, and passes again
@@ -45,7 +47,7 @@ subject-forgotten: noticed, and passes again
 script-shown: noticed, and passes again
 sign-of-a-dot-kept: noticed, and passes again
 group-of-shapes-passed-over: noticed, and passes again
-42 of 42 noticed
+44 of 44 noticed
 
 --- stderr ---
 

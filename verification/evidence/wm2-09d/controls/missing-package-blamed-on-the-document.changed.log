@@ -1,0 +1,20 @@
+control: missing-package-blamed-on-the-document
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_missing_package_is_no_fault_of_the_document
+exit: 1
+F
+======================================================================
+FAIL: test_a_missing_package_is_no_fault_of_the_document (tests.contracts.test_document_text.DocumentTextTest.test_a_missing_package_is_no_fault_of_the_document)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 195, in test_a_missing_package_is_no_fault_of_the_document
+    self.assertEqual(outcome("docx", DOCUMENTS["docx"]), "ModuleNotFoundError")
+AssertionError: 'Unreadable' != 'ModuleNotFoundError'
+- Unreadable
++ ModuleNotFoundError
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

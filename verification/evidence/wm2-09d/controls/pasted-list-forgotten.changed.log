@@ -7,7 +7,7 @@ F
 FAIL: test_a_chat_shows_what_was_pasted (tests.contracts.test_document_text.DocumentTextTest.test_a_chat_shows_what_was_pasted)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 162, in test_a_chat_shows_what_was_pasted
+  File "<copy>/tests/contracts/test_document_text.py", line 172, in test_a_chat_shows_what_was_pasted
     self.assertEqual(lines("chat_json", raw), ["See below", *expected])
 AssertionError: Lists differ: ['See below'] != ['See below', 'TK-9 | 12.5']
 
