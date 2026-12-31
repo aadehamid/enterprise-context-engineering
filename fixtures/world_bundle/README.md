@@ -25,11 +25,12 @@ An evidence item or a dossier that is labelled as a contradiction is refused. Wh
 
    ```bash
    uv run --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 \
-     --with pypdf==7.4.2 python3 scripts/open_world_bundle.py FOLDER --sha256 DIGEST
+     --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 \
+     python3 scripts/open_world_bundle.py FOLDER --sha256 DIGEST
    ```
 
    The script checks every file and every record, looks up each quoted passage in its document, and counts what each role may read. With `--check-only` it prints only that it accepted the bundle.
 
-   A page, a subtitle file, an e-mail or an Office file that uses an element the publisher did not use before is refused, and the message says what was found. Decide first how a person sees that element. Then add it to `pipelines/document_text.py` with a test.
+   A passage has to be one whole line of its document: a paragraph, a bullet, a table row or a subtitle. When the publisher starts to build its lines in another way, the script refuses the bundle and names the passage. Then compare `pipelines/document_text.py` with PPC's `generators/v2/rewrite/reading.py` and add a test.
 4. Write the version, both digests and a note into `lock.json`, and copy the bundle's `conformance/parity_vectors.json` here.
 5. Run `scripts/check.sh`.
