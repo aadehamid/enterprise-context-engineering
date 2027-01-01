@@ -28,7 +28,7 @@ from typing import Any, NamedTuple
 
 from pipelines import world_bundle_consumer as consumer
 from pipelines.context_engine import REPO_ROOT, ece_validator
-from pipelines.document_text import READERS, UNREADABLE, holds
+from pipelines.document_text import READERS, Unreadable, holds
 
 LOCKFILE = REPO_ROOT / "fixtures" / "world_bundle" / "lock.json"
 LOCK_VERSION = "world-bundle-lock/1"
@@ -244,8 +244,8 @@ class EvidenceWorld:
             document = self.documents[item["artifact_id"]]
             try:
                 found = holds(document.row["file_format"], document.raw, item["claim_text"])
-            except UNREADABLE as error:
-                raise _refuse(f"{item['artifact_id']} is no readable {document.row['file_format']} file: {error!r}") from error
+            except Unreadable as error:
+                raise _refuse(f"{item['artifact_id']} is no readable {document.row['file_format']} file: {error}") from error
             if not found:
                 raise _refuse(f"{name} quotes a text that its document does not hold")
 

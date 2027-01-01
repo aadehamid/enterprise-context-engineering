@@ -1,0 +1,9 @@
+control: script-shown
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_only_the_visible_text_of_a_page_is_read
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

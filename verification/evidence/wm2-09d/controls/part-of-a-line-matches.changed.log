@@ -1,0 +1,198 @@
+control: part-of-a-line-matches
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line
+exit: 1
+FFFFFFFFFFFFFFFFFFFFF
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [txt] (written='$1,250,000', quoted='$1,250')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [md] (written='$1,250,000', quoted='$1,250')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [csv] (written='$1,250,000', quoted='$1,250')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [txt] (written='12,500 bbl/d', quoted='500 bbl/d')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [md] (written='12,500 bbl/d', quoted='500 bbl/d')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [csv] (written='12,500 bbl/d', quoted='500 bbl/d')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [txt] (written='-12.5', quoted='12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [md] (written='-12.5', quoted='12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [csv] (written='-12.5', quoted='12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [txt] (written='(12.5) M', quoted='12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [md] (written='(12.5) M', quoted='12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [csv] (written='(12.5) M', quoted='12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [txt] (written='sulfur < 10 ppm', quoted='10 ppm')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [md] (written='sulfur < 10 ppm', quoted='10 ppm')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [csv] (written='sulfur < 10 ppm', quoted='10 ppm')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [txt] (written='Not approved', quoted='approved')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [md] (written='Not approved', quoted='approved')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [csv] (written='Not approved', quoted='approved')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [txt] (written='Level 12.5 ft', quoted='Level 12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [md] (written='Level 12.5 ft', quoted='Level 12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [csv] (written='Level 12.5 ft', quoted='Level 12.5')
+A part of a line can say something else than the line.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=21)

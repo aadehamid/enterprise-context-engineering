@@ -1,0 +1,9 @@
+control: pasted-list-forgotten
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_chat_shows_what_was_pasted
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

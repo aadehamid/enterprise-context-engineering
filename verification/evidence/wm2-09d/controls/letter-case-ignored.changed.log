@@ -1,30 +1,33 @@
 control: letter-case-ignored
 stage: changed
-test: tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line
 exit: 1
 FFF
 ======================================================================
-FAIL: test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) (written='10 mW', quoted='10 MW')
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [txt] (written='10 mW', quoted='10 MW')
+A part of a line can say something else than the line.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 109, in test_no_character_of_a_passage_may_differ
-    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
 AssertionError: True is not false
 
 ======================================================================
-FAIL: test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) (written='10Mb/s', quoted='10MB/s')
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [md] (written='10 mW', quoted='10 MW')
+A part of a line can say something else than the line.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 109, in test_no_character_of_a_passage_may_differ
-    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
 AssertionError: True is not false
 
 ======================================================================
-FAIL: test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) (written='Not approved', quoted='Approved')
+FAIL: test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line) [csv] (written='10 mW', quoted='10 MW')
+A part of a line can say something else than the line.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "<copy>/tests/contracts/test_document_text.py", line 109, in test_no_character_of_a_passage_may_differ
-    self.assertFalse(holds("txt", f"Value {written} end".encode(), quoted))
+  File "<copy>/tests/contracts/test_document_text.py", line 137, in test_a_passage_is_a_whole_line
+    self.assertFalse(holds(file_format, f"{written}\n".encode(), quoted))
 AssertionError: True is not false
 
 ----------------------------------------------------------------------

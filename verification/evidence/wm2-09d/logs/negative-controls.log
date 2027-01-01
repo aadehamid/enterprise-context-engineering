@@ -1,6 +1,6 @@
 check: WM2-PROJ-04/negative-controls
-revision: 49c8124fd194c2cfd778d12b54b39ce74769f048
-command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 scripts/world_bundle_controls.py --logs <logs>/controls
+revision: eb06776fa56f5833ed8f0c082f99a7d2d45c44a8
+command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 scripts/world_bundle_controls.py --logs <logs>/controls
 exit code: 0
 --- stdout ---
 delivered-document-shown-too-early: noticed, and passes again
@@ -28,20 +28,26 @@ dossier-after-the-bundle-accepted: noticed, and passes again
 misshapen-access-rule-accepted: noticed, and passes again
 misshapen-grant-accepted: noticed, and passes again
 rubric-forgets-ingestion: noticed, and passes again
-part-of-a-number-matches: noticed, and passes again
+missing-package-blamed-on-the-document: noticed, and passes again
+body-that-is-no-text-ends-in-an-error: noticed, and passes again
+part-of-a-line-matches: noticed, and passes again
 letter-case-ignored: noticed, and passes again
 group-of-a-number-matches: noticed, and passes again
-passage-across-two-blocks: noticed, and passes again
-run-of-a-number-stands-alone: noticed, and passes again
-unknown-element-read: noticed, and passes again
-unknown-namespace-read: noticed, and passes again
-tag-inside-a-subtitle-read: noticed, and passes again
-element-inside-a-paragraph-read: noticed, and passes again
-cue-without-a-time-read: noticed, and passes again
-workbook-with-styles-read: noticed, and passes again
-name-splits-a-number: noticed, and passes again
-remark-inside-a-quoted-cell: noticed, and passes again
-38 of 38 noticed
+empty-passage-matches: noticed, and passes again
+cell-stands-alone: noticed, and passes again
+wide-cell-twice: noticed, and passes again
+cell-of-a-page-stands-alone: noticed, and passes again
+time-of-a-cell-lost: noticed, and passes again
+long-fraction-shown: noticed, and passes again
+value-without-its-name: noticed, and passes again
+pasted-list-forgotten: noticed, and passes again
+two-speakers-read: noticed, and passes again
+cue-of-another-form-passed-over: noticed, and passes again
+subject-forgotten: noticed, and passes again
+script-shown: noticed, and passes again
+sign-of-a-dot-kept: noticed, and passes again
+group-of-shapes-passed-over: noticed, and passes again
+44 of 44 noticed
 
 --- stderr ---
 

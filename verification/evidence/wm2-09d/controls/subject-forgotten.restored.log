@@ -1,0 +1,9 @@
+control: subject-forgotten
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_the_subject_of_an_email_is_read
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK

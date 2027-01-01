@@ -1,0 +1,9 @@
+control: value-without-its-name
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_value_of_a_json_document_has_its_name
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

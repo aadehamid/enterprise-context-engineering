@@ -1,9 +1,0 @@
-control: passage-across-two-blocks
-stage: restored
-test: tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block
-exit: 0
-.
-----------------------------------------------------------------------
-Ran 1 test in 0.003s
-
-OK

@@ -1,0 +1,30 @@
+control: subject-forgotten
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_the_subject_of_an_email_is_read
+exit: 1
+F
+======================================================================
+FAIL: test_the_subject_of_an_email_is_read (tests.contracts.test_document_text.DocumentTextTest.test_the_subject_of_an_email_is_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 184, in test_the_subject_of_an_email_is_read
+    self.assertEqual(lines("eml", eml("Hello,\n\nall is well.\n")), ["Level report", "Hello,", "all is well."])
+AssertionError: Lists differ: ['Hello,', 'all is well.'] != ['Level report', 'Hello,', 'all is well.']
+
+First differing element 0:
+'Hello,'
+'Level report'
+
+Second list contains 1 additional elements.
+First extra element 2:
+'all is well.'
+
+- ['Hello,', 'all is well.']
++ ['Level report', 'Hello,', 'all is well.']
+?  ++++++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)

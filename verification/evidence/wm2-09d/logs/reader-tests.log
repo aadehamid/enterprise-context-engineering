@@ -1,31 +1,29 @@
 check: WM2-PROJ-04/reader-tests
-revision: 49c8124fd194c2cfd778d12b54b39ce74769f048
-command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py
+revision: eb06776fa56f5833ed8f0c082f99a7d2d45c44a8
+command: uv run --quiet --no-project --with jsonschema==4.23.0 --with referencing==0.36.2 --with rfc3339-validator==0.1.4 --with pypdf==7.4.2 --with python-docx==1.2.0 --with python-pptx==1.0.2 --with openpyxl==3.1.5 python3 -m unittest -v tests/contracts/test_document_text.py tests/evaluation/test_world_bundle.py tests/evaluation/test_ece_runtime_and_rubric.py
 exit code: 0
 --- stdout ---
 
 --- stderr ---
-test_a_name_keeps_the_underscore_beside_a_digit (tests.contracts.test_document_text.DocumentTextTest.test_a_name_keeps_the_underscore_beside_a_digit) ... ok
-test_a_number_cut_into_runs_stays_one_number (tests.contracts.test_document_text.DocumentTextTest.test_a_number_cut_into_runs_stays_one_number) ... ok
-test_a_number_is_compared_whole (tests.contracts.test_document_text.DocumentTextTest.test_a_number_is_compared_whole) ... ok
+test_a_cell_is_read_as_a_person_sees_it (tests.contracts.test_document_text.DocumentTextTest.test_a_cell_is_read_as_a_person_sees_it) ... ok
+test_a_chat_shows_what_was_pasted (tests.contracts.test_document_text.DocumentTextTest.test_a_chat_shows_what_was_pasted) ... ok
+test_a_missing_package_is_no_fault_of_the_document (tests.contracts.test_document_text.DocumentTextTest.test_a_missing_package_is_no_fault_of_the_document) ... ok
+test_a_passage_is_a_whole_line (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_a_whole_line)
+A part of a line can say something else than the line. ... ok
 test_a_passage_is_found_in_each_format (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_found_in_each_format) ... ok
-test_a_passage_lies_inside_one_block (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_lies_inside_one_block) ... ok
-test_a_passage_without_a_letter_or_digit_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_a_passage_without_a_letter_or_digit_is_not_found) ... ok
-test_a_remark_in_a_table_is_read_as_text (tests.contracts.test_document_text.DocumentTextTest.test_a_remark_in_a_table_is_read_as_text) ... ok
-test_an_element_that_ppc_does_not_write_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_an_element_that_ppc_does_not_write_is_refused)
-Each of these can make a person see something else than the plain text says. ... ok
-test_an_encrypted_part_and_an_unknown_compression_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_an_encrypted_part_and_an_unknown_compression_are_unreadable) ... ok
-test_another_number_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_another_number_is_not_found) ... ok
-test_bytes_of_another_format_raise_one_of_the_named_errors (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_raise_one_of_the_named_errors) ... invalid pdf header: b'\xff\xfe no'
+test_a_row_of_a_csv_file_is_quoted_as_it_stands (tests.contracts.test_document_text.DocumentTextTest.test_a_row_of_a_csv_file_is_quoted_as_it_stands) ... ok
+test_a_row_of_a_table_is_one_line (tests.contracts.test_document_text.DocumentTextTest.test_a_row_of_a_table_is_one_line) ... ok
+test_a_subtitle_is_read_without_its_speaker (tests.contracts.test_document_text.DocumentTextTest.test_a_subtitle_is_read_without_its_speaker) ... ok
+test_a_subtitle_of_another_form_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_a_subtitle_of_another_form_is_refused) ... ok
+test_a_value_of_a_json_document_has_its_name (tests.contracts.test_document_text.DocumentTextTest.test_a_value_of_a_json_document_has_its_name) ... ok
+test_an_empty_passage_is_not_found (tests.contracts.test_document_text.DocumentTextTest.test_an_empty_passage_is_not_found) ... ok
+test_bytes_of_another_format_are_unreadable (tests.contracts.test_document_text.DocumentTextTest.test_bytes_of_another_format_are_unreadable) ... invalid pdf header: b'\xff\xfe no'
 EOF marker not found
 ok
-test_no_character_of_a_passage_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_no_character_of_a_passage_may_differ) ... ok
-test_only_headings_and_paragraphs_of_a_page_are_read (tests.contracts.test_document_text.DocumentTextTest.test_only_headings_and_paragraphs_of_a_page_are_read) ... ok
-test_spaces_and_line_breaks_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_spaces_and_line_breaks_may_differ) ... ok
-test_there_is_a_document_for_each_reader (tests.contracts.test_document_text.DocumentTextTest.test_there_is_a_document_for_each_reader) ... ok
-test_what_a_match_does_not_say (tests.contracts.test_document_text.DocumentTextTest.test_what_a_match_does_not_say)
-These two are the limits that the module names. ... ok
-test_what_a_subtitle_compares_is_read (tests.contracts.test_document_text.DocumentTextTest.test_what_a_subtitle_compares_is_read) ... ok
+test_only_the_visible_text_of_a_page_is_read (tests.contracts.test_document_text.DocumentTextTest.test_only_the_visible_text_of_a_page_is_read) ... ok
+test_spaces_may_differ (tests.contracts.test_document_text.DocumentTextTest.test_spaces_may_differ) ... ok
+test_the_dot_of_a_list_in_a_pdf_is_read_as_a_dot (tests.contracts.test_document_text.DocumentTextTest.test_the_dot_of_a_list_in_a_pdf_is_read_as_a_dot) ... ok
+test_the_subject_of_an_email_is_read (tests.contracts.test_document_text.DocumentTextTest.test_the_subject_of_an_email_is_read) ... ok
 test_the_command_can_keep_what_it_read_to_itself (tests.evaluation.test_world_bundle.CommandTest.test_the_command_can_keep_what_it_read_to_itself) ... ok
 test_the_command_counts_what_each_role_may_read (tests.evaluation.test_world_bundle.CommandTest.test_the_command_counts_what_each_role_may_read) ... ok
 test_the_command_says_why_it_refuses (tests.evaluation.test_world_bundle.CommandTest.test_the_command_says_why_it_refuses) ... ok
@@ -67,7 +65,7 @@ test_blind_evaluator_passes_clean_answer_and_catches_all_four_failure_modes (tes
 test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations (tests.evaluation.test_ece_runtime_and_rubric.TestECERuntimeAndBlindRubric.test_observable_dossier_builder_accepts_grounded_and_rejects_hidden_or_future_citations) ... ok
 
 ----------------------------------------------------------------------
-Ran 56 tests in 0.878s
+Ran 55 tests in 1.073s
 
 OK
 

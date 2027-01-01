@@ -1,0 +1,9 @@
+control: group-of-shapes-passed-over
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_passage_is_found_in_each_format
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.058s
+
+OK

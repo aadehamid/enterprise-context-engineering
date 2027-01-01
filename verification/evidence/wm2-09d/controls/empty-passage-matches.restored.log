@@ -1,0 +1,9 @@
+control: empty-passage-matches
+stage: restored
+test: tests.contracts.test_document_text.DocumentTextTest.test_an_empty_passage_is_not_found
+exit: 0
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK

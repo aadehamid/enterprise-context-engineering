@@ -1,0 +1,18 @@
+control: cue-of-another-form-passed-over
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_subtitle_of_another_form_is_refused
+exit: 1
+F
+======================================================================
+FAIL: test_a_subtitle_of_another_form_is_refused (tests.contracts.test_document_text.DocumentTextTest.test_a_subtitle_of_another_form_is_refused) (raw=b'WEBVTT\n\n00:05 --> 00:06\n<v Ana>12\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 180, in test_a_subtitle_of_another_form_is_refused
+    with self.subTest(raw=raw), self.assertRaisesRegex(Unreadable, words):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Unreadable not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (failures=1)

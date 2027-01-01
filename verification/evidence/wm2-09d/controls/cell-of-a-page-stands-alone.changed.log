@@ -1,0 +1,17 @@
+control: cell-of-a-page-stands-alone
+stage: changed
+test: tests.contracts.test_document_text.DocumentTextTest.test_a_row_of_a_table_is_one_line
+exit: 1
+F
+======================================================================
+FAIL: test_a_row_of_a_table_is_one_line (tests.contracts.test_document_text.DocumentTextTest.test_a_row_of_a_table_is_one_line) [plotly_html]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<copy>/tests/contracts/test_document_text.py", line 151, in test_a_row_of_a_table_is_one_line
+    self.assertTrue(holds(file_format, raw, "Tank | Level") and holds(file_format, raw, "TK-9 | 12.5 ft"))
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+FAILED (failures=1)
